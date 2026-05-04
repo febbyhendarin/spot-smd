@@ -145,11 +145,11 @@ export function MerchantAnalytics() {
 
       {/* Summary Cards - 2-col on mobile */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="border-l-4 border-l-orange-500">
+        <Card className="border-l-4 border-l-blue-500">
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-orange-50 flex items-center justify-center">
-                <DollarSign className="h-5 w-5 text-orange-600" />
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-blue-50 flex items-center justify-center">
+                <DollarSign className="h-5 w-5 text-blue-600" />
               </div>
               <div>
                 <p className="text-xs font-medium text-muted-foreground uppercase">Total Pendapatan</p>
@@ -199,7 +199,7 @@ export function MerchantAnalytics() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-orange-600" />
+              <BarChart3 className="h-4 w-4 text-blue-600" />
               Pendapatan 7 Hari Terakhir
             </CardTitle>
           </CardHeader>
@@ -211,12 +211,12 @@ export function MerchantAnalytics() {
                     <span className="text-muted-foreground">{day.date}</span>
                     <div className="flex items-center gap-2">
                       <span className="text-muted-foreground">{day.orders} order</span>
-                      {day.revenue > 0 && <span className="font-medium text-orange-600">{formatRp(day.revenue)}</span>}
+                      {day.revenue > 0 && <span className="font-medium text-blue-600">{formatRp(day.revenue)}</span>}
                     </div>
                   </div>
                   <div className="w-full bg-gray-100 rounded-full h-5">
                     <div
-                      className="h-full bg-gradient-to-r from-orange-500 to-orange-400 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full transition-all duration-500"
                       style={{ width: `${Math.max((day.revenue / maxDailyRevenue) * 100, 0)}%` }}
                     />
                   </div>
@@ -233,7 +233,7 @@ export function MerchantAnalytics() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4 text-orange-600" />
+              <ShoppingBag className="h-4 w-4 text-blue-600" />
               Distribusi Status Pesanan
             </CardTitle>
           </CardHeader>
@@ -284,14 +284,14 @@ export function MerchantAnalytics() {
               <div className="sm:hidden space-y-3">
                 {topItems.filter((i) => i.totalSold > 0).map((item, idx) => (
                   <div key={item.id} className="flex items-center gap-3 p-3 rounded-lg border">
-                    <div className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-orange-300'}`}>
+                    <div className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-blue-300'}`}>
                       {idx + 1}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate">{item.name}</p>
                       <p className="text-xs text-muted-foreground">{formatRp(item.price)} × {item.totalSold}</p>
                     </div>
-                    <p className="font-semibold text-sm text-orange-600 shrink-0">{formatRp(item.price * item.totalSold)}</p>
+                    <p className="font-semibold text-sm text-blue-600 shrink-0">{formatRp(item.price * item.totalSold)}</p>
                   </div>
                 ))}
               </div>
@@ -311,7 +311,7 @@ export function MerchantAnalytics() {
                     {topItems.filter((i) => i.totalSold > 0).map((item, idx) => (
                       <TableRow key={item.id}>
                         <TableCell>
-                          <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-orange-300'}`}>
+                          <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-blue-300'}`}>
                             {idx + 1}
                           </div>
                         </TableCell>
@@ -322,7 +322,7 @@ export function MerchantAnalytics() {
                             {item.totalSold}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-right font-medium text-orange-600">
+                        <TableCell className="text-right font-medium text-blue-600">
                           {formatRp(item.price * item.totalSold)}
                         </TableCell>
                       </TableRow>

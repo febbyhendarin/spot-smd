@@ -56,13 +56,13 @@ export function CustomerLayout() {
                   key={page}
                   onClick={() => navigate(page)}
                   className={`flex flex-col items-center justify-center min-w-[52px] min-h-[44px] gap-0.5 relative transition-colors ${
-                    isActive ? 'text-orange-600' : 'text-gray-500 hover:text-gray-700'
+                    isActive ? 'text-orange-500' : 'text-gray-500 hover:text-gray-700'
                   }`}
                 >
                   <div className="relative">
                     <Icon className="h-5 w-5" strokeWidth={isActive ? 2.5 : 2} />
                     {badge !== undefined && badge > 0 && (
-                      <span className="absolute -top-1.5 -right-2 h-4 min-w-[16px] px-1 flex items-center justify-center rounded-full bg-orange-600 text-white text-[10px] font-bold">
+                      <span className="absolute -top-1.5 -right-2 h-4 min-w-[16px] px-1 flex items-center justify-center rounded-full bg-orange-500 text-white text-[10px] font-bold">
                         {badge}
                       </span>
                     )}

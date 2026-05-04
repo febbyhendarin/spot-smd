@@ -53,9 +53,9 @@ const transactionTypeConfig: Record<string, { label: string; color: string; icon
   DRIVER_FEE: { label: 'Fee Platform', color: 'text-red-600', icon: ArrowDownRight },
   PAYMENT: { label: 'Pembayaran', color: 'text-red-600', icon: ArrowDownRight },
   TOPUP: { label: 'Top Up', color: 'text-green-600', icon: ArrowUpRight },
-  REFUND: { label: 'Refund', color: 'text-orange-600', icon: ArrowUpRight },
+  REFUND: { label: 'Refund', color: 'text-blue-600', icon: ArrowUpRight },
   WITHDRAWAL: { label: 'Tarik Dana', color: 'text-red-600', icon: ArrowDownRight },
-  COMMISSION: { label: 'Komisi', color: 'text-orange-600', icon: ArrowDownRight },
+  COMMISSION: { label: 'Komisi', color: 'text-blue-600', icon: ArrowDownRight },
 };
 
 export function DriverEarnings() {
@@ -140,18 +140,18 @@ export function DriverEarnings() {
   return (
     <div className="space-y-4 sm:space-y-6 max-w-4xl mx-auto">
       {/* Balance Card */}
-      <Card className="overflow-hidden border-2 border-orange-100">
-        <div className="bg-gradient-to-r from-orange-600 to-orange-500 px-4 sm:px-6 py-6 sm:py-8">
+      <Card className="overflow-hidden border-2 border-blue-100">
+        <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-4 sm:px-6 py-6 sm:py-8">
           <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-xl flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div className="min-w-0">
-              <p className="text-orange-100 text-xs sm:text-sm font-medium">Saldo SPOT Wallet</p>
+              <p className="text-blue-100 text-xs sm:text-sm font-medium">Saldo SPOT Wallet</p>
               <p className="text-2xl sm:text-3xl font-bold text-white truncate">{formatCurrency(wallet?.balance ?? 0)}</p>
             </div>
           </div>
-          <p className="text-orange-200 text-[10px] sm:text-xs">
+          <p className="text-blue-200 text-[10px] sm:text-xs">
             Saldo dapat ditarik kapan saja ke rekening bank Anda
           </p>
         </div>
@@ -177,10 +177,10 @@ export function DriverEarnings() {
         <Card className="hover:shadow-md transition-shadow">
           <CardContent className="p-3 sm:p-5">
             <div className="flex items-center justify-between mb-2 sm:mb-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
               </div>
-              <Badge className="bg-orange-50 text-orange-700 border-0 text-xs">
+              <Badge className="bg-blue-50 text-blue-700 border-0 text-xs">
                 Minggu ini
               </Badge>
             </div>
@@ -209,7 +209,7 @@ export function DriverEarnings() {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
-            <Package className="w-5 h-5 text-orange-600" />
+            <Package className="w-5 h-5 text-blue-600" />
             Ringkasan Pendapatan
           </CardTitle>
         </CardHeader>
@@ -231,12 +231,12 @@ export function DriverEarnings() {
                 <span className="font-bold text-red-600">-{formatCurrency(totalCommissionDeducted)}</span>
               </div>
               <Separator />
-              <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
                 <div className="flex items-center gap-2">
-                  <Wallet className="w-4 h-4 text-orange-600" />
+                  <Wallet className="w-4 h-4 text-blue-600" />
                   <span className="text-sm font-medium text-gray-700">Pendapatan Bersih di Wallet</span>
                 </div>
-                <span className="font-bold text-orange-600 text-lg">
+                <span className="font-bold text-blue-600 text-lg">
                   {formatCurrency(totalDeliveryFees - totalCommissionDeducted)}
                 </span>
               </div>
@@ -270,7 +270,7 @@ export function DriverEarnings() {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
-            <Clock className="w-5 h-5 text-orange-600" />
+            <Clock className="w-5 h-5 text-blue-600" />
             Riwayat Transaksi
           </CardTitle>
         </CardHeader>

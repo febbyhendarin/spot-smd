@@ -144,7 +144,7 @@ export function AdminUsers() {
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
   const roleBadgeClass: Record<string, string> = {
-    CUSTOMER: 'bg-orange-100 text-orange-800',
+    CUSTOMER: 'bg-blue-100 text-blue-800',
     MERCHANT: 'bg-purple-100 text-purple-800',
     DRIVER: 'bg-emerald-100 text-emerald-800',
     ADMIN: 'bg-red-100 text-red-800',
@@ -163,7 +163,7 @@ export function AdminUsers() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="bg-orange-50 p-2 rounded-lg"><Users className="h-5 w-5 text-orange-600" /></div>
+            <div className="bg-blue-50 p-2 rounded-lg"><Users className="h-5 w-5 text-blue-600" /></div>
             <div>
               <p className="text-xs text-muted-foreground">Total</p>
               <p className="text-xl font-bold">{stats?.total ?? '-'}</p>
@@ -172,7 +172,7 @@ export function AdminUsers() {
         </Card>
         <Card>
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="bg-orange-50 p-2 rounded-lg"><Users className="h-5 w-5 text-orange-500" /></div>
+            <div className="bg-blue-50 p-2 rounded-lg"><Users className="h-5 w-5 text-blue-500" /></div>
             <div>
               <p className="text-xs text-muted-foreground">Customer</p>
               <p className="text-xl font-bold">{stats?.customers ?? '-'}</p>
@@ -295,7 +295,7 @@ export function AdminUsers() {
                       </TableCell>
                       <TableCell>
                         {(user.customer?.zoneCity?.name || user.merchant?.zoneCity?.name || user.driver?.zoneCity?.name) ? (
-                          <Badge variant="outline" className="gap-1 text-xs bg-orange-50 border-orange-200 text-orange-700">
+                          <Badge variant="outline" className="gap-1 text-xs bg-blue-50 border-blue-200 text-blue-700">
                             <MapPin className="h-3 w-3" />
                             {user.customer?.zoneCity?.name || user.merchant?.zoneCity?.name || user.driver?.zoneCity?.name}
                           </Badge>

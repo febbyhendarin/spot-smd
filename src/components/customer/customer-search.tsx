@@ -154,7 +154,7 @@ export function CustomerSearch() {
       {/* Zone indicator */}
       {displayCity && (
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="bg-orange-50 border-orange-200 text-orange-700 gap-1 py-0.5 text-xs">
+          <Badge variant="outline" className="bg-blue-50 border-blue-200 text-blue-700 gap-1 py-0.5 text-xs">
             <MapPin className="h-3 w-3" />
             {displayCity}
           </Badge>
@@ -180,7 +180,7 @@ export function CustomerSearch() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="text-sm border rounded-md pl-8 pr-3 py-1.5 bg-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="text-sm border rounded-md pl-8 pr-3 py-1.5 bg-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {SORT_OPTIONS.map(opt => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -225,7 +225,7 @@ export function CustomerSearch() {
             >
               <CardContent className="p-4">
                 <div className="flex gap-4">
-                  <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                  <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center flex-shrink-0 overflow-hidden">
                     {merchant.logo ? (
                       <img src={merchant.logo} alt={merchant.name} className="w-full h-full object-cover" />
                     ) : (

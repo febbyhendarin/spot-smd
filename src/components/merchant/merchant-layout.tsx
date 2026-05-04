@@ -47,7 +47,7 @@ function MobileBottomNav({ currentPage, navigate }: { currentPage: string; navig
               onClick={() => navigate(item.page)}
               className={`flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-1 py-1 rounded-lg transition-colors ${
                 isActive
-                  ? 'text-orange-600 bg-orange-50'
+                  ? 'text-orange-500 bg-orange-50'
                   : 'text-gray-500 hover:text-gray-700 active:text-gray-900'
               }`}
             >
@@ -69,11 +69,11 @@ export function MerchantLayout() {
       <Sidebar className="border-r">
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('merchant-dashboard')}>
-            <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">S</span>
             </div>
             <div>
-              <span className="font-bold text-lg text-orange-600">SPOT</span>
+              <span className="font-bold text-lg text-blue-600">SPOT</span>
               <p className="text-xs text-muted-foreground">Merchant Panel</p>
             </div>
           </div>

@@ -279,7 +279,7 @@ export function CustomerKurir() {
         <h2 className="text-2xl font-bold text-gray-900">Kurir Dipesan!</h2>
         <p className="text-gray-500 mt-2">Driver akan segera menuju lokasi pengambilan Anda</p>
         <Button
-          className="mt-6 bg-orange-600 hover:bg-orange-700"
+          className="mt-6 bg-orange-500 hover:bg-orange-600"
           onClick={() => { setSuccess(false); }}
         >
           Buat Pesanan Kurir Lagi
@@ -307,8 +307,8 @@ export function CustomerKurir() {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center">
-            <Truck className="h-5 w-5 text-orange-600" />
+          <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
+            <Truck className="h-5 w-5 text-blue-600" />
           </div>
           <div className="flex-1">
             <h1 className="text-lg sm:text-xl font-bold">SPOT Kurir</h1>
@@ -332,7 +332,7 @@ export function CustomerKurir() {
       <div className="space-y-3 mb-6">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
-            <Clock className="h-4 w-4 text-orange-600" />
+            <Clock className="h-4 w-4 text-blue-600" />
             Pesanan Kurir Aktif
           </h2>
           {courierOrders.length > 0 && (
@@ -355,7 +355,7 @@ export function CustomerKurir() {
           </Card>
         ) : (
           courierOrders.map((order) => (
-            <Card key={order.id} className="overflow-hidden border-l-4 border-l-orange-500">
+            <Card key={order.id} className="overflow-hidden border-l-4 border-l-blue-500">
               <CardContent className="p-3 sm:p-4 space-y-3">
                 {/* Order header */}
                 <div className="flex items-center justify-between">
@@ -369,7 +369,7 @@ export function CustomerKurir() {
                 {/* Route summary */}
                 <div className="space-y-1.5">
                   <div className="flex items-start gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-orange-600 mt-1 flex-shrink-0" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-600 mt-1 flex-shrink-0" />
                     <p className="text-xs text-gray-600 line-clamp-1">{order.pickupAddress}</p>
                   </div>
                   <div className="ml-1 border-l border-dashed border-gray-300 h-3" />
@@ -395,7 +395,7 @@ export function CustomerKurir() {
                     {order.serviceFee > 0 && <span>Layanan {formatCurrency(order.serviceFee)}</span>}
                     {order.danaTalangan > 0 && <span className="text-amber-600">Talangan {formatCurrency(order.danaTalangan)}</span>}
                   </div>
-                  <span className="font-bold text-orange-600">{formatCurrency(order.total)}</span>
+                  <span className="font-bold text-blue-600">{formatCurrency(order.total)}</span>
                 </div>
 
                 {/* Status timeline */}
@@ -409,18 +409,18 @@ export function CustomerKurir() {
                         <div key={s.value} className="flex items-center flex-shrink-0">
                           <div className="flex flex-col items-center" style={{ minWidth: '52px' }}>
                             <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] ${
-                              done ? 'bg-orange-600 text-white' : 'bg-gray-200 text-gray-400'
-                            } ${active ? 'ring-2 ring-orange-200' : ''}`}>
+                              done ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'
+                            } ${active ? 'ring-2 ring-blue-200' : ''}`}>
                               {done ? '✓' : (idx + 1)}
                             </div>
                             <span className={`text-[9px] mt-0.5 text-center leading-tight ${
-                              active ? 'text-orange-600 font-semibold' : done ? 'text-gray-600' : 'text-gray-400'
+                              active ? 'text-blue-600 font-semibold' : done ? 'text-gray-600' : 'text-gray-400'
                             }`}>
                               {s.label}
                             </span>
                           </div>
                           {idx < COURIER_ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').length - 1 && (
-                            <div className={`w-4 h-0.5 mx-0.5 mt-[-8px] ${done ? 'bg-orange-600' : 'bg-gray-200'}`} />
+                            <div className={`w-4 h-0.5 mx-0.5 mt-[-8px] ${done ? 'bg-blue-600' : 'bg-gray-200'}`} />
                           )}
                         </div>
                       );
@@ -503,7 +503,7 @@ export function CustomerKurir() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-orange-600" />
+              <div className="w-3 h-3 rounded-full bg-blue-600" />
               Alamat Pengambilan
             </CardTitle>
           </CardHeader>
@@ -511,35 +511,35 @@ export function CustomerKurir() {
             {defaultAddress && !isPickupDefault && (
               <button
                 onClick={useDefaultForPickup}
-                className="w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-orange-200 bg-orange-50 hover:bg-orange-100 hover:border-orange-300 transition-colors"
+                className="w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-blue-200 bg-blue-50 hover:bg-blue-100 hover:border-blue-300 transition-colors"
               >
-                <div className="w-9 h-9 rounded-full bg-orange-600 flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
                   <Home className="h-4 w-4 text-white" />
                 </div>
                 <div className="flex-1 text-left min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <p className="text-sm font-semibold text-orange-700">Gunakan Alamat Saya</p>
-                    <Badge variant="outline" className="text-[10px] bg-orange-100 border-orange-200 text-orange-600 h-4 px-1.5">
+                    <p className="text-sm font-semibold text-blue-700">Gunakan Alamat Saya</p>
+                    <Badge variant="outline" className="text-[10px] bg-blue-100 border-blue-200 text-blue-600 h-4 px-1.5">
                       Default
                     </Badge>
                   </div>
-                  <p className="text-xs text-orange-600 truncate">{defaultAddress}</p>
+                  <p className="text-xs text-blue-600 truncate">{defaultAddress}</p>
                 </div>
               </button>
             )}
             {pickupAddress ? (
-              <div className={`p-3 rounded-lg border ${isPickupDefault ? 'border-2 border-orange-300 bg-orange-50' : 'border-gray-200 bg-white'}`}>
+              <div className={`p-3 rounded-lg border ${isPickupDefault ? 'border-2 border-blue-300 bg-blue-50' : 'border-gray-200 bg-white'}`}>
                 <div className="flex items-start gap-2">
                   {isPickupDefault ? (
-                    <div className="w-7 h-7 rounded-full bg-orange-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Home className="h-3.5 w-3.5 text-white" />
                     </div>
                   ) : (
-                    <MapPin className="h-4 w-4 text-orange-600 mt-0.5 flex-shrink-0" />
+                    <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
                   )}
                   <div className="flex-1 min-w-0">
                     {isPickupDefault && (
-                      <p className="text-xs font-semibold text-orange-600 mb-0.5">Alamat Saya</p>
+                      <p className="text-xs font-semibold text-blue-600 mb-0.5">Alamat Saya</p>
                     )}
                     <p className="text-sm text-gray-700 line-clamp-2">{pickupAddress}</p>
                     {hasPickupCoords && (
@@ -559,7 +559,7 @@ export function CustomerKurir() {
               className="w-full gap-2 h-11 text-sm"
               onClick={() => openMapPicker('pickup')}
             >
-              <MapPin className="h-4 w-4 text-orange-600" />
+              <MapPin className="h-4 w-4 text-blue-600" />
               Pilih dari Peta
             </Button>
           </CardContent>
@@ -577,28 +577,28 @@ export function CustomerKurir() {
             {defaultAddress && !isUsingDefaultAddress && (
               <button
                 onClick={useDefaultAddress}
-                className="w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-orange-200 bg-orange-50 hover:bg-orange-100 hover:border-orange-300 transition-colors"
+                className="w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-blue-200 bg-blue-50 hover:bg-blue-100 hover:border-blue-300 transition-colors"
               >
-                <div className="w-9 h-9 rounded-full bg-orange-600 flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
                   <Home className="h-4 w-4 text-white" />
                 </div>
                 <div className="flex-1 text-left min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <p className="text-sm font-semibold text-orange-700">Gunakan Alamat Saya</p>
-                    <Badge variant="outline" className="text-[10px] bg-orange-100 border-orange-200 text-orange-600 h-4 px-1.5">
+                    <p className="text-sm font-semibold text-blue-700">Gunakan Alamat Saya</p>
+                    <Badge variant="outline" className="text-[10px] bg-blue-100 border-blue-200 text-blue-600 h-4 px-1.5">
                       Default
                     </Badge>
                   </div>
-                  <p className="text-xs text-orange-600 truncate">{defaultAddress}</p>
+                  <p className="text-xs text-blue-600 truncate">{defaultAddress}</p>
                 </div>
               </button>
             )}
 
             {destAddress ? (
-              <div className={`p-3 rounded-lg border ${isUsingDefaultAddress ? 'border-2 border-orange-300 bg-orange-50' : 'border-gray-200 bg-white'}`}>
+              <div className={`p-3 rounded-lg border ${isUsingDefaultAddress ? 'border-2 border-blue-300 bg-blue-50' : 'border-gray-200 bg-white'}`}>
                 <div className="flex items-start gap-2">
                   {isUsingDefaultAddress ? (
-                    <div className="w-7 h-7 rounded-full bg-orange-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Home className="h-3.5 w-3.5 text-white" />
                     </div>
                   ) : (
@@ -606,7 +606,7 @@ export function CustomerKurir() {
                   )}
                   <div className="flex-1 min-w-0">
                     {isUsingDefaultAddress && (
-                      <p className="text-xs font-semibold text-orange-600 mb-0.5">Alamat Saya</p>
+                      <p className="text-xs font-semibold text-blue-600 mb-0.5">Alamat Saya</p>
                     )}
                     <p className="text-sm text-gray-700 line-clamp-2">{destAddress}</p>
                     {hasDestCoords && (
@@ -636,7 +636,7 @@ export function CustomerKurir() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Package className="h-5 w-5 text-orange-600" />
+              <Package className="h-5 w-5 text-blue-600" />
               Detail Barang
             </CardTitle>
           </CardHeader>
@@ -727,7 +727,7 @@ export function CustomerKurir() {
             <Separator />
             <div className="flex justify-between font-bold text-lg">
               <span>Total</span>
-              <span className="text-orange-600">{deliveryFee > 0 ? formatCurrency(total) : '—'}</span>
+              <span className="text-blue-600">{deliveryFee > 0 ? formatCurrency(total) : '—'}</span>
             </div>
             <div className="flex justify-between text-sm mt-1">
               <span className="text-gray-500">Metode Pembayaran</span>
@@ -741,7 +741,7 @@ export function CustomerKurir() {
       <div className="fixed bottom-0 left-0 right-0 p-3 sm:p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40 pb-safe">
         <div className="max-w-4xl mx-auto">
           <Button
-            className="w-full h-14 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold text-base gap-2"
+            className="w-full h-14 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold text-base gap-2"
             onClick={openCheckout}
             disabled={submitting || !hasPickupCoords || !hasDestCoords || !itemName.trim()}
           >
@@ -768,14 +768,14 @@ export function CustomerKurir() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
-              <Truck className="h-5 w-5 text-orange-600" />
+              <Truck className="h-5 w-5 text-blue-600" />
               Konfirmasi Pesanan Kurir
             </AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="space-y-3 text-sm">
                 <div className="space-y-2 pt-2">
                   <div className="flex items-start gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-orange-600 mt-1 flex-shrink-0" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-600 mt-1 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-gray-700">Pengambilan</p>
                       <p className="text-gray-500 text-xs">{pickupAddress}</p>
@@ -816,7 +816,7 @@ export function CustomerKurir() {
                   <Separator />
                   <div className="flex justify-between font-bold text-base">
                     <span>Total</span>
-                    <span className="text-orange-600">{formatCurrency(total)}</span>
+                    <span className="text-blue-600">{formatCurrency(total)}</span>
                   </div>
                   <div className="flex justify-between text-xs">
                     <span className="text-gray-500">Pembayaran</span>
@@ -831,7 +831,7 @@ export function CustomerKurir() {
             <AlertDialogAction
               onClick={handleConfirmCheckout}
               disabled={submitting}
-              className="bg-orange-600 hover:bg-orange-700 text-white"
+              className="bg-orange-500 hover:bg-orange-600 text-white"
             >
               {submitting ? (
                 <>

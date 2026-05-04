@@ -183,11 +183,11 @@ export function MerchantOrders() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 ${isPending ? 'bg-yellow-100' : 'bg-orange-50'}`}>
+                      <div className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 ${isPending ? 'bg-yellow-100' : 'bg-blue-50'}`}>
                         {isPending ? (
                           <Clock className="h-5 w-5 text-yellow-600" />
                         ) : (
-                          <ShoppingBag className="h-5 w-5 text-orange-600" />
+                          <ShoppingBag className="h-5 w-5 text-blue-600" />
                         )}
                       </div>
                       <div className="min-w-0">
@@ -205,13 +205,13 @@ export function MerchantOrders() {
                           <div className="flex items-center gap-1 mt-1">
                             {order.driver && order.driver.user ? (
                               <>
-                                <Bike className="h-3 w-3 text-orange-500" />
-                                <span className="text-[11px] text-orange-600 font-medium">{order.driver.user.name}</span>
+                                <Bike className="h-3 w-3 text-blue-500" />
+                                <span className="text-[11px] text-blue-600 font-medium">{order.driver.user.name}</span>
                               </>
                             ) : (
                               <>
-                                <Clock className="h-3 w-3 text-orange-400" />
-                                <span className="text-[11px] text-orange-500">Menunggu driver</span>
+                                <Clock className="h-3 w-3 text-blue-400" />
+                                <span className="text-[11px] text-blue-500">Menunggu driver</span>
                               </>
                             )}
                           </div>
@@ -287,25 +287,25 @@ export function MerchantOrders() {
                     {order.customer && (
                       <div className="border-t pt-2 space-y-1">
                         <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Info Customer</p>
-                        <div className="flex items-center gap-3 bg-orange-50 rounded-lg p-3">
-                          <div className="h-9 w-9 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-                            <UserIcon className="h-4 w-4 text-orange-600" />
+                        <div className="flex items-center gap-3 bg-blue-50 rounded-lg p-3">
+                          <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+                            <UserIcon className="h-4 w-4 text-blue-600" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="font-semibold text-sm text-orange-900">
+                            <p className="font-semibold text-sm text-blue-900">
                               {order.customer.user?.name || 'Customer'}
                             </p>
                             {order.customer.user?.phone ? (
                               <a
                                 href={`tel:${order.customer.user.phone}`}
-                                className="inline-flex items-center gap-1 text-xs text-orange-600 hover:text-orange-800 mt-0.5 font-medium"
+                                className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 mt-0.5 font-medium"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <Phone className="h-3 w-3" />
                                 {order.customer.user.phone}
                               </a>
                             ) : (
-                              <p className="text-xs text-orange-400 mt-0.5 italic">No. WhatsApp belum diatur</p>
+                              <p className="text-xs text-blue-400 mt-0.5 italic">No. WhatsApp belum diatur</p>
                             )}
                           </div>
                           {isActive && order.customer.user?.phone && (
@@ -329,15 +329,15 @@ export function MerchantOrders() {
                     <div className="border-t pt-2 space-y-1">
                       <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Status Driver</p>
                       {order.driver && order.driver.user ? (
-                        <div className="flex items-center gap-3 bg-orange-50 rounded-lg p-3">
-                          <div className="h-9 w-9 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-                            <Bike className="h-4 w-4 text-orange-600" />
+                        <div className="flex items-center gap-3 bg-blue-50 rounded-lg p-3">
+                          <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+                            <Bike className="h-4 w-4 text-blue-600" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="font-semibold text-sm text-orange-900">
+                            <p className="font-semibold text-sm text-blue-900">
                               {order.driver.user.name}
                             </p>
-                            <div className="flex items-center gap-3 mt-0.5 text-xs text-orange-700">
+                            <div className="flex items-center gap-3 mt-0.5 text-xs text-blue-700">
                               {order.driver.vehiclePlate && (
                                 <span className="flex items-center gap-1">
                                   <span className="font-medium">{order.driver.vehiclePlate}</span>
@@ -350,7 +350,7 @@ export function MerchantOrders() {
                             {order.driver.user.phone && (
                               <a
                                 href={`tel:${order.driver.user.phone}`}
-                                className="inline-flex items-center gap-1 text-xs text-orange-600 hover:text-orange-800 mt-1 font-medium"
+                                className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 mt-1 font-medium"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <Phone className="h-3 w-3" />
@@ -374,19 +374,19 @@ export function MerchantOrders() {
 
                         </div>
                       ) : (
-                        <div className="flex items-center gap-3 bg-orange-50 rounded-lg p-3">
-                          <div className="h-9 w-9 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-                            <Clock className="h-4 w-4 text-orange-500" />
+                        <div className="flex items-center gap-3 bg-blue-50 rounded-lg p-3">
+                          <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+                            <Clock className="h-4 w-4 text-blue-500" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-medium text-orange-800">
+                            <p className="text-sm font-medium text-blue-800">
                               Menunggu Driver
                             </p>
-                            <p className="text-xs text-orange-600 mt-0.5">
+                            <p className="text-xs text-blue-600 mt-0.5">
                               Pesanan belum memiliki driver
                             </p>
                           </div>
-                          <Badge variant="secondary" className="bg-orange-100 text-orange-800 text-[10px] shrink-0">
+                          <Badge variant="secondary" className="bg-blue-100 text-blue-800 text-[10px] shrink-0">
                             Belum Ada Driver
                           </Badge>
                         </div>
@@ -435,7 +435,7 @@ export function MerchantOrders() {
                         {isAccepted && (
                           <Button
                             size="lg"
-                            className="bg-orange-600 hover:bg-orange-700 h-12 text-sm sm:h-9 sm:text-xs"
+                            className="bg-orange-500 hover:bg-orange-600 h-12 text-sm sm:h-9 sm:text-xs"
                             onClick={() => updateStatus(order.id, 'PREPARING')}
                             disabled={isUpdating}
                           >

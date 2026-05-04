@@ -85,7 +85,7 @@ const REPORT_TYPE_LABELS: Record<string, string> = {
 
 const TYPE_COLORS = [
   'bg-emerald-500', 'bg-purple-500', 'bg-amber-500', 'bg-rose-500',
-  'bg-sky-500', 'bg-indigo-500', 'bg-teal-500', 'bg-orange-500',
+  'bg-sky-500', 'bg-indigo-500', 'bg-teal-500', 'bg-blue-500',
   'bg-pink-500', 'bg-lime-500', 'bg-cyan-500',
 ];
 
@@ -178,7 +178,7 @@ export function AdminReports() {
     const maxStatusCount = Math.max(...statusDistribution.map(s => s.count), 1);
 
     const userDistribution = [
-      { label: 'Customer', count: overview.totalCustomers, color: 'bg-orange-500' },
+      { label: 'Customer', count: overview.totalCustomers, color: 'bg-blue-500' },
       { label: 'Merchant', count: overview.totalMerchants, color: 'bg-purple-500' },
       { label: 'Driver', count: overview.totalDrivers, color: 'bg-emerald-500' },
     ];
@@ -217,7 +217,7 @@ export function AdminReports() {
                   <p className="text-sm text-muted-foreground">Total Pesanan ({periodLabel[period]})</p>
                   <p className="text-2xl font-bold mt-1">{overview.ordersInPeriod}</p>
                 </div>
-                <div className="bg-orange-50 p-3 rounded-xl"><ShoppingBag className="h-6 w-6 text-orange-600" /></div>
+                <div className="bg-blue-50 p-3 rounded-xl"><ShoppingBag className="h-6 w-6 text-blue-600" /></div>
               </div>
             </CardContent>
           </Card>
@@ -251,7 +251,7 @@ export function AdminReports() {
                         {day.revenue > 0 ? `${(day.revenue / 1000).toFixed(0)}k` : '0'}
                       </span>
                       <div
-                        className="w-full bg-orange-500 rounded-t-md transition-all duration-500 min-h-[4px] hover:bg-orange-600 cursor-default"
+                        className="w-full bg-blue-500 rounded-t-md transition-all duration-500 min-h-[4px] hover:bg-blue-600 cursor-default"
                         style={{ height: `${height}%` }}
                         title={`${formatDateShort(day.date)}: ${formatCurrency(day.revenue)}`}
                       />
@@ -366,7 +366,7 @@ export function AdminReports() {
                       topMerchants.map((m, i) => (
                         <TableRow key={m.id}>
                           <TableCell>
-                            <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-xs font-bold text-orange-600">{i + 1}</div>
+                            <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-xs font-bold text-blue-600">{i + 1}</div>
                           </TableCell>
                           <TableCell className="text-sm font-medium">{m.name}</TableCell>
                           <TableCell className="text-center text-sm font-medium">{m.totalOrders}</TableCell>
@@ -389,7 +389,7 @@ export function AdminReports() {
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <Bike className="h-5 w-5 text-orange-500" /> Top Driver
+                <Bike className="h-5 w-5 text-blue-500" /> Top Driver
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -511,15 +511,15 @@ export function AdminReports() {
 
         {/* Stats Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card className="border-l-4 border-l-orange-500">
+          <Card className="border-l-4 border-l-blue-500">
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                  <Wallet className="w-5 h-5 text-orange-600" />
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                  <Wallet className="w-5 h-5 text-blue-600" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Total Saldo Keseluruhan</p>
-                  <p className="text-lg font-bold text-orange-700">{formatCurrency(walletData.overview.totalAllBalance)}</p>
+                  <p className="text-lg font-bold text-blue-700">{formatCurrency(walletData.overview.totalAllBalance)}</p>
                 </div>
               </div>
             </CardContent>
@@ -677,7 +677,7 @@ export function AdminReports() {
                           <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                             i === 0 ? 'bg-amber-100 text-amber-600' :
                             i === 1 ? 'bg-gray-200 text-gray-600' :
-                            i === 2 ? 'bg-orange-100 text-orange-600' :
+                            i === 2 ? 'bg-blue-100 text-blue-600' :
                             'bg-gray-100 text-gray-500'
                           }`}>
                             {i + 1}
@@ -713,7 +713,7 @@ export function AdminReports() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <BarChart3 className="w-6 h-6 text-orange-600" />
+          <BarChart3 className="w-6 h-6 text-blue-600" />
           Laporan & Analitik
         </h1>
         <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">

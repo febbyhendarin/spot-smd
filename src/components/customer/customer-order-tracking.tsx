@@ -223,7 +223,7 @@ export function CustomerOrderTracking() {
               {isCourier ? 'Lacak Kurir' : 'Lacak Pesanan'}
             </h1>
             {isCourier && (
-              <Badge className="bg-orange-100 text-orange-700 border-orange-200 text-xs">📦 Kurir</Badge>
+              <Badge className="bg-blue-100 text-blue-700 border-blue-200 text-xs">📦 Kurir</Badge>
             )}
           </div>
           <p className="text-sm text-gray-500">#{order.orderNumber}</p>
@@ -242,7 +242,7 @@ export function CustomerOrderTracking() {
       </div>
 
       {/* Map Placeholder */}
-      <div className="rounded-xl overflow-hidden mb-4 bg-orange-50 relative h-40 sm:h-48">
+      <div className="rounded-xl overflow-hidden mb-4 bg-blue-50 relative h-40 sm:h-48">
         {(order.pickupLat && order.pickupLng) && (
           <iframe
             width="100%"
@@ -262,14 +262,14 @@ export function CustomerOrderTracking() {
 
       {/* ETA */}
       {!isCancelled && !isDelivered && (
-        <Card className="mb-4 bg-orange-50 border-orange-200">
+        <Card className="mb-4 bg-blue-50 border-blue-200">
           <CardContent className="p-3 sm:p-4 flex items-center gap-3">
-            <Clock className="h-8 w-8 text-orange-600" />
+            <Clock className="h-8 w-8 text-blue-600" />
             <div>
-              <p className="font-semibold text-orange-900">
+              <p className="font-semibold text-blue-900">
                 {isCourier ? 'Estimasi Waktu Pengantaran' : 'Estimasi Waktu Pengiriman'}
               </p>
-              <p className="text-sm text-orange-700">{getETA()}</p>
+              <p className="text-sm text-blue-700">{getETA()}</p>
             </div>
           </CardContent>
         </Card>
@@ -332,20 +332,20 @@ export function CustomerOrderTracking() {
                       <div className="flex flex-col items-center" style={{ minWidth: '76px' }}>
                         <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all ${
                           isCompleted
-                            ? 'bg-orange-600 text-white'
+                            ? 'bg-blue-600 text-white'
                             : 'bg-gray-100 text-gray-400'
-                        } ${isCurrent ? 'ring-4 ring-orange-100 scale-110' : ''}`}>
+                        } ${isCurrent ? 'ring-4 ring-blue-100 scale-110' : ''}`}>
                           {isCompleted ? <Check className="h-4 w-4" /> : STATUS_ICONS[status.value]}
                         </div>
                         <span className={`text-[11px] mt-1.5 text-center font-medium leading-tight ${
-                          isCurrent ? 'text-orange-600' : isCompleted ? 'text-gray-700' : 'text-gray-400'
+                          isCurrent ? 'text-blue-600' : isCompleted ? 'text-gray-700' : 'text-gray-400'
                         }`}>
                           {status.label}
                         </span>
                       </div>
                       {!isLast && (
                         <div className={`h-1 w-6 mx-1 rounded-full mt-[-14px] ${
-                          isCompleted ? 'bg-orange-600' : 'bg-gray-200'
+                          isCompleted ? 'bg-blue-600' : 'bg-gray-200'
                         }`} />
                       )}
                     </div>
@@ -365,20 +365,20 @@ export function CustomerOrderTracking() {
                       <div className="flex flex-col items-center" style={{ minWidth: '68px' }}>
                         <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all ${
                           isCompleted
-                            ? 'bg-orange-600 text-white'
+                            ? 'bg-blue-600 text-white'
                             : 'bg-gray-100 text-gray-400'
-                        } ${isCurrent ? 'ring-4 ring-orange-100 scale-110' : ''}`}>
+                        } ${isCurrent ? 'ring-4 ring-blue-100 scale-110' : ''}`}>
                           {isCompleted ? <Check className="h-4 w-4" /> : STATUS_ICONS[status.value]}
                         </div>
                         <span className={`text-[11px] mt-1.5 text-center font-medium leading-tight ${
-                          isCurrent ? 'text-orange-600' : isCompleted ? 'text-gray-700' : 'text-gray-400'
+                          isCurrent ? 'text-blue-600' : isCompleted ? 'text-gray-700' : 'text-gray-400'
                         }`}>
                           {status.label}
                         </span>
                       </div>
                       {!isLast && (
                         <div className={`h-1 w-6 mx-1 rounded-full mt-[-14px] ${
-                          isCompleted ? 'bg-orange-600' : 'bg-gray-200'
+                          isCompleted ? 'bg-blue-600' : 'bg-gray-200'
                         }`} />
                       )}
                     </div>
@@ -394,7 +394,7 @@ export function CustomerOrderTracking() {
       <Card className="mb-4">
         <CardContent className="p-4 space-y-3">
           <div className="flex items-start gap-3">
-            <div className="w-3 h-3 rounded-full bg-orange-600 mt-1.5 flex-shrink-0" />
+            <div className="w-3 h-3 rounded-full bg-blue-600 mt-1.5 flex-shrink-0" />
             <div>
               <p className="text-xs text-gray-500 uppercase font-medium">Lokasi Pengambilan</p>
               <p className="text-sm text-gray-700 mt-0.5">{order.pickupAddress}</p>
@@ -416,7 +416,7 @@ export function CustomerOrderTracking() {
         <Card className="mb-4">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Package className="h-5 w-5 text-orange-600" />
+              <Package className="h-5 w-5 text-blue-600" />
               <h3 className="font-semibold">Detail Barang</h3>
             </div>
             <p className="text-sm text-gray-700">{order.notes.replace('[KURIR] ', '')}</p>
@@ -464,7 +464,7 @@ export function CustomerOrderTracking() {
         <Card className="mb-4">
           <CardContent className="p-4">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-orange-100 flex items-center justify-center text-2xl overflow-hidden flex-shrink-0">
+              <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-2xl overflow-hidden flex-shrink-0">
                 {order.driver.user?.avatar ? (
                   <img
                     src={order.driver.user.avatar}
@@ -569,7 +569,7 @@ export function CustomerOrderTracking() {
           <Separator />
           <div className="flex justify-between font-bold text-base">
             <span>Total</span>
-            <span className="text-orange-600">{formatCurrency(order.total)}</span>
+            <span className="text-blue-600">{formatCurrency(order.total)}</span>
           </div>
           <div className="flex justify-between text-sm mt-1">
             <span className="text-gray-500">Metode Pembayaran</span>
@@ -677,7 +677,7 @@ export function CustomerOrderTracking() {
             {order.driver && (
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden flex-shrink-0">
                     {order.driver.user?.avatar ? (
                       <img src={order.driver.user.avatar} alt={order.driver.user?.name || 'Driver'} className="w-full h-full object-cover" />
                     ) : (

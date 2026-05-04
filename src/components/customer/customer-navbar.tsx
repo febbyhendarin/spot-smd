@@ -23,7 +23,7 @@ export function CustomerNavbar() {
           {/* Left - Logo & City */}
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('customer-home')}>
-              <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
                 {logo ? (
                   <img src={logo} alt={appName} className="w-full h-full object-contain p-0.5" />
                 ) : (
@@ -31,7 +31,7 @@ export function CustomerNavbar() {
                 )}
               </div>
               <div className="flex flex-col leading-tight">
-                <span className="font-bold text-base sm:text-xl text-orange-600">{appName}</span>
+                <span className="font-bold text-base sm:text-xl text-blue-600">{appName}</span>
                 {slogan && (
                   <span className="text-[10px] sm:text-xs text-gray-400 leading-tight hidden sm:block line-clamp-1 max-w-[180px]">{slogan}</span>
                 )}

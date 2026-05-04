@@ -127,7 +127,7 @@ export function AdminFraud() {
 
   const getFraudLevel = (cancelRate: number) => {
     if (cancelRate >= 0.7) return { label: 'Tinggi', color: 'bg-red-100 text-red-800 border-red-200' };
-    if (cancelRate >= 0.4) return { label: 'Sedang', color: 'bg-orange-100 text-orange-800 border-orange-200' };
+    if (cancelRate >= 0.4) return { label: 'Sedang', color: 'bg-blue-100 text-blue-800 border-blue-200' };
     return { label: 'Rendah', color: 'bg-yellow-100 text-yellow-800 border-yellow-200' };
   };
 
@@ -169,12 +169,12 @@ export function AdminFraud() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-orange-100">
+        <Card className="border-blue-100">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="bg-orange-50 p-2 rounded-lg"><AlertTriangle className="h-5 w-5 text-orange-600" /></div>
+            <div className="bg-blue-50 p-2 rounded-lg"><AlertTriangle className="h-5 w-5 text-blue-600" /></div>
             <div>
               <p className="text-xs text-muted-foreground">User Sering Batalkan</p>
-              <p className="text-xl font-bold text-orange-600">{cancelledUsers.length}</p>
+              <p className="text-xl font-bold text-blue-600">{cancelledUsers.length}</p>
             </div>
           </CardContent>
         </Card>
@@ -216,7 +216,7 @@ export function AdminFraud() {
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <Ban className="h-5 w-5 text-orange-500" />
+                <Ban className="h-5 w-5 text-blue-500" />
                 User dengan Banyak Pembatalan
               </CardTitle>
               <CardDescription>Users dengan rasio pembatalan ≥ 40% (minimal 2 pembatalan dari 3 pesanan)</CardDescription>

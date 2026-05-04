@@ -48,13 +48,13 @@ interface ChatRoomInfo {
 const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; avatarBg: string; avatarText: string; bubble: string; bubbleText: string; bubbleSelf: string; bubbleSelfText: string }> = {
   CUSTOMER: {
     label: 'Customer',
-    bg: 'bg-orange-100',
-    text: 'text-orange-700',
-    avatarBg: 'bg-orange-500',
+    bg: 'bg-blue-100',
+    text: 'text-blue-700',
+    avatarBg: 'bg-blue-500',
     avatarText: 'text-white',
-    bubble: 'bg-orange-50 border border-orange-200',
+    bubble: 'bg-blue-50 border border-blue-200',
     bubbleText: 'text-gray-900',
-    bubbleSelf: 'bg-orange-600',
+    bubbleSelf: 'bg-blue-600',
     bubbleSelfText: 'text-white',
   },
   MERCHANT: {
@@ -107,8 +107,8 @@ const statusLabels: Record<string, string> = {
 
 const statusBadgeColors: Record<string, string> = {
   PENDING: 'bg-yellow-100 text-yellow-800',
-  ACCEPTED_MERCHANT: 'bg-orange-100 text-orange-800',
-  PREPARING: 'bg-orange-100 text-orange-800',
+  ACCEPTED_MERCHANT: 'bg-blue-100 text-blue-800',
+  PREPARING: 'bg-blue-100 text-blue-800',
   READY: 'bg-green-100 text-green-800',
   PICKED_UP: 'bg-indigo-100 text-indigo-800',
   DELIVERED: 'bg-emerald-100 text-emerald-800',
@@ -365,7 +365,7 @@ export function DriverChat() {
                         <p className="text-[10px] text-muted-foreground">{cfg.label}</p>
                       </div>
                       {p.phone && p.role !== myRole && (
-                        <a href={`tel:${p.phone}`} className="text-[11px] text-orange-600 font-medium">
+                        <a href={`tel:${p.phone}`} className="text-[11px] text-blue-600 font-medium">
                           {p.phone}
                         </a>
                       )}

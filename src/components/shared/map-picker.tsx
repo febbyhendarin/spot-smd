@@ -370,7 +370,7 @@ export function MapPicker({
       <div className="flex-shrink-0 bg-white border-b px-4 pt-3 pb-3">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-lg font-bold flex items-center gap-2">
-            <MapPin className="h-5 w-5 text-orange-600" />
+            <MapPin className="h-5 w-5 text-blue-600" />
             {title}
           </h2>
           <Button variant="ghost" size="icon" onClick={() => onOpenChange(false)} className="h-8 w-8">
@@ -429,14 +429,14 @@ export function MapPicker({
           <div className="mt-2 rounded-lg border border-gray-200 bg-white shadow-lg max-h-52 overflow-y-auto">
             {isSearching && (
               <div className="px-4 py-3 flex items-center gap-2 text-sm text-gray-500">
-                <Loader2 className="h-4 w-4 animate-spin text-orange-500" />
+                <Loader2 className="h-4 w-4 animate-spin text-blue-500" />
                 Mencari alamat...
               </div>
             )}
             {!isSearching && hasSearchResults && searchResults.map((result, idx) => (
               <button
                 key={idx}
-                className="w-full text-left px-4 py-3 hover:bg-orange-50 transition-colors border-b border-gray-50 last:border-b-0"
+                className="w-full text-left px-4 py-3 hover:bg-blue-50 transition-colors border-b border-gray-50 last:border-b-0"
                 onClick={() => moveToLocation(
                   parseFloat(result.lat),
                   parseFloat(result.lon),
@@ -444,7 +444,7 @@ export function MapPicker({
                 )}
               >
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-orange-500 mt-0.5 flex-shrink-0" />
+                  <MapPin className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
                   <div className="min-w-0">
                     <p className="text-sm text-gray-800 font-medium line-clamp-1">
                       {getShortAddress(result.display_name)}
@@ -481,7 +481,7 @@ export function MapPicker({
 
         {/* Tap hint */}
         {markerLat === null && mapLoaded && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1001] bg-orange-600 text-white rounded-full px-5 py-2.5 shadow-xl text-sm font-medium pointer-events-none">
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1001] bg-blue-600 text-white rounded-full px-5 py-2.5 shadow-xl text-sm font-medium pointer-events-none">
             👆 Tap pada peta untuk memilih lokasi
           </div>
         )}
@@ -490,7 +490,7 @@ export function MapPicker({
         {!mapLoaded && (
           <div className="absolute inset-0 z-[1001] bg-gray-100 flex items-center justify-center">
             <div className="flex flex-col items-center gap-3">
-              <Loader2 className="h-8 w-8 animate-spin text-orange-600" />
+              <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
               <p className="text-sm text-gray-500">Memuat peta...</p>
             </div>
           </div>
@@ -500,7 +500,7 @@ export function MapPicker({
         {reverseGeocoding && (
           <div className="absolute bottom-20 left-3 right-3 z-[1001] bg-white/95 backdrop-blur-sm rounded-xl border border-gray-200 p-3 shadow-xl">
             <div className="flex items-center gap-2">
-              <Loader2 className="h-4 w-4 animate-spin text-orange-600" />
+              <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
               <span className="text-sm text-gray-600">Mencari alamat...</span>
             </div>
           </div>
@@ -508,7 +508,7 @@ export function MapPicker({
         {!reverseGeocoding && markerLat !== null && markerLng !== null && markerAddress && (
           <div className="absolute bottom-20 left-3 right-3 z-[1001] bg-white/95 backdrop-blur-sm rounded-xl border border-gray-200 p-3 shadow-xl">
             <div className="flex items-start gap-2">
-              <MapPin className="h-4 w-4 text-orange-600 mt-0.5 flex-shrink-0" />
+              <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
               <p className="text-sm text-gray-700 line-clamp-2">{markerAddress}</p>
             </div>
           </div>
@@ -541,7 +541,7 @@ export function MapPicker({
             Batal
           </Button>
           <Button
-            className="flex-1 h-12 bg-orange-600 hover:bg-orange-700 gap-2 text-base font-semibold"
+            className="flex-1 h-12 bg-orange-500 hover:bg-orange-600 gap-2 text-base font-semibold"
             onClick={handleConfirm}
             disabled={markerLat === null || markerLng === null}
           >

@@ -126,13 +126,13 @@ const TX_TYPE_CONFIG: Record<string, { label: string; color: string; icon: React
   DRIVER_FEE: { label: 'Fee Platform', color: 'bg-red-100 text-red-800', icon: ArrowDownRight },
   ORDER_PAYMENT: { label: 'Pembayaran Pesanan', color: 'bg-green-100 text-green-800', icon: ArrowUpRight },
   MERCHANT_FEE: { label: 'Fee Platform', color: 'bg-red-100 text-red-800', icon: ArrowDownRight },
-  ADMIN_TOPUP: { label: 'Top Up Admin', color: 'bg-orange-100 text-orange-800', icon: ArrowUpRight },
-  ADMIN_DEDUCT: { label: 'Potongan Admin', color: 'bg-orange-100 text-orange-800', icon: ArrowDownRight },
-  TOPUP: { label: 'Top Up', color: 'bg-orange-100 text-orange-800', icon: ArrowUpRight },
+  ADMIN_TOPUP: { label: 'Top Up Admin', color: 'bg-blue-100 text-blue-800', icon: ArrowUpRight },
+  ADMIN_DEDUCT: { label: 'Potongan Admin', color: 'bg-blue-100 text-blue-800', icon: ArrowDownRight },
+  TOPUP: { label: 'Top Up', color: 'bg-blue-100 text-blue-800', icon: ArrowUpRight },
   PAYMENT: { label: 'Pembayaran', color: 'bg-red-100 text-red-800', icon: ArrowDownRight },
   REFUND: { label: 'Refund', color: 'bg-cyan-100 text-cyan-800', icon: ArrowUpRight },
   WITHDRAWAL: { label: 'Tarik Dana', color: 'bg-red-100 text-red-800', icon: ArrowDownRight },
-  COMMISSION: { label: 'Komisi', color: 'bg-orange-100 text-orange-800', icon: ArrowDownRight },
+  COMMISSION: { label: 'Komisi', color: 'bg-blue-100 text-blue-800', icon: ArrowDownRight },
 };
 
 const TX_TYPE_OPTIONS = [
@@ -283,7 +283,7 @@ const REPORT_TYPE_LABELS: Record<string, string> = {
 
 const TYPE_COLORS = [
   'bg-emerald-500', 'bg-purple-500', 'bg-amber-500', 'bg-rose-500',
-  'bg-sky-500', 'bg-indigo-500', 'bg-teal-500', 'bg-orange-500',
+  'bg-sky-500', 'bg-indigo-500', 'bg-teal-500', 'bg-blue-500',
   'bg-pink-500', 'bg-lime-500', 'bg-cyan-500',
 ];
 
@@ -510,7 +510,7 @@ export function AdminWallets() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Wallet className="w-6 h-6 text-orange-600" />
+            <Wallet className="w-6 h-6 text-blue-600" />
             Kelola Dompet
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -585,15 +585,15 @@ export function AdminWallets() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="border-l-4 border-l-orange-500">
+            <Card className="border-l-4 border-l-blue-500">
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-orange-600" />
+                  <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Total Keseluruhan</p>
-                    <p className="text-lg font-bold text-orange-700">{formatCurrency(totalAll)}</p>
+                    <p className="text-lg font-bold text-blue-700">{formatCurrency(totalAll)}</p>
                   </div>
                 </div>
               </CardContent>
@@ -735,11 +735,11 @@ export function AdminWallets() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="border-l-4 border-l-orange-500">
+            <Card className="border-l-4 border-l-blue-500">
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                    <History className="w-5 h-5 text-orange-600" />
+                  <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                    <History className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Arus Bersih</p>
@@ -929,7 +929,7 @@ export function AdminWallets() {
           {/* Period selector */}
           <div className="flex items-center justify-between flex-wrap gap-3">
             <h2 className="text-lg font-semibold flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-orange-600" />
+              <BarChart3 className="w-5 h-5 text-blue-600" />
               Laporan Dompet
             </h2>
             <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
@@ -1014,15 +1014,15 @@ export function AdminWallets() {
 
               {/* Period Stats Row */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <Card className="border-l-4 border-l-orange-500">
+                <Card className="border-l-4 border-l-blue-500">
                   <CardContent className="p-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                        <Wallet className="w-5 h-5 text-orange-600" />
+                      <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <Wallet className="w-5 h-5 text-blue-600" />
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">Total Saldo Keseluruhan</p>
-                        <p className="text-lg font-bold text-orange-700">{formatCurrency(reportData.overview.totalAllBalance)}</p>
+                        <p className="text-lg font-bold text-blue-700">{formatCurrency(reportData.overview.totalAllBalance)}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -1180,7 +1180,7 @@ export function AdminWallets() {
                                 <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                                   i === 0 ? 'bg-amber-100 text-amber-600' :
                                   i === 1 ? 'bg-gray-200 text-gray-600' :
-                                  i === 2 ? 'bg-orange-100 text-orange-600' :
+                                  i === 2 ? 'bg-blue-100 text-blue-600' :
                                   'bg-gray-100 text-gray-500'
                                 }`}>
                                   {i + 1}
@@ -1331,7 +1331,7 @@ export function AdminWallets() {
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-hidden flex flex-col">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-orange-600" />
+              <Clock className="w-5 h-5 text-blue-600" />
               Riwayat Transaksi
             </DialogTitle>
             <DialogDescription>

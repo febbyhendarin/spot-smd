@@ -105,7 +105,7 @@ export function CustomerMerchantDetail() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
           </div>
         ) : (
-          <div className="bg-gradient-to-r from-orange-600 to-orange-400 h-40 sm:h-52">
+          <div className="bg-gradient-to-r from-blue-600 to-blue-400 h-40 sm:h-52">
             <div className="absolute inset-0 bg-black/10" />
           </div>
         )}
@@ -122,7 +122,7 @@ export function CustomerMerchantDetail() {
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center text-3xl shadow-sm overflow-hidden">
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-3xl shadow-sm overflow-hidden">
                     {merchant.logo ? (
                       <img src={merchant.logo} alt={merchant.name} className="w-full h-full object-cover" />
                     ) : (
@@ -182,7 +182,7 @@ export function CustomerMerchantDetail() {
                             <Card key={item.id} className="border-gray-100">
                               <CardContent className="p-3">
                                 <div className="flex gap-3">
-                                  <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-orange-50 to-orange-100 flex items-center justify-center text-2xl flex-shrink-0">
+                                  <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center text-2xl flex-shrink-0">
                                     {item.image ? (
                                       <img src={item.image} alt={item.name} className="w-full h-full object-cover rounded-lg" />
                                     ) : (
@@ -194,14 +194,14 @@ export function CustomerMerchantDetail() {
                                     {item.description && (
                                       <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{item.description}</p>
                                     )}
-                                    <p className="text-sm font-bold text-orange-600 mt-1">{formatCurrency(item.price)}</p>
+                                    <p className="text-sm font-bold text-blue-600 mt-1">{formatCurrency(item.price)}</p>
                                   </div>
                                   <div className="flex items-end flex-shrink-0">
                                     {!cartItem ? (
                                       <Button
                                         size="icon"
                                         variant="outline"
-                                        className="h-9 w-9 sm:h-8 sm:w-8 rounded-full border-orange-300 text-orange-600 hover:bg-orange-50"
+                                        className="h-9 w-9 sm:h-8 sm:w-8 rounded-full border-blue-300 text-blue-600 hover:bg-blue-50"
                                         onClick={() => handleAddToCart(item)}
                                         disabled={!merchant.isOpen}
                                       >
@@ -221,7 +221,7 @@ export function CustomerMerchantDetail() {
                                         <Button
                                           size="icon"
                                           variant="outline"
-                                          className="h-9 w-9 sm:h-8 sm:w-8 rounded-full border-orange-300 text-orange-600 hover:bg-orange-50"
+                                          className="h-9 w-9 sm:h-8 sm:w-8 rounded-full border-blue-300 text-blue-600 hover:bg-blue-50"
                                           onClick={() => handleAddToCart(item)}
                                         >
                                           <Plus className="h-3 w-3" />
@@ -246,7 +246,7 @@ export function CustomerMerchantDetail() {
             <Card>
               <CardContent className="p-4 space-y-4">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-orange-600 mt-0.5 flex-shrink-0" />
+                  <MapPin className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Alamat</h3>
                     <p className="text-sm text-gray-600 mt-0.5">{merchant.address || 'Belum tersedia'}</p>
@@ -254,7 +254,7 @@ export function CustomerMerchantDetail() {
                 </div>
                 <Separator />
                 <div className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-orange-600 mt-0.5 flex-shrink-0" />
+                  <Clock className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Jam Operasional</h3>
                     <p className="text-sm text-gray-600 mt-0.5">
@@ -264,7 +264,7 @@ export function CustomerMerchantDetail() {
                 </div>
                 <Separator />
                 <div className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-orange-600 mt-0.5 flex-shrink-0" />
+                  <Phone className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Telepon</h3>
                     <p className="text-sm text-gray-600 mt-0.5">{merchant.zoneCity?.name || 'Belum tersedia'}</p>
@@ -281,12 +281,12 @@ export function CustomerMerchantDetail() {
         <div className="fixed bottom-0 left-0 right-0 p-3 sm:p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40 pb-safe">
           <div className="max-w-4xl mx-auto">
             <Button
-              className="w-full h-14 bg-orange-600 hover:bg-orange-700 text-white rounded-xl gap-3"
+              className="w-full h-14 bg-orange-500 hover:bg-orange-600 text-white rounded-xl gap-3"
               onClick={() => navigate('customer-cart')}
             >
               <ShoppingCart className="h-5 w-5" />
               <span className="font-semibold">{cartItemCount} item</span>
-              <Separator orientation="vertical" className="h-6 bg-orange-400" />
+              <Separator orientation="vertical" className="h-6 bg-blue-400" />
               <span className="font-bold">{formatCurrency(cartSubtotal)}</span>
             </Button>
           </div>
