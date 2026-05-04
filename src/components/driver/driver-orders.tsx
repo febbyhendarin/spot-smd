@@ -60,6 +60,14 @@ const statusLabels: Record<string, { label: string; color: string }> = {
   CANCELLED: { label: 'Dibatalkan', color: 'bg-red-100 text-red-800' },
 };
 
+const courierStatusLabels: Record<string, { label: string; color: string }> = {
+  PENDING: { label: 'Menunggu', color: 'bg-yellow-100 text-yellow-800' },
+  ACCEPTED_MERCHANT: { label: 'Diterima Driver', color: 'bg-blue-100 text-blue-800' },
+  PICKED_UP: { label: 'Diambil', color: 'bg-indigo-100 text-indigo-800' },
+  DELIVERED: { label: 'Selesai', color: 'bg-emerald-100 text-emerald-800' },
+  CANCELLED: { label: 'Batal', color: 'bg-red-100 text-red-800' },
+};
+
 export function DriverOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isOnline, setIsOnline] = useState(false);
@@ -222,7 +230,10 @@ export function DriverOrders() {
       ) : (
         <div className="space-y-4">
           {orders.map((order) => {
-            const statusInfo = statusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-800' };
+            const isCourierOrder = order.orderNumber.startsWith('SPOT-KR-');
+            const statusInfo = isCourierOrder
+              ? (courierStatusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-800' })
+              : (statusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-800' });
             const itemCount = order.items?.length ?? 0;
             const estimatedEarning = Math.round(order.deliveryFee * 0.8); // driver gets 80% of delivery fee
 
@@ -400,7 +411,7 @@ export function DriverOrders() {
                       ) : (
                         <CheckCircle className="w-4 h-4 mr-1.5 sm:mr-2" />
                       )}
-                      {hasActiveOrder ? 'Pesanan Aktif' : order.status === 'READY' ? 'Ambil Pesanan' : 'Terima'}
+                      {isCourierOrder ? 'Terima Pesanan Kurir' : order.status === 'READY' ? 'Ambil Pesanan' : 'Terima'}
                     </Button>
                   </div>
                 </CardContent>

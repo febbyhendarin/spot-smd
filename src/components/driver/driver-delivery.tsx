@@ -63,6 +63,13 @@ const statusSteps = [
   { key: 'DELIVERED', label: 'Selesai Diantar', icon: CheckCircle2 },
 ];
 
+// Courier-specific status steps
+const courierStatusSteps = [
+  { key: 'ACCEPTED_MERCHANT', label: 'Diterima Driver', icon: Package },
+  { key: 'PICKED_UP', label: 'Diambil', icon: Truck },
+  { key: 'DELIVERED', label: 'Selesai', icon: CheckCircle2 },
+];
+
 const allStatuses = ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY', 'PICKED_UP', 'DELIVERED'] as const;
 const statusOrderMap: Record<string, number> = {};
 allStatuses.forEach((s, i) => { statusOrderMap[s] = i; });
@@ -162,7 +169,22 @@ export function DriverDelivery() {
       ) : (
         <div className="space-y-4">
           {activeOrders.map((order) => {
+            const isCourierOrder = order.orderNumber.startsWith('SPOT-KR-');
             const currentStepIdx = statusOrderMap[order.status] ?? 0;
+            const activeSteps = isCourierOrder ? courierStatusSteps : statusSteps;
+            const activeStatusLabels: Record<string, string> = isCourierOrder ? {
+              PENDING: 'Menunggu',
+              ACCEPTED_MERCHANT: 'Diterima Driver',
+              PICKED_UP: 'Diambil',
+              DELIVERED: 'Selesai',
+            } : {
+              PENDING: 'Menunggu',
+              ACCEPTED_MERCHANT: 'Diterima Merchant',
+              PREPARING: 'Sedang Disiapkan',
+              READY: 'Siap Diambil',
+              PICKED_UP: 'Dalam Pengiriman',
+            };
+            const currentStatusLabel = activeStatusLabels[order.status] || order.status;
 
             return (
               <Card key={order.id} className="overflow-hidden border-2 border-blue-100">
@@ -174,7 +196,7 @@ export function DriverDelivery() {
                       <span className="font-bold text-white text-xs sm:text-sm truncate">{order.orderNumber}</span>
                     </div>
                     <Badge className="bg-white/20 text-white border-0 text-[10px] sm:text-xs shrink-0">
-                      {order.status === 'PENDING' ? 'Menunggu' : order.status === 'ACCEPTED_MERCHANT' ? 'Diterima Merchant' : order.status === 'PREPARING' ? 'Sedang Disiapkan' : order.status === 'READY' ? 'Siap Diambil' : 'Dalam Pengiriman'}
+                      {currentStatusLabel}
                     </Badge>
                   </div>
                   <p className="text-blue-100 text-[10px] sm:text-xs mt-1">
@@ -207,7 +229,7 @@ export function DriverDelivery() {
                   <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
                   {/* Status Timeline */}
                   <div className="flex items-center gap-0">
-                    {statusSteps.map((step, idx) => {
+                    {activeSteps.map((step, idx) => {
                       const stepIdx = statusOrderMap[step.key] ?? 0;
                       const isCompleted = currentStepIdx >= stepIdx;
                       const isCurrent = currentStepIdx === stepIdx;
@@ -229,7 +251,7 @@ export function DriverDelivery() {
                               {step.label}
                             </span>
                           </div>
-                          {idx < statusSteps.length - 1 && (
+                          {idx < activeSteps.length - 1 && (
                             <div
                               className={`flex-1 h-1 mx-0.5 sm:mx-1 rounded-full mt-[-16px] ${
                                 currentStepIdx > stepIdx ? 'bg-blue-600' : 'bg-gray-200'
@@ -263,7 +285,8 @@ export function DriverDelivery() {
                       </p>
                       <p className="text-xs text-gray-500 truncate">{order.pickupAddress}</p>
                     </div>
-                    {order.status === 'READY' && (
+                    {/* Ambil Pesanan - regular food orders */
+                    {!isCourierOrder && order.status === 'READY' && (
                       <Button
                         size="sm"
                         className="bg-green-600 hover:bg-green-700 text-white shrink-0 min-h-[44px] px-3 sm:px-4 text-sm sm:text-base font-semibold"
@@ -371,6 +394,7 @@ export function DriverDelivery() {
 
                   {/* Action Buttons */}
                   <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                    {/* Selesai Diantar - for PICKED_UP status */}
                     {order.status === 'PICKED_UP' && (
                       <Button
                         className="w-full sm:flex-1 bg-green-600 hover:bg-green-700 text-white min-h-[48px] text-base font-semibold"
@@ -384,6 +408,23 @@ export function DriverDelivery() {
                           <CheckCircle2 className="w-5 h-5 mr-2" />
                         )}
                         Selesai Diantar
+                      </Button>
+                    )}
+
+                    {/* Diambil Barang - for courier orders in ACCEPTED_MERCHANT status */}
+                    {isCourierOrder && order.status === 'ACCEPTED_MERCHANT' && (
+                      <Button
+                        className="w-full sm:flex-1 bg-indigo-600 hover:bg-indigo-700 text-white min-h-[48px] text-base font-semibold"
+                        size="lg"
+                        onClick={() => handleStatusUpdate(order.id, 'PICKED_UP')}
+                        disabled={actionLoading === order.id}
+                      >
+                        {actionLoading === order.id ? (
+                          <CircleDot className="w-5 h-5 mr-2 animate-spin" />
+                        ) : (
+                          <Package className="w-5 h-5 mr-2" />
+                        )}
+                        Diambil Barang
                       </Button>
                     )}
 

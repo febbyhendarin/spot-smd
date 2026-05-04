@@ -50,13 +50,25 @@ export async function POST(
     }
 
     // Role-based permission check
+    // For courier orders (no merchantId), driver handles ACCEPTED_MERCHANT → PICKED_UP
     if (status === 'ACCEPTED_MERCHANT' || status === 'PREPARING' || status === 'READY') {
-      const merchant = await db.merchant.findUnique({ where: { userId: authUser.userId } });
-      if (!merchant || merchant.id !== order.merchantId) {
-        return NextResponse.json(
-          { error: 'Only the merchant can perform this action' },
-          { status: 403 }
-        );
+      // If order has no merchant (courier), allow driver to transition ACCEPTED_MERCHANT → PICKED_UP
+      if (!order.merchantId) {
+        const driver = await db.driver.findUnique({ where: { userId: authUser.userId } });
+        if (!driver || driver.id !== order.driverId) {
+          return NextResponse.json(
+            { error: 'Only the assigned driver can perform this action' },
+            { status: 403 }
+          );
+        }
+      } else {
+        const merchant = await db.merchant.findUnique({ where: { userId: authUser.userId } });
+        if (!merchant || merchant.id !== order.merchantId) {
+          return NextResponse.json(
+            { error: 'Only the merchant can perform this action' },
+            { status: 403 }
+          );
+        }
       }
     } else if (status === 'PICKED_UP' || status === 'DELIVERED') {
       const driver = await db.driver.findUnique({ where: { userId: authUser.userId } });
@@ -85,9 +97,14 @@ export async function POST(
     }
 
     // Validate status flow
+    const isCourierOrder = !order.merchantId;
     const statusFlow: Record<string, string[]> = {
-      PENDING: ['ACCEPTED_MERCHANT', 'CANCELLED'],
-      ACCEPTED_MERCHANT: ['PREPARING', 'CANCELLED'],
+      PENDING: isCourierOrder
+        ? ['ACCEPTED_MERCHANT', 'CANCELLED'] // Courier: Menunggu → Diterima Driver / Batal
+        : ['ACCEPTED_MERCHANT', 'CANCELLED'],
+      ACCEPTED_MERCHANT: isCourierOrder
+        ? ['PICKED_UP', 'CANCELLED'] // Courier: Diterima Driver → Diambil / Batal
+        : ['PREPARING', 'CANCELLED'],
       PREPARING: ['READY', 'CANCELLED'],
       READY: ['PICKED_UP', 'CANCELLED'],
       PICKED_UP: ['DELIVERED'],

@@ -23,7 +23,7 @@ import { MapPicker } from '@/components/shared/map-picker';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { Order } from '@/lib/types';
-import { ORDER_STATUSES } from '@/lib/constants';
+import { COURIER_ORDER_STATUSES } from '@/lib/constants';
 import { getWhatsAppUrl } from '@/lib/utils';
 import { ArrowLeft, MapPin, Truck, Navigation, Loader2, Home, CheckCircle, Package, Clock, Phone, RefreshCw, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
@@ -33,7 +33,7 @@ function formatCurrency(amount: number): string {
 }
 
 function getStatusBadge(status: string) {
-  const found = ORDER_STATUSES.find(s => s.value === status);
+  const found = COURIER_ORDER_STATUSES.find(s => s.value === status);
   if (!found) return <Badge variant="secondary">{status}</Badge>;
   return <Badge className={found.color}>{found.label}</Badge>;
 }

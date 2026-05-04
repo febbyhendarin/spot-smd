@@ -33,18 +33,18 @@ export async function GET(request: NextRequest) {
     const regularWhere: Record<string, unknown> = {
       status: { in: ['ACCEPTED_MERCHANT', 'PREPARING', 'READY'] },
       driverId: null,
-      merchantId: { not: '' },
+      merchantId: { not: null },
     };
     if (driver.zoneCityId) {
       regularWhere.merchant = { zoneCityId: driver.zoneCityId };
     }
     conditions.push(regularWhere);
 
-    // Courier orders (merchantId is empty, orderNumber starts with SPOT-KR-)
+    // Courier orders (merchantId is null, orderNumber starts with SPOT-KR-)
     const courierWhere: Record<string, unknown> = {
       status: 'PENDING',
       driverId: null,
-      merchantId: '',
+      merchantId: null,
       orderNumber: { startsWith: 'SPOT-KR-' },
     };
     // For courier orders, filter by customer's zone if driver has a zone
@@ -120,8 +120,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
 
-    // Detect courier orders (empty merchantId + SPOT-KR- prefix)
-    const isCourierOrder = !order.merchantId && order.orderNumber.startsWith('SPOT-KR-');
+    // Detect courier orders (null merchantId + SPOT-KR- prefix)
+    const isCourierOrder = order.merchantId === null && order.orderNumber.startsWith('SPOT-KR-');
 
     // Validate driver zone matches order zone (kota aktif filter)
     if (driver.zoneCityId) {
@@ -179,7 +179,7 @@ export async function POST(request: NextRequest) {
 
     // Determine new status after driver accepts
     const newStatus = isCourierOrder
-      ? 'PICKED_UP' // Courier orders: PENDING → PICKED_UP (driver goes to pickup directly)
+      ? 'ACCEPTED_MERCHANT' // Courier: PENDING → ACCEPTED_MERCHANT (Diterima Driver)
       : order.status === 'READY' ? 'PICKED_UP' : order.status; // Regular orders
 
     // Accept order and assign driver
@@ -202,9 +202,11 @@ export async function POST(request: NextRequest) {
         data: {
           orderId,
           status: newStatus,
-          note: newStatus === 'PICKED_UP'
-            ? `Driver ${driver.id} picked up the order`
-            : `Driver ${driver.id} accepted the order`,
+          note: isCourierOrder
+            ? `Driver ${driver.id} accepted courier order`
+            : newStatus === 'PICKED_UP'
+              ? `Driver ${driver.id} picked up the order`
+              : `Driver ${driver.id} accepted the order`,
         },
       });
 
@@ -280,8 +282,12 @@ export async function PUT(request: NextRequest) {
     }
 
     // Reject order - unassign driver and revert status
-    // If it was PICKED_UP, revert to READY. Otherwise keep current status.
-    const previousStatus = order.status === 'PICKED_UP' ? 'READY' : order.status;
+    // For courier: ACCEPTED_MERCHANT → PENDING (was never merchant step)
+    // For regular: PICKED_UP → READY
+    const isCourierReject = !order.merchantId && order.orderNumber.startsWith('SPOT-KR-');
+    const previousStatus = isCourierReject
+      ? 'PENDING'
+      : order.status === 'PICKED_UP' ? 'READY' : order.status;
 
     const updatedOrder = await db.$transaction(async (tx) => {
       const updated = await tx.order.update({

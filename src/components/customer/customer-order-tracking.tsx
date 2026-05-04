@@ -28,7 +28,7 @@ import {
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { Order } from '@/lib/types';
-import { ORDER_STATUSES } from '@/lib/constants';
+import { ORDER_STATUSES, COURIER_ORDER_STATUSES } from '@/lib/constants';
 import { getWhatsAppUrl } from '@/lib/utils';
 import {
   ArrowLeft, MapPin, Clock, Phone,
@@ -195,7 +195,8 @@ export function CustomerOrderTracking() {
   const isCourier = order.orderNumber.startsWith('SPOT-KR-') || !order.merchantId;
   const isDelivered = order.status === 'DELIVERED';
   const canRate = isDelivered && !order.ratedByCustomer;
-  const currentStatusIdx = ORDER_STATUSES.findIndex(s => s.value === order.status);
+  const displayStatuses = isCourier ? COURIER_ORDER_STATUSES : ORDER_STATUSES;
+  const currentStatusIdx = displayStatuses.findIndex(s => s.value === order.status);
   const isCancelled = order.status === 'CANCELLED';
   const canCancel = CANCELLABLE_STATUSES.includes(order.status);
 
@@ -316,6 +317,16 @@ export function CustomerOrderTracking() {
               <div>
                 <p className="font-semibold text-red-700">Pesanan Dibatalkan</p>
                 <p className="text-sm text-red-500">Pesanan ini telah dibatalkan</p>
+              </div>
+            </div>
+          {isCourier ? (
+            <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+              <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                <Truck className="h-5 w-5 text-blue-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-blue-700">🚚 Pesanan Kurir</p>
+                <p className="text-sm text-blue-500">{order.notes?.replace('[KURIR] ', '') || 'Detail barang'}</p>
               </div>
             </div>
           ) : (
