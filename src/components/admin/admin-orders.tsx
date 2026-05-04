@@ -73,7 +73,7 @@ const DEFAULT_COMMISSION: CommissionSettings = {
   driver_commission: 2000,
   merchant_commission: 1500,
   tax_rate: 10,
-  service_fee_rate: 5,
+  service_fee_rate: 2500,
 };
 
 const ITEMS_PER_PAGE = 15;
@@ -356,7 +356,7 @@ export function AdminOrders() {
                                         <Receipt className="h-3.5 w-3.5 text-blue-500" />
                                         Biaya Layanan
                                         <span className="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded font-medium">
-                                          {commission.service_fee_rate}%
+                                          Rp {commission.service_fee_rate.toLocaleString('id-ID')}/transaksi
                                         </span>
                                       </span>
                                       <span className="font-medium text-blue-700">{formatCurrency(order.serviceFee)}</span>

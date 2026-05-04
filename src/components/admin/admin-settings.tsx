@@ -76,9 +76,9 @@ export function AdminSettings() {
       setLoading(true);
       const result = await api.get<SettingsMap>('/settings');
       setSettings(result);
-      setAppName(result.app_name || 'SPOT');
+      setAppName(result.app_name || result.appName || 'SPOT');
       setSlogan(result.slogan || '');
-      setCompanyName(result.company_name || '');
+      setCompanyName(result.company_name || result.companyName || '');
       setLogo(result.logo || '');
       setWhatsapp(result.whatsapp || '');
     } catch (err) {
@@ -116,9 +116,9 @@ export function AdminSettings() {
         companyName: fresh.company_name || newSettings.company_name,
         logo: fresh.logo || newSettings.logo,
         whatsapp: fresh.whatsapp || newSettings.whatsapp,
-        driverCommission: parseFloat(fresh.driver_commission || settings.driver_commission || '0'),
-        merchantCommission: parseFloat(fresh.merchant_commission || settings.merchant_commission || '0'),
-        taxRate: parseFloat(fresh.tax_rate || settings.tax_rate || '0'),
+        driverCommission: parseFloat(fresh.driver_commission || fresh.driverCommission || settings.driver_commission || '0'),
+        merchantCommission: parseFloat(fresh.merchant_commission || fresh.merchantCommission || settings.merchant_commission || '0'),
+        taxRate: parseFloat(fresh.tax_rate || fresh.taxRate || settings.tax_rate || '0'),
         serviceFeeRate: parseFloat(fresh.service_fee_rate || settings.service_fee_rate || '0'),
       });
 

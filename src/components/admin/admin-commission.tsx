@@ -33,9 +33,9 @@ export function AdminCommission() {
       setLoading(true);
       const result = await api.get<SettingsMap>('/settings');
       setSettings(result);
-      setDriverCommission(result.driver_commission || '2000');
-      setMerchantCommission(result.merchant_commission || '1500');
-      setTaxRate(result.tax_rate || '10');
+      setDriverCommission(result.driver_commission || result.driverCommission || '2000');
+      setMerchantCommission(result.merchant_commission || result.merchantCommission || '1500');
+      setTaxRate(result.tax_rate || result.taxRate || '10');
       setServiceFee(result.service_fee_rate || '5');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Gagal memuat pengaturan');
@@ -57,7 +57,7 @@ export function AdminCommission() {
     if (isNaN(dc) || dc < 0) { toast.error('Komisi driver harus bernilai positif'); return; }
     if (isNaN(mc) || mc < 0) { toast.error('Komisi merchant harus bernilai positif'); return; }
     if (isNaN(tr) || tr < 0 || tr > 100) { toast.error('Pajak harus antara 0-100%'); return; }
-    if (isNaN(sf) || sf < 0) { toast.error('Biaya layanan harus bernilai positif'); return; }
+    if (isNaN(sf) || sf < 0) { toast.error('Biaya layanan harus bernilai positif (Rp)'); return; }
 
     setSaving(true);
     try {
@@ -253,34 +253,34 @@ export function AdminCommission() {
                 <div className="bg-blue-50 p-2 rounded-lg"><Receipt className="h-5 w-5 text-blue-600" /></div>
                 Biaya Layanan
               </CardTitle>
-              <CardDescription>Biaya layanan persentase yang ditambahkan ke setiap pesanan</CardDescription>
+              <CardDescription>Biaya layanan flat yang ditambahkan ke setiap pesanan</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="service-fee">Tarif Biaya Layanan (%)</Label>
+                <Label htmlFor="service-fee">Biaya Layanan per Transaksi (Rp)</Label>
                 <div className="relative mt-1">
-                  <Receipt className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="service-fee"
                     type="number"
                     min="0"
-                    max="100"
-                    step="0.1"
+                    step="500"
                     value={serviceFee}
                     onChange={e => setServiceFee(e.target.value)}
                     className="pl-9"
+                    placeholder="2500"
                   />
                 </div>
               </div>
               <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>Biaya layanan (service fee) dihitung sebagai persentase dari subtotal pesanan. Biaya ini merupakan pendapatan langsung platform.</span>
+                <span>Biaya layanan flat ditambahkan ke setiap pesanan sebagai pendapatan langsung platform. Nilai yang sama dikenakan ke semua pesanan.</span>
               </div>
               {serviceFee && parseFloat(serviceFee) > 0 && (
                 <div className="bg-blue-50 p-3 rounded-lg">
-                  <p className="text-sm text-muted-foreground">Contoh perhitungan (subtotal Rp 50.000):</p>
+                  <p className="text-sm text-muted-foreground">Contoh (subtotal Rp 50.000):</p>
                   <p className="text-sm font-semibold text-blue-700 mt-1">
-                    Biaya Layanan: {fmtRp(parseFloat(serviceFee) / 100 * 50000)}
+                    Biaya Layanan: {fmtRp(parseFloat(serviceFee))} (flat per transaksi)
                   </p>
                 </div>
               )}

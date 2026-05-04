@@ -88,7 +88,7 @@ export function CustomerKurir() {
 
   // Settings (tax rate, service fee rate)
   const [taxRate, setTaxRate] = useState(10);
-  const [serviceFeeRate, setServiceFeeRate] = useState(5);
+  const [serviceFeeRate, setServiceFeeRate] = useState(2500);
 
   // Submit
   const [submitting, setSubmitting] = useState(false);
@@ -139,7 +139,7 @@ export function CustomerKurir() {
       try {
         const settingsData = await api.get<Record<string, string>>('/settings');
         const tr = parseFloat(settingsData?.['taxRate'] || settingsData?.['tax_rate'] || '10');
-        const sr = parseFloat(settingsData?.['service_fee_rate'] || '5');
+        const sr = parseFloat(settingsData?.['service_fee_rate'] || '2500');
         setTaxRate(tr);
         setServiceFeeRate(sr);
       } catch {
@@ -189,7 +189,7 @@ export function CustomerKurir() {
   // Calculate tax, service fee and total
   useEffect(() => {
     const t = Math.round(deliveryFee * (taxRate / 100));
-    const sf = Math.round(deliveryFee * (serviceFeeRate / 100));
+    const sf = Math.round(serviceFeeRate);
     const dt = Math.max(0, parseInt(danaTalangan) || 0);
     setTax(t);
     setServiceFee(sf);
@@ -701,7 +701,7 @@ export function CustomerKurir() {
               <span>{deliveryFee > 0 ? formatCurrency(tax) : '—'}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Biaya Layanan ({serviceFeeRate}%)</span>
+              <span className="text-gray-600">Biaya Layanan</span>
               <span>{deliveryFee > 0 ? formatCurrency(serviceFee) : '—'}</span>
             </div>
             <Separator />
@@ -804,7 +804,7 @@ export function CustomerKurir() {
                     <span>{formatCurrency(tax)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Biaya Layanan ({serviceFeeRate}%)</span>
+                    <span className="text-gray-600">Biaya Layanan</span>
                     <span>{formatCurrency(serviceFee)}</span>
                   </div>
                   {dtValue > 0 && (

@@ -217,12 +217,12 @@ export async function POST(request: NextRequest) {
     }
 
     const taxRate = parseFloat(settingsMap['taxRate'] || settingsMap['tax_rate'] || '10');
-    const serviceFeeRate = parseFloat(settingsMap['service_fee_rate'] || '5');
+    const serviceFeeRate = parseFloat(settingsMap['service_fee_rate'] || '2500');
     const baseDeliveryFee = parseFloat(settingsMap['base_delivery_fee'] || settingsMap['baseDeliveryFee'] || '5000');
 
     const tax = subtotal * (taxRate / 100);
-    // serviceFee is a percentage of subtotal
-    const serviceFee = Math.round(subtotal * (serviceFeeRate / 100));
+    // serviceFee is flat per transaction (Rp)
+    const serviceFee = Math.round(serviceFeeRate);
 
     // Calculate delivery fee using OSRM with Haversine fallback
     let deliveryFee = baseDeliveryFee;

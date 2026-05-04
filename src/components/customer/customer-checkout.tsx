@@ -50,7 +50,7 @@ export function CustomerCheckout() {
   const [tax, setTax] = useState(0);
   const [serviceFee, setServiceFee] = useState(0);
   const [taxRate, setTaxRate] = useState(0.1);
-  const [serviceFeeRate, setServiceFeeRate] = useState(5);
+  const [serviceFeeRate, setServiceFeeRate] = useState(2500);
 
   // Payment
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('CASH');
@@ -119,7 +119,7 @@ export function CustomerCheckout() {
         const settings = appSettings;
         if (settings) {
           setTaxRate(settings.taxRate / 100);
-          setServiceFeeRate(settings.serviceFeeRate);
+          setServiceFeeRate(settings.serviceFeeRate || 2500);
         } else {
           // Fetch settings directly — GET /api/settings returns flat map
           try {
@@ -127,7 +127,7 @@ export function CustomerCheckout() {
             const s = settingsData;
             if (s) {
               setTaxRate(parseFloat(s.taxRate || s.tax_rate || '10') / 100);
-              setServiceFeeRate(parseFloat(s.service_fee_rate || '5'));
+              setServiceFeeRate(parseFloat(s.service_fee_rate || '2500'));
             }
           } catch { /* use defaults */ }
         }
@@ -143,7 +143,7 @@ export function CustomerCheckout() {
   // Calculate fees when subtotal or settings change
   useEffect(() => {
     setTax(Math.round(subtotal * taxRate));
-    setServiceFee(Math.round(subtotal * (serviceFeeRate / 100)));
+    setServiceFee(Math.round(serviceFeeRate));
   }, [subtotal, taxRate, serviceFeeRate]);
 
   // Distance info from OSRM
@@ -469,7 +469,7 @@ export function CustomerCheckout() {
               <span>{formatCurrency(tax)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Biaya Layanan ({serviceFeeRate}%)</span>
+              <span className="text-gray-600">Biaya Layanan</span>
               <span>{formatCurrency(serviceFee)}</span>
             </div>
             {promoDiscount > 0 && (

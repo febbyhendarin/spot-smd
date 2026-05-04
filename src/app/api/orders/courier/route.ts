@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
     const baseDeliveryFee = parseFloat(settingsMap['base_delivery_fee'] || '5000');
     const perKmRate = parseFloat(settingsMap['delivery_fee_per_km'] || '2000');
     const maxDeliveryFee = parseFloat(settingsMap['max_delivery_fee'] || '50000');
-    const serviceFeeRate = parseFloat(settingsMap['service_fee_rate'] || '5');
+    const serviceFeeRate = parseFloat(settingsMap['service_fee_rate'] || '2500');
     const taxRate = parseFloat(settingsMap['taxRate'] || settingsMap['tax_rate'] || '10');
 
     let deliveryFee = baseDeliveryFee;
@@ -135,8 +135,8 @@ export async function POST(request: NextRequest) {
     // Calculate tax on delivery fee (for courier, subtotal=0, so tax is on deliveryFee)
     const tax = Math.round(deliveryFee * (taxRate / 100));
 
-    // Calculate service fee (percentage of delivery fee)
-    const serviceFee = Math.round(deliveryFee * (serviceFeeRate / 100));
+    // Calculate service fee (flat per transaction)
+    const serviceFee = Math.round(serviceFeeRate);
 
     // Handle dana talangan
     let danaTalanganFee = 0;
