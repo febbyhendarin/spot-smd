@@ -29,6 +29,9 @@ import {
   Utensils,
   ImageOff,
   Search,
+  ImageIcon,
+  X,
+  Loader2,
 } from 'lucide-react';
 
 const formatRp = (n: number) =>
@@ -69,6 +72,7 @@ export function MerchantMenu() {
   const [itemImage, setItemImage] = useState('');
   const [itemAvailable, setItemAvailable] = useState(true);
   const [itemSaving, setItemSaving] = useState(false);
+  const [imageUploading, setImageUploading] = useState(false);
 
   // Delete confirmation
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -232,6 +236,68 @@ export function MerchantMenu() {
       await fetchMenu(merchantId);
     } catch {
       toast.error('Gagal mengubah ketersediaan');
+    }
+  };
+
+  // Image upload with compression
+  const compressImage = (file: File, maxSize: number, maxFileSizeKB: number): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          const ratio = Math.min(maxSize / width, maxSize / height, 1);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) { reject(new Error('Canvas context failed')); return; }
+          ctx.drawImage(img, 0, 0, width, height);
+          let quality = 0.9;
+          const tryCompress = (): string => {
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const sizeKB = Math.round((dataUrl.length - `data:image/jpeg;base64,`.length) * 3 / 4 / 1024);
+            if (sizeKB > maxFileSizeKB && quality > 0.1) {
+              quality -= 0.1;
+              return tryCompress();
+            }
+            return dataUrl;
+          };
+          resolve(tryCompress());
+        };
+        img.onerror = () => reject(new Error('Failed to load image'));
+        img.src = e.target?.result as string;
+      };
+      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      toast.error('File harus berupa gambar');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('Ukuran file maksimal 5MB');
+      return;
+    }
+    setImageUploading(true);
+    try {
+      const compressed = await compressImage(file, 300, 500);
+      setItemImage(compressed);
+      toast.success('Gambar berhasil diunggah');
+    } catch {
+      toast.error('Gagal mengunggah gambar');
+    } finally {
+      setImageUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -542,14 +608,59 @@ export function MerchantMenu() {
               </Select>
             </div>
             <div>
-              <Label htmlFor="item-image">URL Gambar</Label>
-              <Input
-                id="item-image"
-                placeholder="https://example.com/image.jpg"
-                value={itemImage}
-                onChange={(e) => setItemImage(e.target.value)}
-                className="mt-1.5"
-              />
+              <Label>Gambar Menu</Label>
+              <p className="text-[10px] text-muted-foreground mt-0.5 mb-2">Maks 300x300px, max 500KB (otomatis dikompres)</p>
+              {itemImage ? (
+                <div className="relative mt-1.5">
+                  <div className="w-24 h-24 rounded-lg overflow-hidden border border-gray-200">
+                    <img
+                      src={itemImage}
+                      alt="Preview"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="icon"
+                    className="absolute -top-2 -right-2 h-6 w-6 rounded-full"
+                    onClick={() => setItemImage('')}
+                  >
+                    <X className="h-3 w-3" />
+                  </Button>
+                </div>
+              ) : (
+                <label className="mt-1.5 flex flex-col items-center justify-center w-24 h-24 rounded-lg border-2 border-dashed border-gray-300 hover:border-blue-400 hover:bg-blue-50 cursor-pointer transition-colors">
+                  {imageUploading ? (
+                    <Loader2 className="h-6 w-6 text-blue-500 animate-spin" />
+                  ) : (
+                    <>
+                      <ImageIcon className="h-6 w-6 text-gray-400" />
+                      <span className="text-[10px] text-gray-400 mt-1">Upload</span>
+                    </>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleImageUpload}
+                    disabled={imageUploading}
+                  />
+                </label>
+              )}
+              {!itemImage && (
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleImageUpload}
+                  disabled={imageUploading}
+                  id="item-image-upload"
+                />
+              )}
             </div>
             <div className="flex items-center gap-3">
               <Switch

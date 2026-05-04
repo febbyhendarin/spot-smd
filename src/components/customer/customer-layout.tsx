@@ -12,7 +12,7 @@ import { CustomerNavbar } from './customer-navbar';
 import { CustomerKurir } from './customer-kurir';
 import { useAppStore } from '@/store/app-store';
 import { useCartStore } from '@/store/cart-store';
-import { Home, Search, Clock, User, ShoppingCart, Truck } from 'lucide-react';
+import { Home, Clock, User, ShoppingCart, Truck } from 'lucide-react';
 
 export function CustomerLayout() {
   const { currentPage, navigate } = useAppStore();
@@ -21,7 +21,6 @@ export function CustomerLayout() {
 
   const NAV_ITEMS = [
     { page: 'customer-home', label: 'Home', icon: Home },
-    { page: 'customer-search', label: 'Cari', icon: Search },
     { page: 'customer-cart', label: 'Keranjang', icon: ShoppingCart, badge: itemCount },
     { page: 'customer-kurir', label: 'Kurir', icon: Truck },
     { page: 'customer-order-history', label: 'Pesanan', icon: Clock },
