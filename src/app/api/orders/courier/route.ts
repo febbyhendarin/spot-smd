@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
       where: { userId: authUser.userId },
     });
     if (!customer) {
-      return NextResponse.json({ error: 'Customer profile not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Customer profile not found' }, { status: 401 });
     }
 
     // Haversine formula for straight-line distance

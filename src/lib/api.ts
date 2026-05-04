@@ -14,6 +14,15 @@ export async function apiFetch<T>(endpoint: string, options?: RequestInit): Prom
     },
   });
 
+  // Auto-logout on 401 (Unauthorized) or 404 on auth/me (user not found after reset)
+  if (res.status === 401 || res.status === 403) {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('spot-app-store');
+      window.location.reload();
+    }
+    throw new Error('Session expired. Please log in again.');
+  }
+
   if (!res.ok) {
     const error = await res.json().catch(() => ({ error: 'Request failed' }));
     throw new Error(error.error || error.message || `HTTP ${res.status}`);

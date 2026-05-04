@@ -22,7 +22,7 @@ export async function PUT(request: NextRequest) {
     });
 
     if (!user) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
+      return NextResponse.json({ error: 'User not found' }, { status: 401 });
     }
 
     // Update user fields (name, phone) for all roles
@@ -158,11 +158,11 @@ export async function GET(request: NextRequest) {
     });
 
     if (!user) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
+      return NextResponse.json({ error: 'User not found' }, { status: 401 });
     }
 
     if (!user.isActive) {
-      return NextResponse.json({ error: 'Account has been suspended' }, { status: 403 });
+      return NextResponse.json({ error: 'Account has been suspended' }, { status: 401 });
     }
 
     let profile = null;

@@ -20,19 +20,19 @@ export async function GET(request: NextRequest) {
     if (authUser.role === 'CUSTOMER') {
       const customer = await db.customer.findUnique({ where: { userId: authUser.userId } });
       if (!customer) {
-        return NextResponse.json({ error: 'Customer profile not found' }, { status: 404 });
+        return NextResponse.json({ error: 'Customer profile not found' }, { status: 401 });
       }
       where.customerId = customer.id;
     } else if (authUser.role === 'MERCHANT') {
       const merchant = await db.merchant.findUnique({ where: { userId: authUser.userId } });
       if (!merchant) {
-        return NextResponse.json({ error: 'Merchant profile not found' }, { status: 404 });
+        return NextResponse.json({ error: 'Merchant profile not found' }, { status: 401 });
       }
       where.merchantId = merchant.id;
     } else if (authUser.role === 'DRIVER') {
       const driver = await db.driver.findUnique({ where: { userId: authUser.userId } });
       if (!driver) {
-        return NextResponse.json({ error: 'Driver profile not found' }, { status: 404 });
+        return NextResponse.json({ error: 'Driver profile not found' }, { status: 401 });
       }
       where.driverId = driver.id;
     }
