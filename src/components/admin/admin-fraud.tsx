@@ -190,7 +190,7 @@ export function AdminFraud() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
+      <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
         {([
           ['all', 'Semua Aktivitas', Shield],
           ['cancelled', 'Pesanan Dibatalkan', XCircle],
@@ -256,7 +256,7 @@ export function AdminFraud() {
                             <TableCell className="text-center text-sm text-red-600 font-medium">{user.cancelledCount}</TableCell>
                             <TableCell className="text-center">
                               <div className="flex items-center justify-center gap-2">
-                                <div className="w-16 h-2 bg-gray-100 rounded-full overflow-hidden">
+                                <div className="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
                                   <div
                                     className="h-full bg-red-500 rounded-full"
                                     style={{ width: `${Math.min(user.cancelRate * 100, 100)}%` }}

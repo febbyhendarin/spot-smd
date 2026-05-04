@@ -318,16 +318,16 @@ export function DeliveryMap({
   };
 
   return (
-    <div className="relative w-full h-52 sm:h-64 md:h-80 rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+    <div className="relative w-full h-52 sm:h-64 md:h-80 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
       {/* Map container */}
       <div ref={mapContainerRef} className="absolute inset-0" />
 
       {/* Loading overlay */}
       {!mapLoaded && (
-        <div className="absolute inset-0 z-[1001] bg-gray-100 flex items-center justify-center">
+        <div className="absolute inset-0 z-[1001] bg-slate-100 flex items-center justify-center">
           <div className="flex flex-col items-center gap-2">
             <Loader2 className="h-6 w-6 animate-spin text-sky-400" />
-            <span className="text-xs text-gray-500">Memuat peta...</span>
+            <span className="text-xs text-slate-500">Memuat peta...</span>
           </div>
         </div>
       )}
@@ -338,7 +338,7 @@ export function DeliveryMap({
           <Button
             size="icon"
             variant="secondary"
-            className="h-9 w-9 bg-white shadow-md border hover:bg-gray-50"
+            className="h-9 w-9 bg-white shadow-md border hover:bg-slate-50"
             onClick={handleCenterOnDriver}
             title="Lokasi Saya"
           >
@@ -347,7 +347,7 @@ export function DeliveryMap({
           <Button
             size="icon"
             variant="secondary"
-            className="h-9 w-9 bg-white shadow-md border hover:bg-gray-50"
+            className="h-9 w-9 bg-white shadow-md border hover:bg-slate-50"
             onClick={handleFitRoute}
             title="Lihat Rute"
           >
@@ -358,19 +358,19 @@ export function DeliveryMap({
 
       {/* Legend overlay - top left */}
       {mapLoaded && (
-        <div className="absolute top-3 left-3 z-[1001] bg-white/90 backdrop-blur-sm rounded-lg border border-gray-200 p-2 shadow-sm">
+        <div className="absolute top-3 left-3 z-[1001] bg-white/90 backdrop-blur-sm rounded-lg border border-slate-200 p-2 shadow-sm">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-3 rounded-full bg-amber-500" />
-              <span className="text-[10px] text-gray-600 font-medium">Penjemputan</span>
+              <span className="text-[10px] text-slate-600 font-medium">Penjemputan</span>
             </div>
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-3 rounded-full bg-red-500" />
-              <span className="text-[10px] text-gray-600 font-medium">Tujuan</span>
+              <span className="text-[10px] text-slate-600 font-medium">Tujuan</span>
             </div>
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="text-[10px] text-gray-600 font-medium">Lokasi Saya</span>
+              <span className="text-[10px] text-slate-600 font-medium">Lokasi Saya</span>
             </div>
           </div>
         </div>
@@ -404,10 +404,10 @@ export function DeliveryMap({
           <div className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium shadow-sm ${
             trackingActive
               ? 'bg-green-50 text-green-700 border border-green-200'
-              : 'bg-gray-100 text-gray-500 border border-gray-200'
+              : 'bg-slate-100 text-slate-500 border border-slate-200'
           }`}>
             <div className={`w-1.5 h-1.5 rounded-full ${
-              trackingActive ? 'bg-green-500 animate-pulse' : 'bg-gray-400'
+              trackingActive ? 'bg-green-500 animate-pulse' : 'bg-slate-400'
             }`} />
             {trackingActive ? 'GPS Aktif' : 'GPS Menunggu'}
           </div>
@@ -417,9 +417,9 @@ export function DeliveryMap({
       {/* Driver location info */}
       {mapLoaded && driverLocation && (
         <div className="absolute bottom-3 right-3 z-[1001]">
-          <div className="bg-white/90 backdrop-blur-sm rounded-lg border border-gray-200 px-2.5 py-1.5 shadow-sm">
-            <div className="text-[10px] text-gray-500 font-medium">Posisi Anda</div>
-            <div className="text-[11px] text-gray-700 font-mono">
+          <div className="bg-white/90 backdrop-blur-sm rounded-lg border border-slate-200 px-2.5 py-1.5 shadow-sm">
+            <div className="text-[10px] text-slate-500 font-medium">Posisi Anda</div>
+            <div className="text-[11px] text-slate-700 font-mono">
               {driverLocation.lat.toFixed(5)}, {driverLocation.lng.toFixed(5)}
             </div>
           </div>

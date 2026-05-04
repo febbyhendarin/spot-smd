@@ -214,7 +214,7 @@ export function AdminDashboard() {
               <p className="text-sm text-muted-foreground text-center py-4">Belum ada data merchant</p>
             ) : (
               topMerchants.map((merchant, idx) => (
-                <div key={merchant.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
+                <div key={merchant.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50">
                   <div className="w-7 h-7 rounded-full bg-sky-100 flex items-center justify-center text-xs font-bold text-sky-400">
                     {idx + 1}
                   </div>
@@ -296,7 +296,7 @@ export function AdminDashboard() {
               <p className="text-sm text-muted-foreground text-center py-4">Belum ada data driver</p>
             ) : (
               topDrivers.map((driver, idx) => (
-                <div key={driver.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
+                <div key={driver.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50">
                   <div className="w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center text-xs font-bold text-emerald-600">
                     {idx + 1}
                   </div>

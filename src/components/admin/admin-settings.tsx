@@ -231,11 +231,11 @@ export function AdminSettings() {
               <div>
                 <Label>Upload Logo</Label>
                 <div className="mt-2 flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden bg-gray-50 flex-shrink-0">
+                  <div className="w-16 h-16 rounded-xl border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden bg-slate-50 flex-shrink-0">
                     {logo ? (
                       <img src={logo} alt="Logo" className="w-full h-full object-contain p-1" />
                     ) : (
-                      <ImageIcon className="h-6 w-6 text-gray-300" />
+                      <ImageIcon className="h-6 w-6 text-slate-300" />
                     )}
                   </div>
                   <div className="flex flex-col gap-2">
@@ -358,23 +358,23 @@ export function AdminSettings() {
               <div>
                 <p className="text-xs text-muted-foreground mb-2">Ringkasan</p>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                  <div className="flex items-center justify-between text-sm p-2 bg-slate-50 rounded-lg">
                     <span className="text-muted-foreground">Nama</span>
                     <span className="font-medium">{appName || '-'}</span>
                   </div>
-                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                  <div className="flex items-center justify-between text-sm p-2 bg-slate-50 rounded-lg">
                     <span className="text-muted-foreground">Slogan</span>
                     <span className="font-medium text-right max-w-[60%] truncate">{slogan || '-'}</span>
                   </div>
-                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                  <div className="flex items-center justify-between text-sm p-2 bg-slate-50 rounded-lg">
                     <span className="text-muted-foreground">Perusahaan</span>
                     <span className="font-medium">{companyName || '-'}</span>
                   </div>
-                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                  <div className="flex items-center justify-between text-sm p-2 bg-slate-50 rounded-lg">
                     <span className="text-muted-foreground">WhatsApp</span>
                     <span className="font-medium">{whatsapp || <span className="text-muted-foreground">Tidak diatur</span>}</span>
                   </div>
-                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                  <div className="flex items-center justify-between text-sm p-2 bg-slate-50 rounded-lg">
                     <span className="text-muted-foreground">Logo</span>
                     <span className="font-medium">
                       {logo ? (

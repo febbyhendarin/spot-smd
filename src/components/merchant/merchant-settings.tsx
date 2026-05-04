@@ -317,9 +317,9 @@ export function MerchantSettings() {
                 <div className="flex items-start gap-2">
                   <MapPin className="h-4 w-4 text-sky-400 mt-0.5 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs text-gray-500">Lokasi pickup tersimpan</p>
-                    <p className="text-sm text-gray-700 font-medium line-clamp-2 mt-0.5">{address || 'Alamat tersimpan'}</p>
-                    <p className="text-[11px] text-gray-400 mt-1 font-mono">
+                    <p className="text-xs text-slate-500">Lokasi pickup tersimpan</p>
+                    <p className="text-sm text-slate-700 font-medium line-clamp-2 mt-0.5">{address || 'Alamat tersimpan'}</p>
+                    <p className="text-[11px] text-slate-400 mt-1 font-mono">
                       {latitude!.toFixed(6)}, {longitude!.toFixed(6)}
                     </p>
                   </div>
@@ -343,7 +343,7 @@ export function MerchantSettings() {
               id="store-zone"
               value={zoneCityId}
               onChange={(e) => setZoneCityId(e.target.value)}
-              className="w-full h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 appearance-none cursor-pointer transition-colors hover:border-sky-300"
+              className="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 appearance-none cursor-pointer transition-colors hover:border-sky-300"
               style={{
                 backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                 backgroundPosition: 'right 0.75rem center',
@@ -370,11 +370,11 @@ export function MerchantSettings() {
           <div className="space-y-2">
             <Label>Logo Toko</Label>
             <div className="flex items-center gap-4">
-              <div className="h-20 w-20 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
+              <div className="h-20 w-20 rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
                 {logo ? (
                   <img src={logo} alt="Logo" className="w-full h-full object-cover" />
                 ) : (
-                  <ImageIcon className="h-8 w-8 text-gray-300" />
+                  <ImageIcon className="h-8 w-8 text-slate-300" />
                 )}
               </div>
               <div className="flex-1 space-y-2">
@@ -488,7 +488,7 @@ export function MerchantSettings() {
       </Card>
 
       {/* Save Button - sticky on mobile for easy access */}
-      <div className="sticky bottom-16 sm:bottom-0 z-10 bg-gray-50 pt-4 pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 border-t sm:border-t-0 border-gray-100 sm:bg-transparent flex justify-end">
+      <div className="sticky bottom-16 sm:bottom-0 z-10 bg-slate-50 pt-4 pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 border-t sm:border-t-0 border-slate-100 sm:bg-transparent flex justify-end">
         <Button
           onClick={handleSave}
           disabled={saving || !hasChanges() || !name.trim()}

@@ -290,8 +290,8 @@ export function CustomerCheckout() {
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-4">
           <CheckCircle className="h-10 w-10 text-green-600" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900">Pesanan Berhasil!</h2>
-        <p className="text-gray-500 mt-2">Mengalihkan ke pelacakan pesanan...</p>
+        <h2 className="text-2xl font-bold text-slate-900">Pesanan Berhasil!</h2>
+        <p className="text-slate-500 mt-2">Mengalihkan ke pelacakan pesanan...</p>
         <Loader2 className="h-6 w-6 text-sky-400 animate-spin mt-4" />
       </div>
     );
@@ -324,8 +324,8 @@ export function CustomerCheckout() {
           <CardContent className="space-y-4">
             {/* Pickup */}
             <div>
-              <Label className="text-xs text-gray-500 uppercase">Lokasi Pengambilan</Label>
-              <div className="mt-1 p-3 bg-gray-50 rounded-lg text-sm text-gray-700">
+              <Label className="text-xs text-slate-500 uppercase">Lokasi Pengambilan</Label>
+              <div className="mt-1 p-3 bg-slate-50 rounded-lg text-sm text-slate-700">
                 {pickupAddress || 'Memuat...'}
               </div>
               {/* Pick from Map button for pickup */}
@@ -342,7 +342,7 @@ export function CustomerCheckout() {
             <Separator />
             {/* Destination */}
             <div>
-              <Label className="text-xs text-gray-500 uppercase">Alamat Pengiriman</Label>
+              <Label className="text-xs text-slate-500 uppercase">Alamat Pengiriman</Label>
 
               {/* "Alamat Saya" quick-use button */}
               {hasDefaultAddress && !isUsingDefaultAddress && (
@@ -380,30 +380,30 @@ export function CustomerCheckout() {
                             Default
                           </Badge>
                         </div>
-                        <p className="text-sm text-gray-700 mt-0.5 line-clamp-2">{destAddress}</p>
+                        <p className="text-sm text-slate-700 mt-0.5 line-clamp-2">{destAddress}</p>
                         {hasDestCoords && (
-                          <p className="text-xs text-gray-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
+                          <p className="text-xs text-slate-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
                         )}
                       </div>
                     </div>
                   </div>
                 ) : destAddress ? (
-                  <div className="p-3 rounded-lg border border-gray-200 bg-white">
+                  <div className="p-3 rounded-lg border border-slate-200 bg-white">
                     <div className="flex items-start gap-2">
                       <Navigation className="h-4 w-4 text-sky-400 mt-0.5 flex-shrink-0" />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm text-gray-700 line-clamp-2">{destAddress}</p>
+                        <p className="text-sm text-slate-700 line-clamp-2">{destAddress}</p>
                         {hasDestCoords && (
-                          <p className="text-xs text-gray-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
+                          <p className="text-xs text-slate-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
                         )}
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-lg border border-dashed border-gray-300 bg-gray-50 text-center">
-                    <MapPin className="h-6 w-6 text-gray-300 mx-auto mb-1" />
-                    <p className="text-sm text-gray-400">Belum ada alamat tujuan</p>
-                    <p className="text-xs text-gray-400">Pilih dari peta atau gunakan alamat Anda</p>
+                  <div className="p-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-center">
+                    <MapPin className="h-6 w-6 text-slate-300 mx-auto mb-1" />
+                    <p className="text-sm text-slate-400">Belum ada alamat tujuan</p>
+                    <p className="text-xs text-slate-400">Pilih dari peta atau gunakan alamat Anda</p>
                   </div>
                 )}
               </div>
@@ -448,15 +448,15 @@ export function CustomerCheckout() {
           </CardHeader>
           <CardContent className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Subtotal</span>
+              <span className="text-slate-600">Subtotal</span>
               <span>{formatCurrency(subtotal)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Ongkos Kirim</span>
+              <span className="text-slate-600">Ongkos Kirim</span>
               <span>{hasDestCoords ? formatCurrency(deliveryFee) : '—'}</span>
             </div>
             {routeInfo && routeInfo.distanceKm > 0 && (
-              <div className="flex justify-between text-xs text-gray-400">
+              <div className="flex justify-between text-xs text-slate-400">
                 <span>Estimasi jarak & waktu</span>
                 <span>{routeInfo.distanceKm.toFixed(1)} km • ~{Math.round(routeInfo.durationMinutes)} menit</span>
               </div>
@@ -465,11 +465,11 @@ export function CustomerCheckout() {
               <p className="text-xs text-amber-500">Pilih alamat pengiriman untuk menghitung ongkos kirim</p>
             )}
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Pajak ({(taxRate * 100).toFixed(0)}%)</span>
+              <span className="text-slate-600">Pajak ({(taxRate * 100).toFixed(0)}%)</span>
               <span>{formatCurrency(tax)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Biaya Layanan</span>
+              <span className="text-slate-600">Biaya Layanan</span>
               <span>{formatCurrency(serviceFee)}</span>
             </div>
             {promoDiscount > 0 && (
@@ -479,7 +479,7 @@ export function CustomerCheckout() {
               </div>
             )}
             <div className="flex justify-between text-sm items-center gap-2">
-              <span className="text-gray-600">Dana Talangan</span>
+              <span className="text-slate-600">Dana Talangan</span>
               <Input
                 type="number"
                 min={0}
@@ -502,7 +502,7 @@ export function CustomerCheckout() {
           <CardContent className="p-4">
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <Input
                   placeholder="Masukkan kode promo"
                   value={promoCode}
@@ -539,17 +539,17 @@ export function CustomerCheckout() {
           <CardContent className="space-y-3">
             <button
               className={`w-full flex items-center gap-3 p-3 rounded-lg border-2 transition-colors ${
-                paymentMethod === 'CASH' ? 'border-sky-500 bg-sky-100' : 'border-gray-200 hover:border-gray-300'
+                paymentMethod === 'CASH' ? 'border-sky-500 bg-sky-100' : 'border-slate-200 hover:border-slate-300'
               }`}
               onClick={() => setPaymentMethod('CASH')}
             >
               <Banknote className="h-5 w-5 text-green-600" />
               <div className="flex-1 text-left">
                 <p className="font-medium text-sm">Tunai (Cash)</p>
-                <p className="text-xs text-gray-500">Bayar saat pesanan tiba</p>
+                <p className="text-xs text-slate-500">Bayar saat pesanan tiba</p>
               </div>
               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                paymentMethod === 'CASH' ? 'border-sky-500' : 'border-gray-300'
+                paymentMethod === 'CASH' ? 'border-sky-500' : 'border-slate-300'
               }`}>
                 {paymentMethod === 'CASH' && <div className="w-3 h-3 rounded-full bg-sky-500" />}
               </div>
@@ -557,19 +557,19 @@ export function CustomerCheckout() {
 
             <button
               className={`w-full flex items-center gap-3 p-3 rounded-lg border-2 transition-colors ${
-                paymentMethod === 'WALLET' ? 'border-sky-500 bg-sky-100' : 'border-gray-200 hover:border-gray-300'
+                paymentMethod === 'WALLET' ? 'border-sky-500 bg-sky-100' : 'border-slate-200 hover:border-slate-300'
               }`}
               onClick={() => setPaymentMethod('WALLET')}
             >
               <CreditCard className="h-5 w-5 text-sky-400" />
               <div className="flex-1 text-left">
                 <p className="font-medium text-sm">SPOT Wallet</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                   Saldo: {wallet ? formatCurrency(wallet.balance) : 'Rp 0'}
                 </p>
               </div>
               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                paymentMethod === 'WALLET' ? 'border-sky-500' : 'border-gray-300'
+                paymentMethod === 'WALLET' ? 'border-sky-500' : 'border-slate-300'
               }`}>
                 {paymentMethod === 'WALLET' && <div className="w-3 h-3 rounded-full bg-sky-500" />}
               </div>
@@ -615,7 +615,7 @@ export function CustomerCheckout() {
             <p className="text-xs text-center text-amber-500 mt-1">Pilih alamat pengiriman terlebih dahulu</p>
           )}
           {paymentMethod === 'WALLET' && canPayWithWallet && (
-            <p className="text-xs text-center text-gray-400 mt-1">
+            <p className="text-xs text-center text-slate-400 mt-1">
               Sisa saldo: {formatCurrency((wallet?.balance || 0) - total)}
             </p>
           )}

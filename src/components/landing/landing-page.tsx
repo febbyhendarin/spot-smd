@@ -143,7 +143,7 @@ export function LandingPage() {
               <button
                 key={item.target}
                 onClick={() => scrollTo(item.target)}
-                className="text-sm font-medium text-gray-600 hover:text-sky-400 transition-colors relative group"
+                className="text-sm font-medium text-slate-600 hover:text-sky-400 transition-colors relative group"
               >
                 {item.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 transition-all group-hover:w-full rounded-full" />
@@ -157,13 +157,13 @@ export function LandingPage() {
           </div>
 
           {/* Mobile hamburger */}
-          <button className="md:hidden p-2.5 -mr-2.5 rounded-xl hover:bg-gray-100 transition active:scale-95" onClick={() => setMobileMenuOpen((o) => !o)} aria-label="Toggle menu">
+          <button className="md:hidden p-2.5 -mr-2.5 rounded-xl hover:bg-slate-100 transition active:scale-95" onClick={() => setMobileMenuOpen((o) => !o)} aria-label="Toggle menu">
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
         {/* Mobile slide-down */}
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 overflow-hidden transition-all duration-300" style={{ maxHeight: mobileMenuOpen ? '400px' : '0', opacity: mobileMenuOpen ? 1 : 0 }}>
+        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 overflow-hidden transition-all duration-300" style={{ maxHeight: mobileMenuOpen ? '400px' : '0', opacity: mobileMenuOpen ? 1 : 0 }}>
           <div className="px-4 py-4 space-y-1">
             {[
               { label: 'Home', target: 'hero' },
@@ -171,11 +171,11 @@ export function LandingPage() {
               { label: 'Kota', target: 'cities' },
               { label: 'Tentang', target: 'footer' },
             ].map((item) => (
-              <button key={item.target} onClick={() => scrollTo(item.target)} className="block w-full text-left px-4 py-3 rounded-xl text-gray-700 font-medium hover:bg-sky-100 hover:text-sky-500 transition text-sm">
+              <button key={item.target} onClick={() => scrollTo(item.target)} className="block w-full text-left px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-sky-100 hover:text-sky-500 transition text-sm">
                 {item.label}
               </button>
             ))}
-            <div className="pt-3 mt-2 border-t border-gray-100 grid grid-cols-2 gap-2">
+            <div className="pt-3 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
               <Button variant="outline" className="border-sky-400 text-sky-400 text-sm h-12" onClick={() => { setMobileMenuOpen(false); openLogin(); }}>Login</Button>
               <Button className="bg-sky-500 hover:bg-sky-600 text-white text-sm h-12" onClick={() => { setMobileMenuOpen(false); openRegister(); }}>Daftar</Button>
             </div>
@@ -317,10 +317,10 @@ export function LandingPage() {
               <Zap className="h-3 w-3" />
               Layanan Kami
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Apa yang Bisa Kamu Lakukan?
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-gray-500 max-w-lg mx-auto">
+            <p className="mt-2 text-sm sm:text-base text-slate-500 max-w-lg mx-auto">
               Semua kebutuhan kuliner dan pengiriman dalam genggaman
             </p>
           </FadeIn>
@@ -364,7 +364,7 @@ export function LandingPage() {
               <FadeIn key={s.title} delay={i * 0.08}>
                 <button
                   onClick={s.onClick}
-                  className="group relative w-full bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 overflow-hidden text-left"
+                  className="group relative w-full bg-white rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 overflow-hidden text-left"
                 >
                   {/* Color bar top */}
                   <div className={`h-1 w-full bg-gradient-to-r ${s.color}`} />
@@ -374,8 +374,8 @@ export function LandingPage() {
                     <div className={`w-11 h-11 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center mb-3 shadow-sm`}>
                       <span className="text-xl sm:text-2xl">{s.emoji}</span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-1">{s.title}</h3>
-                    <p className="text-[11px] sm:text-xs text-gray-500 leading-relaxed">{s.desc}</p>
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1">{s.title}</h3>
+                    <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">{s.desc}</p>
                     <div className="flex items-center gap-1 mt-3 text-sky-500 font-semibold text-xs sm:text-sm group-hover:gap-2 transition-all">
                       Mulai
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -391,17 +391,17 @@ export function LandingPage() {
       {/* ──────────────────────────────────────────────────────
           HOW IT WORKS — Step cards (vertical mobile / horizontal desktop)
           ────────────────────────────────────────────────────── */}
-      <section id="how-it-works" className="py-10 sm:py-16 md:py-24 bg-gray-50/80">
+      <section id="how-it-works" className="py-10 sm:py-16 md:py-24 bg-slate-50/80">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-1.5 bg-sky-100 text-sky-500 rounded-full px-3 py-1 text-xs font-semibold mb-3">
               <Clock className="h-3 w-3" />
               Cara Kerja
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Semudah <span className="text-sky-400">1-2-3</span>
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
+            <p className="mt-2 text-sm sm:text-base text-slate-500 max-w-xl mx-auto">
               Pesan makanan hanya dalam tiga langkah
             </p>
           </FadeIn>
@@ -414,17 +414,17 @@ export function LandingPage() {
               { num: '03', icon: Truck, title: 'Diantar Driver', desc: 'Driver terverifikasi mengantar pesanan langsung ke lokasimu' },
             ].map((step, i) => (
               <FadeIn key={step.num} delay={i * 0.12}>
-                <div className="relative bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-all h-full">
+                <div className="relative bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-all h-full">
                   {/* Step number */}
-                  <div className="absolute top-4 right-4 sm:top-5 sm:right-5 text-4xl sm:text-5xl font-black text-gray-100 leading-none select-none">
+                  <div className="absolute top-4 right-4 sm:top-5 sm:right-5 text-4xl sm:text-5xl font-black text-slate-100 leading-none select-none">
                     {step.num}
                   </div>
                   <div className="relative z-10">
                     <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-100 flex items-center justify-center mb-4">
                       <step.icon className="h-6 w-6 sm:h-7 sm:w-7 text-sky-500" />
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1.5">{step.title}</h3>
-                    <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">{step.desc}</p>
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">{step.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">{step.desc}</p>
                   </div>
                   {/* Mobile connector line */}
                   {i < 2 && (
@@ -449,7 +449,7 @@ export function LandingPage() {
               <Star className="h-3 w-3" />
               Keunggulan
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Kenapa Pilih <span className="text-sky-400">{appName}</span>?
             </h2>
           </FadeIn>
@@ -462,12 +462,12 @@ export function LandingPage() {
               { icon: CreditCard, title: 'Bayar Fleksibel', desc: 'Pilih bayar pakai Wallet, tunai, atau metode pembayaran lainnya.' },
             ].map((f, i) => (
               <FadeIn key={f.title} delay={i * 0.08}>
-                <div className="group bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:border-sky-200 transition-all duration-300 h-full">
+                <div className="group bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-sm hover:shadow-lg hover:border-sky-200 transition-all duration-300 h-full">
                   <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-sky-100 group-hover:bg-sky-400 flex items-center justify-center mb-3 transition-colors duration-300">
                     <f.icon className="h-5 w-5 sm:h-6 sm:w-6 text-sky-500 group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-1">{f.title}</h3>
-                  <p className="text-[11px] sm:text-xs text-gray-500 leading-relaxed">{f.desc}</p>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1">{f.title}</h3>
+                  <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">{f.desc}</p>
                 </div>
               </FadeIn>
             ))}
@@ -478,14 +478,14 @@ export function LandingPage() {
       {/* ──────────────────────────────────────────────────────
           CITIES — Horizontal scroll mobile / Grid desktop
           ────────────────────────────────────────────────────── */}
-      <section id="cities" className="py-10 sm:py-16 md:py-24 bg-gray-50/80">
+      <section id="cities" className="py-10 sm:py-16 md:py-24 bg-slate-50/80">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-1.5 bg-sky-100 text-sky-500 rounded-full px-3 py-1 text-xs font-semibold mb-3">
               <MapPin className="h-3 w-3" />
               Wilayah Layanan
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Tersedia di <span className="text-sky-400">Kota Kamu</span>
             </h2>
           </FadeIn>
@@ -498,7 +498,7 @@ export function LandingPage() {
               { name: 'Bandung', subtitle: 'Paris van Java', emoji: '🌸', color: 'from-purple-500 to-violet-500' },
             ].map((city, i) => (
               <FadeIn key={city.name} delay={i * 0.1}>
-                <div className="group min-w-[260px] sm:min-w-0 snap-start bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex-shrink-0 sm:flex-shrink">
+                <div className="group min-w-[260px] sm:min-w-0 snap-start bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex-shrink-0 sm:flex-shrink">
                   {/* Gradient header */}
                   <div className={`relative h-24 sm:h-28 bg-gradient-to-br ${city.color} flex items-center justify-center overflow-hidden`}>
                     <div className="absolute inset-0 bg-white/5" />
@@ -509,7 +509,7 @@ export function LandingPage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900">{city.name}</h3>
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900">{city.name}</h3>
                     <div className="flex items-center gap-1 mt-1 text-sky-500 text-xs font-medium">
                       Pesan sekarang
                       <ChevronRight className="h-3 w-3" />
@@ -568,7 +568,7 @@ export function LandingPage() {
       {/* ──────────────────────────────────────────────────────
           FOOTER
           ────────────────────────────────────────────────────── */}
-      <footer id="footer" className="bg-gray-900 text-gray-400">
+      <footer id="footer" className="bg-slate-900 text-slate-400">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:py-20">
           {/* Mobile: stacked / Desktop: 4 cols */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
@@ -631,10 +631,10 @@ export function LandingPage() {
           </div>
         </div>
 
-        <div className="border-t border-gray-800">
+        <div className="border-t border-slate-800">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs">
             <span>&copy; 2024 {companyName}. All rights reserved.</span>
-            <span className="text-gray-500">Made with ❤️ in Indonesia</span>
+            <span className="text-slate-500">Made with ❤️ in Indonesia</span>
           </div>
         </div>
       </footer>

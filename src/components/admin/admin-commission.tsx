@@ -146,7 +146,7 @@ export function AdminCommission() {
                   />
                 </div>
               </div>
-              <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
+              <div className="bg-slate-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <span>Komisi flat dipotong dari saldo wallet driver setiap pesanan selesai. Contoh: ongkir Rp 10.000 masuk ke wallet driver, lalu dipotong Rp 2.000 untuk platform. Saldo driver bertambah Rp 8.000.</span>
               </div>
@@ -187,7 +187,7 @@ export function AdminCommission() {
                   />
                 </div>
               </div>
-              <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
+              <div className="bg-slate-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <span>Komisi flat dipotong dari saldo wallet merchant setiap pesanan selesai. Contoh: subtotal Rp 50.000 masuk ke wallet merchant, lalu dipotong Rp 1.500 untuk platform. Saldo merchant bertambah Rp 48.500.</span>
               </div>
@@ -231,7 +231,7 @@ export function AdminCommission() {
                   />
                 </div>
               </div>
-              <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
+              <div className="bg-slate-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <span>Pajak dihitung dari subtotal pesanan dan dibebankan kepada pelanggan. Standar PPN Indonesia adalah 11%.</span>
               </div>
@@ -272,7 +272,7 @@ export function AdminCommission() {
                   />
                 </div>
               </div>
-              <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
+              <div className="bg-slate-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <span>Biaya layanan flat ditambahkan ke setiap pesanan sebagai pendapatan langsung platform. Nilai yang sama dikenakan ke semua pesanan.</span>
               </div>

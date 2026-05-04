@@ -172,10 +172,10 @@ export function DriverHome() {
                 <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full ${isOnline ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
               </div>
               <div className="min-w-0">
-                <h2 className="text-base sm:text-lg font-bold text-gray-900">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">
                   {isOnline ? 'Anda sedang Online' : 'Anda sedang Offline'}
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-500">
+                <p className="text-xs sm:text-sm text-slate-500">
                   {isOnline ? 'Pesanan baru akan muncul di sini' : 'Aktifkan untuk menerima pesanan'}
                 </p>
               </div>
@@ -199,8 +199,8 @@ export function DriverHome() {
                 <Package className="w-4 h-4 sm:w-5 sm:h-5 text-sky-400" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Pengiriman Hari Ini</p>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900">{todayDelivered}</p>
+                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Pengiriman Hari Ini</p>
+                <p className="text-xl sm:text-2xl font-bold text-slate-900">{todayDelivered}</p>
               </div>
             </div>
           </CardContent>
@@ -213,8 +213,8 @@ export function DriverHome() {
                 <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Pendapatan Hari Ini</p>
-                <p className="text-lg sm:text-2xl font-bold text-gray-900 truncate">{formatCurrency(todayEarnings)}</p>
+                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Pendapatan Hari Ini</p>
+                <p className="text-lg sm:text-2xl font-bold text-slate-900 truncate">{formatCurrency(todayEarnings)}</p>
               </div>
             </div>
           </CardContent>
@@ -227,8 +227,8 @@ export function DriverHome() {
                 <Star className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Rating</p>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900">
+                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Rating</p>
+                <p className="text-xl sm:text-2xl font-bold text-slate-900">
                   {profile?.rating ? profile.rating.toFixed(1) : '-'}
                 </p>
               </div>
@@ -243,8 +243,8 @@ export function DriverHome() {
                 <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Total Pesanan</p>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900">{profile?.totalOrders ?? 0}</p>
+                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Total Pesanan</p>
+                <p className="text-xl sm:text-2xl font-bold text-slate-900">{profile?.totalOrders ?? 0}</p>
               </div>
             </div>
           </CardContent>
@@ -268,27 +268,27 @@ export function DriverHome() {
                 <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-sky-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
                   <MapPin className="w-7 h-7 sm:w-8 sm:h-8 text-sky-400" />
                 </div>
-                <p className="text-gray-500 font-medium text-sm sm:text-base">Belum ada pesanan baru</p>
-                <p className="text-xs sm:text-sm text-gray-400 mt-1">Pesanan baru akan muncul di sini secara otomatis</p>
+                <p className="text-slate-500 font-medium text-sm sm:text-base">Belum ada pesanan baru</p>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">Pesanan baru akan muncul di sini secara otomatis</p>
               </div>
             ) : (
               <div className="space-y-2 sm:space-y-3 max-h-96 overflow-y-auto -mx-1">
                 {availableOrders.slice(0, 5).map((order) => (
                   <div
                     key={order.id}
-                    className="flex items-center justify-between p-3 sm:p-4 bg-gray-50 rounded-xl hover:bg-sky-100 active:bg-sky-200 transition-colors cursor-pointer"
+                    className="flex items-center justify-between p-3 sm:p-4 bg-slate-50 rounded-xl hover:bg-sky-100 active:bg-sky-200 transition-colors cursor-pointer"
                     onClick={() => navigate('driver-orders')}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
-                        <span className="font-semibold text-sm text-gray-900 truncate">
+                        <span className="font-semibold text-sm text-slate-900 truncate">
                           {order.merchant?.name || 'Merchant'}
                         </span>
                         <Badge variant="outline" className="text-[10px] sm:text-xs shrink-0">
                           {order.orderNumber}
                         </Badge>
                       </div>
-                      <div className="flex items-center gap-3 sm:gap-4 text-xs text-gray-500">
+                      <div className="flex items-center gap-3 sm:gap-4 text-xs text-slate-500">
                         <span className="flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {order.estimatedTime ? formatTime(order.estimatedTime) : '-'}
@@ -301,11 +301,11 @@ export function DriverHome() {
                           +{formatCurrency(order.deliveryFee)}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-400 mt-0.5 sm:mt-1 truncate">
+                      <p className="text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">
                         {order.destinationAddress}
                       </p>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-gray-400 shrink-0" />
+                    <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" />
                   </div>
                 ))}
                 {availableOrders.length > 5 && (
@@ -323,11 +323,11 @@ export function DriverHome() {
       ) : (
         <Card>
           <CardContent className="p-8 sm:p-12 text-center">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
-              <Package className="w-8 h-8 sm:w-10 sm:h-10 text-gray-300" />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-slate-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
+              <Package className="w-8 h-8 sm:w-10 sm:h-10 text-slate-300" />
             </div>
-            <p className="text-gray-500 font-medium text-base sm:text-lg">Anda sedang Offline</p>
-            <p className="text-xs sm:text-sm text-gray-400 mt-2">
+            <p className="text-slate-500 font-medium text-base sm:text-lg">Anda sedang Offline</p>
+            <p className="text-xs sm:text-sm text-slate-400 mt-2">
               Aktifkan toggle di atas untuk mulai menerima pesanan baru
             </p>
           </CardContent>
@@ -343,8 +343,8 @@ export function DriverHome() {
                 <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-sky-400" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Saldo Wallet</p>
-                <p className="text-lg sm:text-xl font-bold text-gray-900 truncate">
+                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Saldo Wallet</p>
+                <p className="text-lg sm:text-xl font-bold text-slate-900 truncate">
                   {formatCurrency(wallet?.balance ?? 0)}
                 </p>
               </div>
@@ -358,8 +358,8 @@ export function DriverHome() {
                 <Navigation className="w-4 h-4 sm:w-5 sm:h-5 text-sky-400" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Kendaraan</p>
-                <p className="text-lg sm:text-xl font-bold text-gray-900">{profile?.vehicleType || '-'}</p>
+                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Kendaraan</p>
+                <p className="text-lg sm:text-xl font-bold text-slate-900">{profile?.vehicleType || '-'}</p>
               </div>
             </div>
           </CardContent>

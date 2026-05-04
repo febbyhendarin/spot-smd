@@ -46,6 +46,11 @@
   --color-spot-blue-light: #38bdf8;
   --color-spot-sky: #38bdf8;
   --color-spot-navy: #0c4a6e;
+  --color-spot-orange: #f97316;
+  --color-spot-green: #22c55e;
+  --color-spot-slate-light: #e2e8f0;
+  --color-spot-slate-text: #64748b;
+  --color-spot-slate-dark: #0f172a;
 }
 
 :root {
@@ -140,6 +145,18 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* ═══ SPOT Theme Palette ═══
+   Primary:     #38BDF8 (sky-400) — Biru Langit utama
+   Hover/Active:#0EA5E9 (sky-500) — Biru lebih gelap
+   Light Blue:  #7DD3FC (sky-300) — Background ringan
+   Soft Blue:   #E0F2FE (sky-100) — Card / section
+   Accent CTA:  #F97316 (orange-500) — Tombol Pesan
+   Success:     #22C55E (green-500) — Order berhasil
+   Section BG:  #F1F5F9 (slate-100) — Abu terang
+   Text Second: #64748B (slate-500) — Teks sekunder
+   Text Primary:#0F172A (slate-900) — Teks utama
+   ════════════════════════════════ */
 
 /* Leaflet overrides */
 .leaflet-container {

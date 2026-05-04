@@ -174,8 +174,8 @@ export function DriverOrders() {
             <div className="w-20 h-20 mx-auto bg-red-50 rounded-full flex items-center justify-center mb-4">
               <WifiOff className="w-10 h-10 text-red-400" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 mb-2">Anda sedang Offline</h3>
-            <p className="text-gray-500">Anda harus Online untuk melihat pesanan baru</p>
+            <h3 className="text-lg font-bold text-slate-900 mb-2">Anda sedang Offline</h3>
+            <p className="text-slate-500">Anda harus Online untuk melihat pesanan baru</p>
           </CardContent>
         </Card>
       </div>
@@ -188,7 +188,7 @@ export function DriverOrders() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShoppingBag className="w-5 h-5 text-sky-400" />
-          <h1 className="text-lg sm:text-xl font-bold text-gray-900">Pesanan Masuk</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900">Pesanan Masuk</h1>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2">
           <div className="flex items-center gap-1.5 text-xs sm:text-sm text-green-600">
@@ -202,7 +202,7 @@ export function DriverOrders() {
       </div>
 
       {/* Auto-refresh indicator */}
-      <div className="flex items-center gap-2 text-xs text-gray-400">
+      <div className="flex items-center gap-2 text-xs text-slate-400">
         <RefreshCw className="w-3 h-3 animate-spin" />
         <span>Auto-refresh setiap 3 detik</span>
       </div>
@@ -214,8 +214,8 @@ export function DriverOrders() {
             <div className="w-20 h-20 mx-auto bg-amber-50 rounded-full flex items-center justify-center mb-4">
               <AlertTriangle className="w-10 h-10 text-amber-500" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 mb-2">Pesanan Baru Disembunyikan</h3>
-            <p className="text-gray-500 text-sm">
+            <h3 className="text-lg font-bold text-slate-900 mb-2">Pesanan Baru Disembunyikan</h3>
+            <p className="text-slate-500 text-sm">
               Anda sedang mengantar 1 pesanan. Selesaikan pesanan saat ini terlebih dahulu, baru pesanan baru akan muncul kembali.
             </p>
           </CardContent>
@@ -226,8 +226,8 @@ export function DriverOrders() {
             <div className="w-20 h-20 mx-auto bg-sky-100 rounded-full flex items-center justify-center mb-4">
               <Package className="w-10 h-10 text-sky-400" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 mb-2">Tidak ada pesanan baru saat ini</h3>
-            <p className="text-gray-500 text-sm">
+            <h3 className="text-lg font-bold text-slate-900 mb-2">Tidak ada pesanan baru saat ini</h3>
+            <p className="text-slate-500 text-sm">
               Pesanan baru dari pelanggan akan muncul di sini secara otomatis
             </p>
           </CardContent>
@@ -237,8 +237,8 @@ export function DriverOrders() {
           {orders.map((order) => {
             const isCourierOrder = order.orderNumber.startsWith('SPOT-KR-');
             const statusInfo = isCourierOrder
-              ? (courierStatusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-800' })
-              : (statusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-800' });
+              ? (courierStatusLabels[order.status] || { label: order.status, color: 'bg-slate-100 text-slate-800' })
+              : (statusLabels[order.status] || { label: order.status, color: 'bg-slate-100 text-slate-800' });
             const itemCount = order.items?.length ?? 0;
             const estimatedEarning = Math.max(0, Math.round(order.deliveryFee - driverCommissionFlat)); // driver gets deliveryFee minus flat commission
 
@@ -275,13 +275,13 @@ export function DriverOrders() {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Penjemputan</p>
-                      <p className="text-sm font-medium text-gray-900 truncate">
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Penjemputan</p>
+                      <p className="text-sm font-medium text-slate-900 truncate">
                         {order.orderNumber.startsWith('SPOT-KR-')
                           ? (order.pickupAddress || 'Lokasi Pengambilan')
                           : (order.merchant?.name || 'Merchant')}
                       </p>
-                      <p className="text-xs text-gray-500 truncate">{order.pickupAddress}</p>
+                      <p className="text-xs text-slate-500 truncate">{order.pickupAddress}</p>
                       {!order.orderNumber.startsWith('SPOT-KR-') && order.merchant?.user?.phone && (
                         <a
                           href={getWhatsAppUrl(order.merchant.user.phone, `Halo, saya driver untuk pesanan #${order.orderNumber}`)}
@@ -312,7 +312,7 @@ export function DriverOrders() {
                   {/* Connector line */}
                   <div className="flex gap-3">
                     <div className="w-4 flex flex-col items-center">
-                      <div className="w-0.5 h-4 bg-gray-200" />
+                      <div className="w-0.5 h-4 bg-slate-200" />
                     </div>
                   </div>
 
@@ -322,9 +322,9 @@ export function DriverOrders() {
                       <MapPin className="w-4 h-4 text-red-500" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Tujuan</p>
-                      <p className="text-xs text-gray-500 mb-0.5">Pelanggan</p>
-                      <p className="text-sm font-medium text-gray-900 truncate">{order.destinationAddress}</p>
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tujuan</p>
+                      <p className="text-xs text-slate-500 mb-0.5">Pelanggan</p>
+                      <p className="text-sm font-medium text-slate-900 truncate">{order.destinationAddress}</p>
                     </div>
                   </div>
 
@@ -333,21 +333,21 @@ export function DriverOrders() {
                   {/* Order Items Summary / Courier Notes */}
                   {order.orderNumber.startsWith('SPOT-KR-') ? (
                     <div>
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
                         Detail Barang
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-slate-600">
                         {order.notes?.replace('[KURIR] ', '') || 'Tidak ada detail'}
                       </p>
                     </div>
                   ) : (
                     <div>
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
                         Item Pesanan
                       </p>
                       <div className="max-h-24 overflow-y-auto space-y-1">
                         {order.items?.slice(0, 5).map((item) => (
-                          <div key={item.id} className="flex justify-between text-xs text-gray-600">
+                          <div key={item.id} className="flex justify-between text-xs text-slate-600">
                             <span className="truncate">
                               {item.quantity}x {item.menuItem?.name || 'Item'}
                             </span>
@@ -358,14 +358,14 @@ export function DriverOrders() {
                           <p className="text-xs text-sky-400">+{itemCount - 5} item lainnya</p>
                         )}
                         {itemCount === 0 && (
-                          <p className="text-xs text-gray-400">Tidak ada item</p>
+                          <p className="text-xs text-slate-400">Tidak ada item</p>
                         )}
                       </div>
                     </div>
                   )}
 
                   {/* Route Info */}
-                  <div className="flex items-center gap-4 text-xs text-gray-500 bg-gray-50 rounded-lg p-3">
+                  <div className="flex items-center gap-4 text-xs text-slate-500 bg-slate-50 rounded-lg p-3">
                     <span className="flex items-center gap-1">
                       <Navigation className="w-3.5 h-3.5" />
                       {order.estimatedDistance ? formatDistance(order.estimatedDistance) : '-'}

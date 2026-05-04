@@ -92,7 +92,7 @@ export function MerchantDashboard() {
 
   const getStatusBadge = (status: string) => {
     const s = ORDER_STATUSES.find((o) => o.value === status);
-    return s ? s.color : 'bg-gray-100 text-gray-800';
+    return s ? s.color : 'bg-slate-100 text-slate-800';
   };
 
   const getStatusLabel = (status: string) => {
@@ -219,7 +219,7 @@ export function MerchantDashboard() {
               {last7Days.map((day, i) => (
                 <div key={i} className="flex items-center gap-2 lg:gap-3">
                   <span className="text-[10px] lg:text-xs text-muted-foreground w-14 lg:w-20 shrink-0">{day.date}</span>
-                  <div className="flex-1 bg-gray-100 rounded-full h-6 lg:h-7 relative overflow-hidden">
+                  <div className="flex-1 bg-slate-100 rounded-full h-6 lg:h-7 relative overflow-hidden">
                     <div
                       className="h-full bg-gradient-to-r from-sky-500 to-sky-400 rounded-full transition-all duration-500 flex items-center justify-end pr-2"
                       style={{ width: `${Math.max((day.revenue / maxRevenue) * 100, day.orders > 0 ? 8 : 0)}%` }}
@@ -316,7 +316,7 @@ export function MerchantDashboard() {
               {recentOrders.map((order) => (
                 <div
                   key={order.id}
-                  className="flex items-center justify-between p-3 rounded-lg border hover:bg-gray-50 transition-colors cursor-pointer"
+                  className="flex items-center justify-between p-3 rounded-lg border hover:bg-slate-50 transition-colors cursor-pointer"
                   onClick={() => {
                     useAppStore.getState().setSelectedOrderId(order.id);
                     navigate('merchant-orders');

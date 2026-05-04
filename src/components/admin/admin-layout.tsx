@@ -70,7 +70,7 @@ export function AdminLayout() {
           <SidebarTrigger />
           <span className="font-medium">{adminNav.find(n => n.page === currentPage)?.label || 'Dashboard'}</span>
         </header>
-        <main className="flex-1 p-4 md:p-6 bg-gray-50 min-h-[calc(100vh-3.5rem)]">
+        <main className="flex-1 p-4 md:p-6 bg-slate-50 min-h-[calc(100vh-3.5rem)]">
           {currentPage === 'admin-dashboard' && <AdminDashboard />}
           {currentPage === 'admin-users' && <AdminUsers />}
           {currentPage === 'admin-merchants' && <AdminMerchants />}

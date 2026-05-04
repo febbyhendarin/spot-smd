@@ -74,7 +74,7 @@ function StarRating({ value, onChange, size = 'md' }: { value: number; onChange?
             className={`${starSize} ${
               star <= (hover || value)
                 ? 'fill-yellow-400 text-yellow-400'
-                : 'fill-gray-200 text-gray-200'
+                : 'fill-slate-200 text-slate-200'
             } transition-colors`}
           />
         </button>
@@ -226,7 +226,7 @@ export function CustomerOrderTracking() {
               <Badge className="bg-sky-100 text-sky-500 border-sky-200 text-xs">📦 Kurir</Badge>
             )}
           </div>
-          <p className="text-sm text-gray-500">#{order.orderNumber}</p>
+          <p className="text-sm text-slate-500">#{order.orderNumber}</p>
         </div>
         {canCancel && (
           <Button
@@ -253,7 +253,7 @@ export function CustomerOrderTracking() {
           />
         )}
         {!order.pickupLat && (
-          <div className="flex items-center justify-center h-full text-gray-400">
+          <div className="flex items-center justify-center h-full text-slate-400">
             <MapPin className="h-8 w-8 mr-2" />
             Peta tidak tersedia
           </div>
@@ -333,19 +333,19 @@ export function CustomerOrderTracking() {
                         <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all ${
                           isCompleted
                             ? 'bg-sky-400 text-white'
-                            : 'bg-gray-100 text-gray-400'
+                            : 'bg-slate-100 text-slate-400'
                         } ${isCurrent ? 'ring-4 ring-sky-100 scale-110' : ''}`}>
                           {isCompleted ? <Check className="h-4 w-4" /> : STATUS_ICONS[status.value]}
                         </div>
                         <span className={`text-[11px] mt-1.5 text-center font-medium leading-tight ${
-                          isCurrent ? 'text-sky-400' : isCompleted ? 'text-gray-700' : 'text-gray-400'
+                          isCurrent ? 'text-sky-400' : isCompleted ? 'text-slate-700' : 'text-slate-400'
                         }`}>
                           {status.label}
                         </span>
                       </div>
                       {!isLast && (
                         <div className={`h-1 w-6 mx-1 rounded-full mt-[-14px] ${
-                          isCompleted ? 'bg-sky-400' : 'bg-gray-200'
+                          isCompleted ? 'bg-sky-400' : 'bg-slate-200'
                         }`} />
                       )}
                     </div>
@@ -366,19 +366,19 @@ export function CustomerOrderTracking() {
                         <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all ${
                           isCompleted
                             ? 'bg-sky-400 text-white'
-                            : 'bg-gray-100 text-gray-400'
+                            : 'bg-slate-100 text-slate-400'
                         } ${isCurrent ? 'ring-4 ring-sky-100 scale-110' : ''}`}>
                           {isCompleted ? <Check className="h-4 w-4" /> : STATUS_ICONS[status.value]}
                         </div>
                         <span className={`text-[11px] mt-1.5 text-center font-medium leading-tight ${
-                          isCurrent ? 'text-sky-400' : isCompleted ? 'text-gray-700' : 'text-gray-400'
+                          isCurrent ? 'text-sky-400' : isCompleted ? 'text-slate-700' : 'text-slate-400'
                         }`}>
                           {status.label}
                         </span>
                       </div>
                       {!isLast && (
                         <div className={`h-1 w-6 mx-1 rounded-full mt-[-14px] ${
-                          isCompleted ? 'bg-sky-400' : 'bg-gray-200'
+                          isCompleted ? 'bg-sky-400' : 'bg-slate-200'
                         }`} />
                       )}
                     </div>
@@ -396,16 +396,16 @@ export function CustomerOrderTracking() {
           <div className="flex items-start gap-3">
             <div className="w-3 h-3 rounded-full bg-sky-400 mt-1.5 flex-shrink-0" />
             <div>
-              <p className="text-xs text-gray-500 uppercase font-medium">Lokasi Pengambilan</p>
-              <p className="text-sm text-gray-700 mt-0.5">{order.pickupAddress}</p>
+              <p className="text-xs text-slate-500 uppercase font-medium">Lokasi Pengambilan</p>
+              <p className="text-sm text-slate-700 mt-0.5">{order.pickupAddress}</p>
             </div>
           </div>
-          <div className="ml-1.5 border-l-2 border-dashed border-gray-300 h-6" />
+          <div className="ml-1.5 border-l-2 border-dashed border-slate-300 h-6" />
           <div className="flex items-start gap-3">
             <div className="w-3 h-3 rounded-full bg-green-600 mt-1.5 flex-shrink-0" />
             <div>
-              <p className="text-xs text-gray-500 uppercase font-medium">Alamat Pengiriman</p>
-              <p className="text-sm text-gray-700 mt-0.5">{order.destinationAddress}</p>
+              <p className="text-xs text-slate-500 uppercase font-medium">Alamat Pengiriman</p>
+              <p className="text-sm text-slate-700 mt-0.5">{order.destinationAddress}</p>
             </div>
           </div>
         </CardContent>
@@ -419,7 +419,7 @@ export function CustomerOrderTracking() {
               <Package className="h-5 w-5 text-sky-400" />
               <h3 className="font-semibold">Detail Barang</h3>
             </div>
-            <p className="text-sm text-gray-700">{order.notes.replace('[KURIR] ', '')}</p>
+            <p className="text-sm text-slate-700">{order.notes.replace('[KURIR] ', '')}</p>
           </CardContent>
         </Card>
       )}
@@ -438,7 +438,7 @@ export function CustomerOrderTracking() {
               </div>
               <div className="flex-1">
                 <h3 className="font-semibold">{order.merchant?.name || 'Merchant'}</h3>
-                <p className="text-sm text-gray-500 truncate">{order.pickupAddress}</p>
+                <p className="text-sm text-slate-500 truncate">{order.pickupAddress}</p>
               </div>
               {order.merchant?.user?.phone ? (
                 <a
@@ -452,7 +452,7 @@ export function CustomerOrderTracking() {
                   </Button>
                 </a>
               ) : (
-                <p className="text-xs text-gray-400 italic">No. WhatsApp belum diatur</p>
+                <p className="text-xs text-slate-400 italic">No. WhatsApp belum diatur</p>
               )}
             </div>
           </CardContent>
@@ -479,12 +479,12 @@ export function CustomerOrderTracking() {
               </div>
               <div className="flex-1">
                 <h3 className="font-semibold">{order.driver.user?.name || 'Driver'}</h3>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-slate-500">
                   {order.driver.vehicleType} {order.driver.vehiclePlate ? `• ${order.driver.vehiclePlate}` : ''}
                 </p>
                 <div className="flex items-center gap-1 mt-1">
                   <span className="text-yellow-500 text-sm">★</span>
-                  <span className="text-sm text-gray-600">{order.driver.rating?.toFixed(1) || '0.0'}</span>
+                  <span className="text-sm text-slate-600">{order.driver.rating?.toFixed(1) || '0.0'}</span>
                 </div>
               </div>
               <div className="flex gap-2 sm:gap-3">
@@ -524,7 +524,7 @@ export function CustomerOrderTracking() {
             <>
               {order.items.map((item) => (
                 <div key={item.id} className="flex justify-between text-sm">
-                  <span className="text-gray-600">
+                  <span className="text-slate-600">
                     {item.quantity}x {item.menuItem?.name || 'Menu'}
                   </span>
                   <span className="font-medium">{formatCurrency(item.price * item.quantity)}</span>
@@ -537,8 +537,8 @@ export function CustomerOrderTracking() {
           {isCourier && order.notes && (
             <>
               <div className="flex justify-between text-sm">
-                <span className="text-gray-600">📦 {order.notes.replace('[KURIR] ', '')}</span>
-                <span className="text-gray-400">—</span>
+                <span className="text-slate-600">📦 {order.notes.replace('[KURIR] ', '')}</span>
+                <span className="text-slate-400">—</span>
               </div>
               <Separator className="my-2" />
             </>
@@ -546,24 +546,24 @@ export function CustomerOrderTracking() {
 
           {!isCourier && (
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Subtotal</span>
+              <span className="text-slate-600">Subtotal</span>
               <span>{formatCurrency(order.subtotal)}</span>
             </div>
           )}
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Ongkos Kirim</span>
+            <span className="text-slate-600">Ongkos Kirim</span>
             <span>{formatCurrency(order.deliveryFee)}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Pajak</span>
+            <span className="text-slate-600">Pajak</span>
             <span>{formatCurrency(order.tax)}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Biaya Layanan</span>
+            <span className="text-slate-600">Biaya Layanan</span>
             <span>{formatCurrency(order.serviceFee)}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Dana Talangan</span>
+            <span className="text-slate-600">Dana Talangan</span>
             <span className={order.danaTalangan > 0 ? 'text-amber-600 font-medium' : ''}>{order.danaTalangan > 0 ? formatCurrency(order.danaTalangan) : 'Rp0'}</span>
           </div>
           <Separator />
@@ -572,7 +572,7 @@ export function CustomerOrderTracking() {
             <span className="text-sky-400">{formatCurrency(order.total)}</span>
           </div>
           <div className="flex justify-between text-sm mt-1">
-            <span className="text-gray-500">Metode Pembayaran</span>
+            <span className="text-slate-500">Metode Pembayaran</span>
             <Badge variant="outline" className="text-xs">
               {order.paymentMethod === 'WALLET' ? '💳 Wallet' : '💵 Tunai'}
             </Badge>
@@ -654,11 +654,11 @@ export function CustomerOrderTracking() {
                   </div>
                   <div>
                     <p className="font-semibold text-sm">{order.merchant.name}</p>
-                    <p className="text-xs text-gray-500">Merchant</p>
+                    <p className="text-xs text-slate-500">Merchant</p>
                   </div>
                 </div>
                 <div className="pl-1">
-                  <p className="text-xs text-gray-500 mb-1.5">Rating Merchant</p>
+                  <p className="text-xs text-slate-500 mb-1.5">Rating Merchant</p>
                   <StarRating value={merchantRating} onChange={setMerchantRating} />
                 </div>
                 {merchantRating > 0 && (
@@ -686,13 +686,13 @@ export function CustomerOrderTracking() {
                   </div>
                   <div>
                     <p className="font-semibold text-sm">{order.driver.user?.name || 'Driver'}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-slate-500">
                       {order.driver.vehicleType} {order.driver.vehiclePlate ? `• ${order.driver.vehiclePlate}` : ''}
                     </p>
                   </div>
                 </div>
                 <div className="pl-1">
-                  <p className="text-xs text-gray-500 mb-1.5">Rating Driver</p>
+                  <p className="text-xs text-slate-500 mb-1.5">Rating Driver</p>
                   <StarRating value={driverRating} onChange={setDriverRating} />
                 </div>
                 {driverRating > 0 && (

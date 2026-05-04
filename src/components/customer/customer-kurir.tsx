@@ -276,8 +276,8 @@ export function CustomerKurir() {
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-4">
           <CheckCircle className="h-10 w-10 text-green-600" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900">Kurir Dipesan!</h2>
-        <p className="text-gray-500 mt-2">Driver akan segera menuju lokasi pengambilan Anda</p>
+        <h2 className="text-2xl font-bold text-slate-900">Kurir Dipesan!</h2>
+        <p className="text-slate-500 mt-2">Driver akan segera menuju lokasi pengambilan Anda</p>
         <Button
           className="mt-6 bg-orange-500 hover:bg-orange-600"
           onClick={() => { setSuccess(false); }}
@@ -312,7 +312,7 @@ export function CustomerKurir() {
           </div>
           <div className="flex-1">
             <h1 className="text-lg sm:text-xl font-bold">SPOT Kurir</h1>
-            <p className="text-xs text-gray-500">Antar barang ke tujuan</p>
+            <p className="text-xs text-slate-500">Antar barang ke tujuan</p>
           </div>
           {/* Refresh button for orders */}
           <Button
@@ -331,7 +331,7 @@ export function CustomerKurir() {
       {/* Active Courier Orders */}
       <div className="space-y-3 mb-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
+          <h2 className="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
             <Clock className="h-4 w-4 text-sky-400" />
             Pesanan Kurir Aktif
           </h2>
@@ -348,9 +348,9 @@ export function CustomerKurir() {
         ) : courierOrders.length === 0 ? (
           <Card className="border-dashed">
             <CardContent className="p-4 text-center">
-              <Truck className="h-8 w-8 text-gray-300 mx-auto mb-1.5" />
-              <p className="text-sm text-gray-400">Belum ada pesanan kurir aktif</p>
-              <p className="text-xs text-gray-400 mt-0.5">Buat pesanan kurir baru di bawah</p>
+              <Truck className="h-8 w-8 text-slate-300 mx-auto mb-1.5" />
+              <p className="text-sm text-slate-400">Belum ada pesanan kurir aktif</p>
+              <p className="text-xs text-slate-400 mt-0.5">Buat pesanan kurir baru di bawah</p>
             </CardContent>
           </Card>
         ) : (
@@ -360,28 +360,28 @@ export function CustomerKurir() {
                 {/* Order header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-gray-900">#{order.orderNumber}</span>
+                    <span className="text-sm font-bold text-slate-900">#{order.orderNumber}</span>
                     {getStatusBadge(order.status)}
                   </div>
-                  <span className="text-xs text-gray-400">{formatTime(order.createdAt)}</span>
+                  <span className="text-xs text-slate-400">{formatTime(order.createdAt)}</span>
                 </div>
 
                 {/* Route summary */}
                 <div className="space-y-1.5">
                   <div className="flex items-start gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-sky-400 mt-1 flex-shrink-0" />
-                    <p className="text-xs text-gray-600 line-clamp-1">{order.pickupAddress}</p>
+                    <p className="text-xs text-slate-600 line-clamp-1">{order.pickupAddress}</p>
                   </div>
-                  <div className="ml-1 border-l border-dashed border-gray-300 h-3" />
+                  <div className="ml-1 border-l border-dashed border-slate-300 h-3" />
                   <div className="flex items-start gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-green-600 mt-1 flex-shrink-0" />
-                    <p className="text-xs text-gray-600 line-clamp-1">{order.destinationAddress}</p>
+                    <p className="text-xs text-slate-600 line-clamp-1">{order.destinationAddress}</p>
                   </div>
                 </div>
 
                 {/* Item info from notes */}
                 {order.notes && (
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500">
                     <Package className="h-3.5 w-3.5" />
                     <span className="truncate">{order.notes.replace('[KURIR] ', '')}</span>
                   </div>
@@ -389,7 +389,7 @@ export function CustomerKurir() {
 
                 {/* Cost summary */}
                 <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-3 text-gray-500">
+                  <div className="flex items-center gap-3 text-slate-500">
                     <span>Ongkir {formatCurrency(order.deliveryFee)}</span>
                     {order.tax > 0 && <span>Pajak {formatCurrency(order.tax)}</span>}
                     {order.serviceFee > 0 && <span>Layanan {formatCurrency(order.serviceFee)}</span>}
@@ -409,18 +409,18 @@ export function CustomerKurir() {
                         <div key={s.value} className="flex items-center flex-shrink-0">
                           <div className="flex flex-col items-center" style={{ minWidth: '52px' }}>
                             <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] ${
-                              done ? 'bg-sky-400 text-white' : 'bg-gray-200 text-gray-400'
+                              done ? 'bg-sky-400 text-white' : 'bg-slate-200 text-slate-400'
                             } ${active ? 'ring-2 ring-sky-200' : ''}`}>
                               {done ? '✓' : (idx + 1)}
                             </div>
                             <span className={`text-[9px] mt-0.5 text-center leading-tight ${
-                              active ? 'text-sky-400 font-semibold' : done ? 'text-gray-600' : 'text-gray-400'
+                              active ? 'text-sky-400 font-semibold' : done ? 'text-slate-600' : 'text-slate-400'
                             }`}>
                               {s.label}
                             </span>
                           </div>
                           {idx < COURIER_ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').length - 1 && (
-                            <div className={`w-4 h-0.5 mx-0.5 mt-[-8px] ${done ? 'bg-sky-400' : 'bg-gray-200'}`} />
+                            <div className={`w-4 h-0.5 mx-0.5 mt-[-8px] ${done ? 'bg-sky-400' : 'bg-slate-200'}`} />
                           )}
                         </div>
                       );
@@ -484,7 +484,7 @@ export function CustomerKurir() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-xs text-gray-500 h-8"
+                    className="text-xs text-slate-500 h-8"
                     onClick={() => handleViewOrder(order)}
                   >
                     Lihat Detail
@@ -528,7 +528,7 @@ export function CustomerKurir() {
               </button>
             )}
             {pickupAddress ? (
-              <div className={`p-3 rounded-lg border ${isPickupDefault ? 'border-2 border-sky-300 bg-sky-100' : 'border-gray-200 bg-white'}`}>
+              <div className={`p-3 rounded-lg border ${isPickupDefault ? 'border-2 border-sky-300 bg-sky-100' : 'border-slate-200 bg-white'}`}>
                 <div className="flex items-start gap-2">
                   {isPickupDefault ? (
                     <div className="w-7 h-7 rounded-full bg-sky-400 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -541,17 +541,17 @@ export function CustomerKurir() {
                     {isPickupDefault && (
                       <p className="text-xs font-semibold text-sky-400 mb-0.5">Alamat Saya</p>
                     )}
-                    <p className="text-sm text-gray-700 line-clamp-2">{pickupAddress}</p>
+                    <p className="text-sm text-slate-700 line-clamp-2">{pickupAddress}</p>
                     {hasPickupCoords && (
-                      <p className="text-xs text-gray-400 mt-1 font-mono">{pickupLat!.toFixed(6)}, {pickupLng!.toFixed(6)}</p>
+                      <p className="text-xs text-slate-400 mt-1 font-mono">{pickupLat!.toFixed(6)}, {pickupLng!.toFixed(6)}</p>
                     )}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="p-4 rounded-lg border border-dashed border-gray-300 bg-gray-50 text-center">
-                <MapPin className="h-6 w-6 text-gray-300 mx-auto mb-1" />
-                <p className="text-sm text-gray-400">Belum ada alamat pengambilan</p>
+              <div className="p-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-center">
+                <MapPin className="h-6 w-6 text-slate-300 mx-auto mb-1" />
+                <p className="text-sm text-slate-400">Belum ada alamat pengambilan</p>
               </div>
             )}
             <Button
@@ -595,7 +595,7 @@ export function CustomerKurir() {
             )}
 
             {destAddress ? (
-              <div className={`p-3 rounded-lg border ${isUsingDefaultAddress ? 'border-2 border-sky-300 bg-sky-100' : 'border-gray-200 bg-white'}`}>
+              <div className={`p-3 rounded-lg border ${isUsingDefaultAddress ? 'border-2 border-sky-300 bg-sky-100' : 'border-slate-200 bg-white'}`}>
                 <div className="flex items-start gap-2">
                   {isUsingDefaultAddress ? (
                     <div className="w-7 h-7 rounded-full bg-sky-400 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -608,17 +608,17 @@ export function CustomerKurir() {
                     {isUsingDefaultAddress && (
                       <p className="text-xs font-semibold text-sky-400 mb-0.5">Alamat Saya</p>
                     )}
-                    <p className="text-sm text-gray-700 line-clamp-2">{destAddress}</p>
+                    <p className="text-sm text-slate-700 line-clamp-2">{destAddress}</p>
                     {hasDestCoords && (
-                      <p className="text-xs text-gray-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
+                      <p className="text-xs text-slate-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
                     )}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="p-4 rounded-lg border border-dashed border-gray-300 bg-gray-50 text-center">
-                <MapPin className="h-6 w-6 text-gray-300 mx-auto mb-1" />
-                <p className="text-sm text-gray-400">Belum ada alamat tujuan</p>
+              <div className="p-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-center">
+                <MapPin className="h-6 w-6 text-slate-300 mx-auto mb-1" />
+                <p className="text-sm text-slate-400">Belum ada alamat tujuan</p>
               </div>
             )}
             <Button
@@ -681,27 +681,27 @@ export function CustomerKurir() {
           </CardHeader>
           <CardContent className="space-y-2">
             {calculatingFee && (
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+              <div className="flex items-center gap-2 text-sm text-slate-500">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Menghitung biaya...
               </div>
             )}
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Ongkos Kirim</span>
+              <span className="text-slate-600">Ongkos Kirim</span>
               <span>{hasPickupCoords && hasDestCoords ? formatCurrency(deliveryFee) : '—'}</span>
             </div>
             {routeInfo && routeInfo.distanceKm > 0 && (
-              <div className="flex justify-between text-xs text-gray-400">
+              <div className="flex justify-between text-xs text-slate-400">
                 <span>Estimasi jarak & waktu</span>
                 <span>{routeInfo.distanceKm.toFixed(1)} km • ~{Math.round(routeInfo.durationMinutes)} menit</span>
               </div>
             )}
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Pajak ({taxRate}%)</span>
+              <span className="text-slate-600">Pajak ({taxRate}%)</span>
               <span>{deliveryFee > 0 ? formatCurrency(tax) : '—'}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Biaya Layanan</span>
+              <span className="text-slate-600">Biaya Layanan</span>
               <span>{deliveryFee > 0 ? formatCurrency(serviceFee) : '—'}</span>
             </div>
             <Separator />
@@ -709,10 +709,10 @@ export function CustomerKurir() {
               <div className="flex items-center gap-1.5 mb-1.5">
                 <Wallet className="h-4 w-4 text-amber-600" />
                 <Label className="text-sm font-medium text-amber-700">Dana Talangan</Label>
-                <span className="text-xs text-gray-400">(opsional)</span>
+                <span className="text-xs text-slate-400">(opsional)</span>
               </div>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400">Rp</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">Rp</span>
                 <Input
                   type="number"
                   placeholder="0"
@@ -722,7 +722,7 @@ export function CustomerKurir() {
                   min={0}
                 />
               </div>
-              <p className="text-xs text-gray-400 mt-1">Dana talangan untuk biaya pengambilan barang</p>
+              <p className="text-xs text-slate-400 mt-1">Dana talangan untuk biaya pengambilan barang</p>
             </div>
             <Separator />
             <div className="flex justify-between font-bold text-lg">
@@ -730,7 +730,7 @@ export function CustomerKurir() {
               <span className="text-sky-400">{deliveryFee > 0 ? formatCurrency(total) : '—'}</span>
             </div>
             <div className="flex justify-between text-sm mt-1">
-              <span className="text-gray-500">Metode Pembayaran</span>
+              <span className="text-slate-500">Metode Pembayaran</span>
               <Badge variant="outline" className="text-xs">💵 Tunai</Badge>
             </div>
           </CardContent>
@@ -777,39 +777,39 @@ export function CustomerKurir() {
                   <div className="flex items-start gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-sky-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium text-gray-700">Pengambilan</p>
-                      <p className="text-gray-500 text-xs">{pickupAddress}</p>
+                      <p className="font-medium text-slate-700">Pengambilan</p>
+                      <p className="text-slate-500 text-xs">{pickupAddress}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-green-600 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium text-gray-700">Tujuan</p>
-                      <p className="text-gray-500 text-xs">{destAddress}</p>
+                      <p className="font-medium text-slate-700">Tujuan</p>
+                      <p className="text-slate-500 text-xs">{destAddress}</p>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-gray-500">
+                <div className="flex items-center gap-2 text-xs text-slate-500">
                   <Package className="h-3.5 w-3.5" />
                   <span>{itemName}{itemWeight ? ` (${itemWeight} kg)` : ''}</span>
                 </div>
                 <Separator />
                 <div className="space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Ongkos Kirim</span>
+                    <span className="text-slate-600">Ongkos Kirim</span>
                     <span>{formatCurrency(deliveryFee)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Pajak ({taxRate}%)</span>
+                    <span className="text-slate-600">Pajak ({taxRate}%)</span>
                     <span>{formatCurrency(tax)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Biaya Layanan</span>
+                    <span className="text-slate-600">Biaya Layanan</span>
                     <span>{formatCurrency(serviceFee)}</span>
                   </div>
                   {dtValue > 0 && (
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Dana Talangan</span>
+                      <span className="text-slate-600">Dana Talangan</span>
                       <span>{formatCurrency(dtValue)}</span>
                     </div>
                   )}
@@ -819,7 +819,7 @@ export function CustomerKurir() {
                     <span className="text-sky-400">{formatCurrency(total)}</span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-gray-500">Pembayaran</span>
+                    <span className="text-slate-500">Pembayaran</span>
                     <span>💵 Tunai</span>
                   </div>
                 </div>

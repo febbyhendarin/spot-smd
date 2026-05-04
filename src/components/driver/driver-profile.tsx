@@ -145,7 +145,7 @@ export function DriverProfile() {
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg sm:text-xl font-bold text-gray-900">Profil Driver</h1>
+        <h1 className="text-lg sm:text-xl font-bold text-slate-900">Profil Driver</h1>
         {!isEditing && (
           <Button variant="ghost" size="sm" className="gap-1 text-sky-400 min-h-[36px]" onClick={handleEdit}>
             <Edit2 className="h-4 w-4" />
@@ -167,13 +167,13 @@ export function DriverProfile() {
               )}
             </div>
             <div className="text-center sm:text-left">
-              <h2 className="text-lg sm:text-xl font-bold text-gray-900">{user?.name}</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900">{user?.name}</h2>
               <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
                 <Badge variant="outline" className="text-xs">Driver</Badge>
                 {profile?.isOnline ? (
                   <Badge className="bg-green-100 text-green-700 border-0 text-xs">Online</Badge>
                 ) : (
-                  <Badge className="bg-gray-100 text-gray-500 border-0 text-xs">Offline</Badge>
+                  <Badge className="bg-slate-100 text-slate-500 border-0 text-xs">Offline</Badge>
                 )}
               </div>
             </div>
@@ -183,15 +183,15 @@ export function DriverProfile() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <Label className="text-sm font-medium flex items-center gap-1.5">
-                  <ImageIcon className="h-3.5 w-3.5 text-gray-400" />
+                  <ImageIcon className="h-3.5 w-3.5 text-slate-400" />
                   Foto Profil
                 </Label>
                 <div className="flex items-center gap-4">
-                  <div className="h-20 w-20 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="h-20 w-20 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
                     {editAvatar ? (
                       <img src={editAvatar} alt="Foto" className="w-full h-full object-cover" />
                     ) : (
-                      <User className="h-6 w-6 text-gray-300" />
+                      <User className="h-6 w-6 text-slate-300" />
                     )}
                   </div>
                   <div className="flex-1 space-y-2">
@@ -248,7 +248,7 @@ export function DriverProfile() {
 
               <div>
                 <Label className="text-sm font-medium flex items-center gap-1.5">
-                  <User className="h-3.5 w-3.5 text-gray-400" />
+                  <User className="h-3.5 w-3.5 text-slate-400" />
                   Nama
                 </Label>
                 <Input
@@ -260,7 +260,7 @@ export function DriverProfile() {
               </div>
               <div>
                 <Label className="text-sm font-medium flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-gray-400" />
+                  <Mail className="h-3.5 w-3.5 text-slate-400" />
                   Email
                 </Label>
                 <Input
@@ -268,7 +268,7 @@ export function DriverProfile() {
                   value={user?.email || ''}
                   disabled
                 />
-                <p className="text-xs text-gray-400 mt-1">Email tidak dapat diubah</p>
+                <p className="text-xs text-slate-400 mt-1">Email tidak dapat diubah</p>
               </div>
               <div>
                 <Label className="text-sm font-medium flex items-center gap-1.5">
@@ -281,7 +281,7 @@ export function DriverProfile() {
                   onChange={(e) => setEditPhone(e.target.value)}
                   placeholder="08xxxxxxxxxx"
                 />
-                <p className="text-xs text-gray-400 mt-1">Nomor ini digunakan untuk WhatsApp oleh customer dan merchant</p>
+                <p className="text-xs text-slate-400 mt-1">Nomor ini digunakan untuk WhatsApp oleh customer dan merchant</p>
               </div>
               <div>
                 <Label className="text-sm font-medium flex items-center gap-1.5">
@@ -291,7 +291,7 @@ export function DriverProfile() {
                 <select
                   value={editZoneCityId}
                   onChange={(e) => setEditZoneCityId(e.target.value)}
-                  className="w-full h-10 mt-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 appearance-none cursor-pointer transition-colors hover:border-sky-300"
+                  className="w-full h-10 mt-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 appearance-none cursor-pointer transition-colors hover:border-sky-300"
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                     backgroundPosition: 'right 0.75rem center',
@@ -307,7 +307,7 @@ export function DriverProfile() {
                     </option>
                   ))}
                 </select>
-                <p className="text-xs text-gray-400 mt-1">Pesanan difilter berdasarkan kota ini</p>
+                <p className="text-xs text-slate-400 mt-1">Pesanan difilter berdasarkan kota ini</p>
               </div>
               <div className="flex gap-2 pt-2">
                 <Button
@@ -330,30 +330,30 @@ export function DriverProfile() {
           ) : (
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <User className="h-5 w-5 text-gray-400" />
+                <User className="h-5 w-5 text-slate-400" />
                 <div>
-                  <p className="text-xs text-gray-500">Nama</p>
+                  <p className="text-xs text-slate-500">Nama</p>
                   <p className="text-sm font-medium">{user?.name}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-gray-400" />
+                <Mail className="h-5 w-5 text-slate-400" />
                 <div>
-                  <p className="text-xs text-gray-500">Email</p>
+                  <p className="text-xs text-slate-500">Email</p>
                   <p className="text-sm font-medium">{user?.email}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-gray-400" />
+                <Phone className="h-5 w-5 text-slate-400" />
                 <div>
-                  <p className="text-xs text-gray-500">No. WhatsApp</p>
+                  <p className="text-xs text-slate-500">No. WhatsApp</p>
                   <p className="text-sm font-medium">{user?.phone || 'Belum diatur'}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Bike className="h-5 w-5 text-gray-400" />
+                <Bike className="h-5 w-5 text-slate-400" />
                 <div>
-                  <p className="text-xs text-gray-500">Kendaraan</p>
+                  <p className="text-xs text-slate-500">Kendaraan</p>
                   <p className="text-sm font-medium">
                     {profile?.vehicleType === 'motorcycle' ? 'Motor' : profile?.vehicleType || '-'}
                     {profile?.vehiclePlate ? ` - ${profile.vehiclePlate}` : ''}
@@ -361,23 +361,23 @@ export function DriverProfile() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Star className="h-5 w-5 text-gray-400" />
+                <Star className="h-5 w-5 text-slate-400" />
                 <div>
-                  <p className="text-xs text-gray-500">Rating</p>
+                  <p className="text-xs text-slate-500">Rating</p>
                   <p className="text-sm font-medium">{profile?.rating ? profile.rating.toFixed(1) : 'Belum ada rating'}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <ShoppingBag className="h-5 w-5 text-gray-400" />
+                <ShoppingBag className="h-5 w-5 text-slate-400" />
                 <div>
-                  <p className="text-xs text-gray-500">Total Pesanan</p>
+                  <p className="text-xs text-slate-500">Total Pesanan</p>
                   <p className="text-sm font-medium">{profile?.totalOrders ?? 0} pesanan</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Building2 className="h-5 w-5 text-gray-400" />
+                <Building2 className="h-5 w-5 text-slate-400" />
                 <div>
-                  <p className="text-xs text-gray-500">Zona / Kota</p>
+                  <p className="text-xs text-slate-500">Zona / Kota</p>
                   {profile?.zoneCity?.name ? (
                     <p className="text-sm font-medium">{profile.zoneCity.name}</p>
                   ) : (

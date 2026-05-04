@@ -31,7 +31,7 @@ export function CustomerLayout() {
   const hideBottomNav = currentPage === 'customer-checkout' || currentPage === 'customer-cart' || currentPage === 'customer-kurir';
 
   return (
-    <div className="min-h-screen min-h-[100dvh] flex flex-col bg-gray-50">
+    <div className="min-h-screen min-h-[100dvh] flex flex-col bg-slate-50">
       <CustomerNavbar />
       <main className="flex-1 pb-20 md:pb-0">
         {currentPage === 'customer-home' && <CustomerHome />}
@@ -47,7 +47,7 @@ export function CustomerLayout() {
 
       {/* Mobile Bottom Navigation */}
       {!hideBottomNav && (
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.08)]">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.08)]">
           <div className="flex items-center justify-around h-16 pb-safe">
             {NAV_ITEMS.map(({ page, label, icon: Icon, badge }) => {
               const isActive = currentPage === page;
@@ -56,7 +56,7 @@ export function CustomerLayout() {
                   key={page}
                   onClick={() => navigate(page)}
                   className={`flex flex-col items-center justify-center min-w-[52px] min-h-[44px] gap-0.5 relative transition-colors ${
-                    isActive ? 'text-sky-500' : 'text-gray-500 hover:text-gray-700'
+                    isActive ? 'text-sky-500' : 'text-slate-500 hover:text-slate-700'
                   }`}
                 >
                   <div className="relative">

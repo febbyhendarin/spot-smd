@@ -193,7 +193,7 @@ export function AdminMerchants() {
               <Button type="submit" size="sm">Cari</Button>
             </form>
             {cities.length > 0 && (
-              <div className="flex gap-1 bg-gray-100 p-1 rounded-lg overflow-x-auto">
+              <div className="flex gap-1 bg-slate-100 p-1 rounded-lg overflow-x-auto">
                 <Button
                   variant={cityFilter === '' ? 'default' : 'ghost'}
                   size="sm"
@@ -349,7 +349,7 @@ export function AdminMerchants() {
             <DialogDescription>Tambah saldo untuk {topupUser?.merchant?.name || topupUser?.name}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="bg-gray-50 p-3 rounded-lg">
+            <div className="bg-slate-50 p-3 rounded-lg">
               <p className="text-sm text-muted-foreground">Saldo saat ini</p>
               <p className="text-lg font-bold">{formatCurrency(topupUser?.wallet?.balance || 0)}</p>
             </div>

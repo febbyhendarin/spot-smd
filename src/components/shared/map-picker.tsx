@@ -377,12 +377,12 @@ export function MapPicker({
             <X className="h-5 w-5" />
           </Button>
         </div>
-        <p className="text-sm text-gray-500 mb-3">{subtitle}</p>
+        <p className="text-sm text-slate-500 mb-3">{subtitle}</p>
 
         {/* Search */}
         <div className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <Input
               ref={searchInputRef}
               placeholder="Cari alamat... (min. 3 karakter)"
@@ -400,13 +400,13 @@ export function MapPicker({
             {/* Clear button */}
             {searchQuery && (
               <button
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-100"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-slate-100"
                 onClick={() => {
                   setSearchQuery('');
                   setSearchResults([]);
                 }}
               >
-                <X className="h-3.5 w-3.5 text-gray-400" />
+                <X className="h-3.5 w-3.5 text-slate-400" />
               </button>
             )}
           </div>
@@ -426,9 +426,9 @@ export function MapPicker({
 
         {/* Autocomplete Suggestions Dropdown */}
         {showSuggestions && (
-          <div className="mt-2 rounded-lg border border-gray-200 bg-white shadow-lg max-h-52 overflow-y-auto">
+          <div className="mt-2 rounded-lg border border-slate-200 bg-white shadow-lg max-h-52 overflow-y-auto">
             {isSearching && (
-              <div className="px-4 py-3 flex items-center gap-2 text-sm text-gray-500">
+              <div className="px-4 py-3 flex items-center gap-2 text-sm text-slate-500">
                 <Loader2 className="h-4 w-4 animate-spin text-sky-500" />
                 Mencari alamat...
               </div>
@@ -436,7 +436,7 @@ export function MapPicker({
             {!isSearching && hasSearchResults && searchResults.map((result, idx) => (
               <button
                 key={idx}
-                className="w-full text-left px-4 py-3 hover:bg-sky-100 transition-colors border-b border-gray-50 last:border-b-0"
+                className="w-full text-left px-4 py-3 hover:bg-sky-100 transition-colors border-b border-slate-50 last:border-b-0"
                 onClick={() => moveToLocation(
                   parseFloat(result.lat),
                   parseFloat(result.lon),
@@ -446,10 +446,10 @@ export function MapPicker({
                 <div className="flex items-start gap-2.5">
                   <MapPin className="h-4 w-4 text-sky-500 mt-0.5 flex-shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-sm text-gray-800 font-medium line-clamp-1">
+                    <p className="text-sm text-slate-800 font-medium line-clamp-1">
                       {getShortAddress(result.display_name)}
                     </p>
-                    <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">
+                    <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">
                       {getCityPart(result.display_name)}
                     </p>
                   </div>
@@ -457,7 +457,7 @@ export function MapPicker({
               </button>
             ))}
             {!isSearching && !hasSearchResults && searchQuery.trim().length >= 3 && (
-              <div className="px-4 py-3 text-sm text-gray-400 text-center">
+              <div className="px-4 py-3 text-sm text-slate-400 text-center">
                 Tidak ditemukan alamat untuk &quot;{searchQuery}&quot;
               </div>
             )}
@@ -466,7 +466,7 @@ export function MapPicker({
 
         {/* Search hint */}
         {!showSuggestions && searchQuery.trim().length > 0 && searchQuery.trim().length < 3 && (
-          <p className="text-xs text-gray-400 mt-1.5 pl-1">
+          <p className="text-xs text-slate-400 mt-1.5 pl-1">
             Ketik minimal 3 karakter untuk pencarian otomatis
           </p>
         )}
@@ -488,28 +488,28 @@ export function MapPicker({
 
         {/* Loading state */}
         {!mapLoaded && (
-          <div className="absolute inset-0 z-[1001] bg-gray-100 flex items-center justify-center">
+          <div className="absolute inset-0 z-[1001] bg-slate-100 flex items-center justify-center">
             <div className="flex flex-col items-center gap-3">
               <Loader2 className="h-8 w-8 animate-spin text-sky-400" />
-              <p className="text-sm text-gray-500">Memuat peta...</p>
+              <p className="text-sm text-slate-500">Memuat peta...</p>
             </div>
           </div>
         )}
 
         {/* Address overlay */}
         {reverseGeocoding && (
-          <div className="absolute bottom-20 left-3 right-3 z-[1001] bg-white/95 backdrop-blur-sm rounded-xl border border-gray-200 p-3 shadow-xl">
+          <div className="absolute bottom-20 left-3 right-3 z-[1001] bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200 p-3 shadow-xl">
             <div className="flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
-              <span className="text-sm text-gray-600">Mencari alamat...</span>
+              <span className="text-sm text-slate-600">Mencari alamat...</span>
             </div>
           </div>
         )}
         {!reverseGeocoding && markerLat !== null && markerLng !== null && markerAddress && (
-          <div className="absolute bottom-20 left-3 right-3 z-[1001] bg-white/95 backdrop-blur-sm rounded-xl border border-gray-200 p-3 shadow-xl">
+          <div className="absolute bottom-20 left-3 right-3 z-[1001] bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200 p-3 shadow-xl">
             <div className="flex items-start gap-2">
               <MapPin className="h-4 w-4 text-sky-400 mt-0.5 flex-shrink-0" />
-              <p className="text-sm text-gray-700 line-clamp-2">{markerAddress}</p>
+              <p className="text-sm text-slate-700 line-clamp-2">{markerAddress}</p>
             </div>
           </div>
         )}
@@ -521,11 +521,11 @@ export function MapPicker({
         {markerLat !== null && markerLng !== null && (
           <div className="flex gap-6 mb-3">
             <div>
-              <Label className="text-[10px] uppercase text-gray-400 font-medium">Latitude</Label>
+              <Label className="text-[10px] uppercase text-slate-400 font-medium">Latitude</Label>
               <p className="text-sm font-mono font-semibold">{markerLat.toFixed(6)}</p>
             </div>
             <div>
-              <Label className="text-[10px] uppercase text-gray-400 font-medium">Longitude</Label>
+              <Label className="text-[10px] uppercase text-slate-400 font-medium">Longitude</Label>
               <p className="text-sm font-mono font-semibold">{markerLng.toFixed(6)}</p>
             </div>
           </div>

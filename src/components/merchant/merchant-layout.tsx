@@ -36,7 +36,7 @@ function MobileBottomNav({ currentPage, navigate }: { currentPage: string; navig
   if (!isMobile) return null;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]"
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       <div className="flex items-center justify-around h-16">
         {bottomNavItems.map((item) => {
@@ -48,7 +48,7 @@ function MobileBottomNav({ currentPage, navigate }: { currentPage: string; navig
               className={`flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-1 py-1 rounded-lg transition-colors ${
                 isActive
                   ? 'text-sky-500 bg-sky-100'
-                  : 'text-gray-500 hover:text-gray-700 active:text-gray-900'
+                  : 'text-slate-500 hover:text-slate-700 active:text-slate-900'
               }`}
             >
               <item.icon className="h-5 w-5" strokeWidth={isActive ? 2.5 : 2} />
@@ -108,7 +108,7 @@ export function MerchantLayout() {
             {merchantNav.find(n => n.page === currentPage)?.label || 'Dashboard'}
           </span>
         </header>
-        <main className="flex-1 p-4 md:p-6 bg-gray-50 min-h-[calc(100vh-3.5rem)] pb-20 md:pb-6">
+        <main className="flex-1 p-4 md:p-6 bg-slate-50 min-h-[calc(100vh-3.5rem)] pb-20 md:pb-6">
           {currentPage === 'merchant-dashboard' && <MerchantDashboard />}
           {currentPage === 'merchant-menu' && <MerchantMenu />}
           {currentPage === 'merchant-orders' && <MerchantOrders />}

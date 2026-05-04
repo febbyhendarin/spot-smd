@@ -53,7 +53,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-sky-500',
     avatarText: 'text-white',
     bubble: 'bg-sky-100 border border-sky-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-sky-400',
     bubbleSelfText: 'text-white',
   },
@@ -64,7 +64,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-amber-500',
     avatarText: 'text-white',
     bubble: 'bg-amber-50 border border-amber-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-amber-600',
     bubbleSelfText: 'text-white',
   },
@@ -86,7 +86,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-purple-500',
     avatarText: 'text-white',
     bubble: 'bg-purple-50 border border-purple-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-purple-600',
     bubbleSelfText: 'text-white',
   },
@@ -285,7 +285,7 @@ export function DriverChat() {
                     </div>
                     <Badge
                       variant="secondary"
-                      className={`text-[9px] flex-shrink-0 ${statusBadgeColors[order.status] || 'bg-gray-100 text-gray-700'}`}
+                      className={`text-[9px] flex-shrink-0 ${statusBadgeColors[order.status] || 'bg-slate-100 text-slate-700'}`}
                     >
                       {statusLabels[order.status] || order.status}
                     </Badge>
@@ -314,7 +314,7 @@ export function DriverChat() {
                   <p className="font-semibold text-sm truncate">
                     #{activeOrder?.orderNumber.slice(-8) || 'Chat'}
                   </p>
-                  <Badge variant="secondary" className={`text-[9px] h-4 px-1.5 flex-shrink-0 ${statusBadgeColors[activeOrder?.status || ''] || 'bg-gray-100 text-gray-700'}`}>
+                  <Badge variant="secondary" className={`text-[9px] h-4 px-1.5 flex-shrink-0 ${statusBadgeColors[activeOrder?.status || ''] || 'bg-slate-100 text-slate-700'}`}>
                     {statusLabels[activeOrder?.status || ''] || activeOrder?.status}
                   </Badge>
                 </div>
@@ -339,14 +339,14 @@ export function DriverChat() {
                 <Users className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">{participants.length} orang</span>
               </Button>
-              <Button variant="ghost" size="icon" className="hidden md:flex h-8 w-8 flex-shrink-0 text-muted-foreground hover:text-gray-700" onClick={handleBack}>
+              <Button variant="ghost" size="icon" className="hidden md:flex h-8 w-8 flex-shrink-0 text-muted-foreground hover:text-slate-700" onClick={handleBack}>
                 <X className="h-4 w-4" />
               </Button>
             </div>
 
             {/* Participants Panel */}
             {showParticipants && (
-              <div className="px-4 py-3 border-b bg-gray-50 space-y-2">
+              <div className="px-4 py-3 border-b bg-slate-50 space-y-2">
                 <p className="text-[10px] font-semibold text-muted-foreground uppercase">Anggota Grup</p>
                 {participants.map((p) => {
                   const cfg = getRoleConfig(p.role);
@@ -408,7 +408,7 @@ export function DriverChat() {
                       <div key={msg.id}>
                         {showDate && (
                           <div className="flex items-center justify-center my-4">
-                            <span className="text-[10px] text-muted-foreground bg-gray-100 px-3 py-1 rounded-full">
+                            <span className="text-[10px] text-muted-foreground bg-slate-100 px-3 py-1 rounded-full">
                               {formatDate(msg.createdAt)}
                             </span>
                           </div>

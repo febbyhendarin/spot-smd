@@ -46,7 +46,7 @@ const filterTabs = [
 
 const getStatusBadge = (status: string) => {
   const s = ORDER_STATUSES.find((o) => o.value === status);
-  return s ? s.color : 'bg-gray-100 text-gray-800';
+  return s ? s.color : 'bg-slate-100 text-slate-800';
 };
 
 const getStatusLabel = (status: string) => {
@@ -178,7 +178,7 @@ export function MerchantOrders() {
               <Card key={order.id} className={`overflow-hidden transition-all ${isPending ? 'border-yellow-300 bg-yellow-50/30' : ''} active:scale-[0.99]`}>
                 {/* Order Header */}
                 <div
-                  className="p-3 sm:p-4 cursor-pointer hover:bg-gray-50/50 transition-colors"
+                  className="p-3 sm:p-4 cursor-pointer hover:bg-slate-50/50 transition-colors"
                   onClick={() => setExpandedId(isExpanded ? null : order.id)}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -229,7 +229,7 @@ export function MerchantOrders() {
 
                 {/* Expanded Details */}
                 {isExpanded && (
-                  <div className="border-t px-4 py-3 space-y-3 bg-gray-50/50">
+                  <div className="border-t px-4 py-3 space-y-3 bg-slate-50/50">
                     {/* Items */}
                     <div>
                       <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Item Pesanan</p>

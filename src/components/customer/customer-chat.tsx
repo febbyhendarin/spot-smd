@@ -63,7 +63,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-amber-500',
     avatarText: 'text-white',
     bubble: 'bg-amber-50 border border-amber-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-amber-500',
     bubbleSelfText: 'text-white',
   },
@@ -74,7 +74,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-emerald-500',
     avatarText: 'text-white',
     bubble: 'bg-emerald-50 border border-emerald-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-emerald-600',
     bubbleSelfText: 'text-white',
   },
@@ -85,7 +85,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-purple-500',
     avatarText: 'text-white',
     bubble: 'bg-purple-50 border border-purple-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-purple-600',
     bubbleSelfText: 'text-white',
   },
@@ -252,7 +252,7 @@ export function CustomerChat() {
 
         {/* Participants Panel (expandable) */}
         {showParticipants && (
-          <div className="px-4 py-3 border-b bg-gray-50 space-y-2">
+          <div className="px-4 py-3 border-b bg-slate-50 space-y-2">
             <p className="text-[10px] font-semibold text-muted-foreground uppercase">Anggota Grup</p>
             {participants.map((p) => {
               const cfg = getRoleConfig(p.role);
@@ -296,7 +296,7 @@ export function CustomerChat() {
           <ScrollArea className="flex-1 p-4">
             <div className="space-y-3">
               {messages.length === 0 && (
-                <div className="text-center py-12 text-gray-400">
+                <div className="text-center py-12 text-slate-400">
                   <div className="h-14 w-14 rounded-full bg-sky-100 flex items-center justify-center mb-3 mx-auto">
                     <MessageSquare className="h-7 w-7 text-sky-300" />
                   </div>
@@ -316,7 +316,7 @@ export function CustomerChat() {
                   <div key={msg.id}>
                     {showDate && (
                       <div className="flex items-center justify-center my-4">
-                        <span className="text-[10px] text-muted-foreground bg-gray-100 px-3 py-1 rounded-full">
+                        <span className="text-[10px] text-muted-foreground bg-slate-100 px-3 py-1 rounded-full">
                           {formatDate(msg.createdAt)}
                         </span>
                       </div>
@@ -408,8 +408,8 @@ export function CustomerChat() {
           <div className="h-14 w-14 rounded-full bg-sky-100 flex items-center justify-center mb-3 mx-auto">
             <MessageSquare className="h-7 w-7 text-sky-300" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-700">Tidak Ada Chat Aktif</h3>
-          <p className="text-gray-500 mt-1 text-sm">
+          <h3 className="text-lg font-semibold text-slate-700">Tidak Ada Chat Aktif</h3>
+          <p className="text-slate-500 mt-1 text-sm">
             Chat grup tersedia untuk pesanan yang sedang aktif
           </p>
           <Button variant="link" className="text-sky-400 mt-2" onClick={() => navigate('customer-home')}>
@@ -431,25 +431,25 @@ export function CustomerChat() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-gray-900">#{order.orderNumber}</span>
+                      <span className="text-sm font-bold text-slate-900">#{order.orderNumber}</span>
                       {getStatusBadge(order.status)}
                     </div>
-                    <p className="text-sm text-gray-600 truncate flex items-center gap-1">
+                    <p className="text-sm text-slate-600 truncate flex items-center gap-1">
                       <Store className="h-3 w-3" />
                       {order.merchant?.name || 'Merchant'}
                       {order.driver && (
                         <>
-                          <span className="text-gray-300">·</span>
+                          <span className="text-slate-300">·</span>
                           <Bike className="h-3 w-3 text-emerald-500" />
                           <span className="text-emerald-600">{order.driver.user?.name || 'Driver'}</span>
                         </>
                       )}
                     </p>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-slate-400 mt-0.5">
                       {order.items?.length || 0} menu · {formatCurrency(order.total)}
                     </p>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-gray-400 flex-shrink-0" />
+                  <ChevronRight className="h-5 w-5 text-slate-400 flex-shrink-0" />
                 </div>
               </CardContent>
             </Card>

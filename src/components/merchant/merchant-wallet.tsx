@@ -222,7 +222,7 @@ export function MerchantWallet() {
                   {walletData.transactions.map((tx) => {
                     const config = TX_TYPE_CONFIG[tx.type] || {
                       label: tx.type,
-                      color: 'bg-gray-100 text-gray-800',
+                      color: 'bg-slate-100 text-slate-800',
                       amountColor: tx.amount >= 0 ? 'text-green-600' : 'text-red-600',
                       icon: WalletIcon,
                     };

@@ -164,7 +164,7 @@ export function AdminOrders() {
       <Card>
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row gap-3">
-            <div className="flex gap-1 bg-gray-100 p-1 rounded-lg overflow-x-auto flex-shrink-0">
+            <div className="flex gap-1 bg-slate-100 p-1 rounded-lg overflow-x-auto flex-shrink-0">
               <Button
                 variant={statusFilter === '' ? 'default' : 'ghost'}
                 size="sm"
@@ -237,7 +237,7 @@ export function AdminOrders() {
                 ) : (
                   orders.map(order => (
                     <Fragment key={order.id}>
-                      <TableRow className="cursor-pointer hover:bg-gray-50" onClick={() => toggleExpand(order.id)}>
+                      <TableRow className="cursor-pointer hover:bg-slate-50" onClick={() => toggleExpand(order.id)}>
                         <TableCell>
                           {expandedId === order.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                         </TableCell>
@@ -250,7 +250,7 @@ export function AdminOrders() {
                         <TableCell className="text-xs text-muted-foreground whitespace-nowrap">{formatDate(order.createdAt)}</TableCell>
                       </TableRow>
                       {expandedId === order.id && (
-                        <TableRow key={`${order.id}-detail`} className="bg-gray-50/50">
+                        <TableRow key={`${order.id}-detail`} className="bg-slate-50/50">
                           <TableCell colSpan={8} className="p-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                               {/* Order Info */}
@@ -364,10 +364,10 @@ export function AdminOrders() {
                                     <Separator />
                                     <div className="flex justify-between items-center font-semibold">
                                       <span className="text-muted-foreground flex items-center gap-1.5">
-                                        <TrendingUp className="h-3.5 w-3.5 text-gray-500" />
+                                        <TrendingUp className="h-3.5 w-3.5 text-slate-500" />
                                         Total Pendapatan Platform
                                       </span>
-                                      <span className="text-gray-900">
+                                      <span className="text-slate-900">
                                         {formatCurrency(
                                           Math.min(commission.driver_commission, order.deliveryFee) +
                                           Math.min(commission.merchant_commission, order.subtotal) +
@@ -458,7 +458,7 @@ export function AdminOrders() {
                                       : s.value !== 'CANCELLED' && thisIdx <= currentIdx;
                                   }).map((s, idx) => (
                                     <div key={s.value} className="flex items-center gap-1">
-                                      {idx > 0 && <div className="w-4 h-0.5 bg-gray-300" />}
+                                      {idx > 0 && <div className="w-4 h-0.5 bg-slate-300" />}
                                       <div className={`px-2 py-1 rounded text-xs font-medium ${s.color}`}>
                                         {s.label}
                                       </div>

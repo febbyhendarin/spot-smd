@@ -35,7 +35,7 @@ function getActiveOrderIcon(status: string) {
     case 'PREPARING': return <ChefHat className="h-5 w-5 text-sky-500" />;
     case 'READY': return <Package className="h-5 w-5 text-green-500" />;
     case 'PICKED_UP': return <Truck className="h-5 w-5 text-indigo-500" />;
-    default: return <Clock className="h-5 w-5 text-gray-400" />;
+    default: return <Clock className="h-5 w-5 text-slate-400" />;
   }
 }
 
@@ -169,13 +169,13 @@ export function CustomerHome() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-gray-900">#{order.orderNumber.slice(-6)}</span>
+                        <span className="text-sm font-bold text-slate-900">#{order.orderNumber.slice(-6)}</span>
                         <span className="text-xs font-medium text-sky-400">{getStatusLabel(order.status)}</span>
                       </div>
-                      <p className="text-sm text-gray-600 truncate mt-0.5">{order.merchant?.name || 'Merchant'}</p>
+                      <p className="text-sm text-slate-600 truncate mt-0.5">{order.merchant?.name || 'Merchant'}</p>
                       <p className="text-sm font-semibold text-sky-400 mt-0.5">{formatCurrency(order.total)}</p>
                     </div>
-                    <ChevronRight className="h-5 w-5 text-gray-400 flex-shrink-0" />
+                    <ChevronRight className="h-5 w-5 text-slate-400 flex-shrink-0" />
                   </div>
                 </CardContent>
               </Card>
@@ -194,10 +194,10 @@ export function CustomerHome() {
             <Clock className="h-5 w-5 text-sky-400" />
           </div>
           <div className="flex-1 text-left">
-            <p className="text-sm font-semibold text-gray-900">Pesanan Saya</p>
-            <p className="text-xs text-gray-500">Lihat riwayat dan status pesanan</p>
+            <p className="text-sm font-semibold text-slate-900">Pesanan Saya</p>
+            <p className="text-xs text-slate-500">Lihat riwayat dan status pesanan</p>
           </div>
-          <ChevronRight className="h-5 w-5 text-gray-400" />
+          <ChevronRight className="h-5 w-5 text-slate-400" />
         </button>
       )}
 
@@ -229,8 +229,8 @@ export function CustomerHome() {
                       <Badge variant="outline" className="border-sky-400 text-sky-400 font-bold text-xs mb-2">
                         {promo.code}
                       </Badge>
-                      <p className="text-sm text-gray-700 font-medium">{promo.description || 'Promo spesial'}</p>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-sm text-slate-700 font-medium">{promo.description || 'Promo spesial'}</p>
+                      <p className="text-xs text-slate-500 mt-1">
                         {promo.discountType === 'PERCENTAGE'
                           ? `Diskon ${promo.discountValue}%`
                           : `Diskon ${formatCurrency(promo.discountValue)}`}
@@ -268,7 +268,7 @@ export function CustomerHome() {
               onClick={() => handleCategoryClick(cat.name)}
             >
               <span className="text-2xl sm:text-3xl">{cat.emoji}</span>
-              <span className="text-[11px] sm:text-xs font-medium text-gray-700 text-center leading-tight">{cat.name}</span>
+              <span className="text-[11px] sm:text-xs font-medium text-slate-700 text-center leading-tight">{cat.name}</span>
             </button>
           ))}
         </div>
@@ -295,7 +295,7 @@ export function CustomerHome() {
         ) : merchants.length === 0 ? (
           <Card className="p-8 text-center">
             <p className="text-4xl mb-2">🏪</p>
-            <p className="text-gray-500">
+            <p className="text-slate-500">
               {displayCity
                 ? 'Belum ada restoran di kota ini'
                 : 'Pilih kota terlebih dahulu untuk melihat restoran'}
@@ -324,15 +324,15 @@ export function CustomerHome() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-semibold text-gray-900 truncate">{merchant.name}</h3>
+                        <h3 className="font-semibold text-slate-900 truncate">{merchant.name}</h3>
                         {merchant.isOpen ? (
                           <Badge className="bg-green-100 text-green-700 text-xs flex-shrink-0">Buka</Badge>
                         ) : (
                           <Badge variant="secondary" className="text-xs flex-shrink-0">Tutup</Badge>
                         )}
                       </div>
-                      <p className="text-sm text-gray-500 mt-1 line-clamp-1">{merchant.description || 'Restoran'}</p>
-                      <div className="flex items-center gap-3 mt-2 text-xs text-gray-500">
+                      <p className="text-sm text-slate-500 mt-1 line-clamp-1">{merchant.description || 'Restoran'}</p>
+                      <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
                         <span className="flex items-center gap-1 text-yellow-600">
                           <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
                           {merchant.rating?.toFixed(1) || '0.0'}
@@ -346,7 +346,7 @@ export function CustomerHome() {
                         )}
                       </div>
                     </div>
-                    <ChevronRight className="h-5 w-5 text-gray-400 self-center flex-shrink-0" />
+                    <ChevronRight className="h-5 w-5 text-slate-400 self-center flex-shrink-0" />
                   </div>
                 </CardContent>
               </Card>

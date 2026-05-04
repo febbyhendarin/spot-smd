@@ -204,7 +204,7 @@ export function AdminUsers() {
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row gap-3">
             {/* Role Tabs */}
-            <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
+            <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
               {ROLES.map(r => (
                 <Button
                   key={r.value}
@@ -289,7 +289,7 @@ export function AdminUsers() {
                       </TableCell>
                       <TableCell className="text-sm">{user.email}</TableCell>
                       <TableCell>
-                        <Badge className={`${roleBadgeClass[user.role] || 'bg-gray-100 text-gray-800'} border-0 text-xs`}>
+                        <Badge className={`${roleBadgeClass[user.role] || 'bg-slate-100 text-slate-800'} border-0 text-xs`}>
                           {user.role}
                         </Badge>
                       </TableCell>

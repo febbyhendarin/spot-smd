@@ -452,7 +452,7 @@ export function MerchantMenu() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredItems.map((item) => (
                 <Card key={item.id} className="overflow-hidden hover:shadow-md transition-shadow">
-                  <div className="aspect-video bg-gray-100 relative">
+                  <div className="aspect-video bg-slate-100 relative">
                     {item.image ? (
                       <img
                         src={item.image}
@@ -464,8 +464,8 @@ export function MerchantMenu() {
                         }}
                       />
                     ) : null}
-                    <div className={`absolute inset-0 flex items-center justify-center bg-gray-100 ${item.image ? 'hidden' : ''}`}>
-                      <ImageOff className="h-8 w-8 text-gray-300" />
+                    <div className={`absolute inset-0 flex items-center justify-center bg-slate-100 ${item.image ? 'hidden' : ''}`}>
+                      <ImageOff className="h-8 w-8 text-slate-300" />
                     </div>
                     {!item.isAvailable && (
                       <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
@@ -612,7 +612,7 @@ export function MerchantMenu() {
               <p className="text-[10px] text-muted-foreground mt-0.5 mb-2">Maks 300x300px, max 500KB (otomatis dikompres)</p>
               {itemImage ? (
                 <div className="relative mt-1.5">
-                  <div className="w-24 h-24 rounded-lg overflow-hidden border border-gray-200">
+                  <div className="w-24 h-24 rounded-lg overflow-hidden border border-slate-200">
                     <img
                       src={itemImage}
                       alt="Preview"
@@ -633,13 +633,13 @@ export function MerchantMenu() {
                   </Button>
                 </div>
               ) : (
-                <label className="mt-1.5 flex flex-col items-center justify-center w-24 h-24 rounded-lg border-2 border-dashed border-gray-300 hover:border-sky-400 hover:bg-sky-100 cursor-pointer transition-colors">
+                <label className="mt-1.5 flex flex-col items-center justify-center w-24 h-24 rounded-lg border-2 border-dashed border-slate-300 hover:border-sky-400 hover:bg-sky-100 cursor-pointer transition-colors">
                   {imageUploading ? (
                     <Loader2 className="h-6 w-6 text-sky-500 animate-spin" />
                   ) : (
                     <>
-                      <ImageIcon className="h-6 w-6 text-gray-400" />
-                      <span className="text-[10px] text-gray-400 mt-1">Upload</span>
+                      <ImageIcon className="h-6 w-6 text-slate-400" />
+                      <span className="text-[10px] text-slate-400 mt-1">Upload</span>
                     </>
                   )}
                   <input

@@ -159,38 +159,38 @@ function WalletRow({ wallet, onAdjust, onViewTransactions }: {
   const label = u.merchant?.name || `${u.name}${u.driver?.vehiclePlate ? ` (${u.driver.vehiclePlate})` : ''}`;
 
   return (
-    <TableRow className="hover:bg-gray-50">
+    <TableRow className="hover:bg-slate-50">
       <TableCell>
         <div className="flex items-center gap-3">
           <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isMerchant ? 'bg-purple-100' : 'bg-emerald-100'}`}>
             {isMerchant ? <Store className="w-4 h-4 text-purple-600" /> : <Bike className="w-4 h-4 text-emerald-600" />}
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-gray-900 truncate">{u.name}</p>
-            <p className="text-xs text-gray-500 truncate">{label}</p>
+            <p className="text-sm font-medium text-slate-900 truncate">{u.name}</p>
+            <p className="text-xs text-slate-500 truncate">{label}</p>
           </div>
         </div>
       </TableCell>
       <TableCell>
-        <div className="flex items-center gap-1.5 text-xs text-gray-500">
+        <div className="flex items-center gap-1.5 text-xs text-slate-500">
           <Phone className="w-3 h-3" />
           <span>{u.phone || '-'}</span>
         </div>
       </TableCell>
       <TableCell>
-        <div className="flex items-center gap-1.5 text-xs text-gray-500">
+        <div className="flex items-center gap-1.5 text-xs text-slate-500">
           <Mail className="w-3 h-3" />
           <span className="truncate max-w-[160px]">{u.email || '-'}</span>
         </div>
       </TableCell>
       <TableCell>
         {u.driver?.vehicleType && (
-          <div className="flex items-center gap-1.5 text-xs text-gray-500">
+          <div className="flex items-center gap-1.5 text-xs text-slate-500">
             <Car className="w-3 h-3" />
             <span>{u.driver.vehicleType} {u.driver.vehiclePlate || ''}</span>
           </div>
         )}
-        {!u.driver?.vehicleType && <span className="text-gray-300">-</span>}
+        {!u.driver?.vehicleType && <span className="text-slate-300">-</span>}
       </TableCell>
       <TableCell>
         <Badge variant={u.isActive ? 'default' : 'secondary'} className="text-[10px]">
@@ -198,7 +198,7 @@ function WalletRow({ wallet, onAdjust, onViewTransactions }: {
         </Badge>
       </TableCell>
       <TableCell className="text-right">
-        <span className={`font-bold text-sm ${wallet.balance >= 0 ? 'text-gray-900' : 'text-red-600'}`}>
+        <span className={`font-bold text-sm ${wallet.balance >= 0 ? 'text-slate-900' : 'text-red-600'}`}>
           {formatCurrency(wallet.balance)}
         </span>
       </TableCell>
@@ -211,7 +211,7 @@ function WalletRow({ wallet, onAdjust, onViewTransactions }: {
             onClick={() => onViewTransactions(wallet)}
             title="Riwayat Transaksi"
           >
-            <Eye className="w-4 w-4 text-gray-500" />
+            <Eye className="w-4 w-4 text-slate-500" />
           </Button>
           <Button
             variant="ghost"
@@ -517,7 +517,7 @@ export function AdminWallets() {
             Kelola saldo dompet merchant dan driver
           </p>
         </div>
-        <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
+        <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
           <Button
             variant={mainSection === 'dompet' ? 'default' : 'ghost'}
             size="sm"
@@ -832,7 +832,7 @@ export function AdminWallets() {
                           {riwayatTx.map((tx) => {
                             const config = TX_TYPE_CONFIG[tx.type] || {
                               label: tx.type,
-                              color: 'bg-gray-100 text-gray-800',
+                              color: 'bg-slate-100 text-slate-800',
                               icon: Wallet,
                             };
                             const IconComponent = config.icon;
@@ -841,7 +841,7 @@ export function AdminWallets() {
                             const isMerchant = !!u.merchant;
 
                             return (
-                              <TableRow key={tx.id} className="hover:bg-gray-50">
+                              <TableRow key={tx.id} className="hover:bg-slate-50">
                                 <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                                   {formatDate(tx.createdAt)}
                                 </TableCell>
@@ -853,7 +853,7 @@ export function AdminWallets() {
                                         : <Bike className="w-3.5 h-3.5 text-emerald-600" />}
                                     </div>
                                     <div className="min-w-0">
-                                      <p className="text-sm font-medium text-gray-900 truncate">{u.name}</p>
+                                      <p className="text-sm font-medium text-slate-900 truncate">{u.name}</p>
                                       {u.merchant?.name && (
                                         <p className="text-[10px] text-muted-foreground truncate">{u.merchant.name}</p>
                                       )}
@@ -932,7 +932,7 @@ export function AdminWallets() {
               <BarChart3 className="w-5 h-5 text-sky-400" />
               Laporan Dompet
             </h2>
-            <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
+            <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
               {([['1', 'Hari Ini'], ['7', '7 Hari'], ['30', '30 Hari']] as const).map(([val, label]) => (
                 <Button
                   key={val}
@@ -1130,7 +1130,7 @@ export function AdminWallets() {
                                 </span>
                                 <span className="font-semibold text-xs">{formatCurrency(item.totalAmount)}</span>
                               </div>
-                              <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                                 <div
                                   className={`h-full ${TYPE_COLORS[i % TYPE_COLORS.length]} rounded-full transition-all duration-500`}
                                   style={{ width: `${(item.totalAmount / maxAmount) * 100}%` }}
@@ -1175,13 +1175,13 @@ export function AdminWallets() {
                         </TableHeader>
                         <TableBody>
                           {reportData.topWallets.map((w, i) => (
-                            <TableRow key={w.walletId} className="hover:bg-gray-50">
+                            <TableRow key={w.walletId} className="hover:bg-slate-50">
                               <TableCell>
                                 <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                                   i === 0 ? 'bg-amber-100 text-amber-600' :
-                                  i === 1 ? 'bg-gray-200 text-gray-600' :
+                                  i === 1 ? 'bg-slate-200 text-slate-600' :
                                   i === 2 ? 'bg-sky-100 text-sky-400' :
-                                  'bg-gray-100 text-gray-500'
+                                  'bg-slate-100 text-slate-500'
                                 }`}>
                                   {i + 1}
                                 </div>
@@ -1196,7 +1196,7 @@ export function AdminWallets() {
                                 {w.merchantName || `${w.vehicleType || ''} ${w.vehiclePlate || ''}`.trim() || '-'}
                               </TableCell>
                               <TableCell className="text-right">
-                                <span className={`font-bold text-sm ${w.balance >= 0 ? 'text-gray-900' : 'text-red-600'}`}>
+                                <span className={`font-bold text-sm ${w.balance >= 0 ? 'text-slate-900' : 'text-red-600'}`}>
                                   {formatCurrency(w.balance)}
                                 </span>
                               </TableCell>
@@ -1248,9 +1248,9 @@ export function AdminWallets() {
           </DialogHeader>
 
           <div className="space-y-4 py-2">
-            <div className="bg-gray-50 rounded-lg p-3 space-y-1">
+            <div className="bg-slate-50 rounded-lg p-3 space-y-1">
               <div className="flex items-center gap-2">
-                <User className="w-4 h-4 text-gray-400" />
+                <User className="w-4 h-4 text-slate-400" />
                 <span className="text-sm font-medium">{adjustDialog.wallet?.user.name}</span>
               </div>
               <p className="text-xs text-muted-foreground">
@@ -1366,7 +1366,7 @@ export function AdminWallets() {
                     {transactions.map((tx) => {
                       const config = TX_TYPE_CONFIG[tx.type] || {
                         label: tx.type,
-                        color: 'bg-gray-100 text-gray-800',
+                        color: 'bg-slate-100 text-slate-800',
                         icon: Wallet,
                       };
                       const IconComponent = config.icon;

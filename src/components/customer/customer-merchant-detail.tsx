@@ -90,7 +90,7 @@ export function CustomerMerchantDetail() {
     stars.push(
       <Star
         key={i}
-        className={`h-4 w-4 ${i <= Math.round(merchant.rating || 0) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
+        className={`h-4 w-4 ${i <= Math.round(merchant.rating || 0) ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`}
       />
     );
   }
@@ -130,11 +130,11 @@ export function CustomerMerchantDetail() {
                     )}
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold text-gray-900">{merchant.name}</h1>
-                    <p className="text-sm text-gray-500 mt-0.5 line-clamp-1">{merchant.description || ''}</p>
+                    <h1 className="text-xl font-bold text-slate-900">{merchant.name}</h1>
+                    <p className="text-sm text-slate-500 mt-0.5 line-clamp-1">{merchant.description || ''}</p>
                     <div className="flex items-center gap-2 mt-1">
                       <div className="flex items-center gap-0.5">{stars}</div>
-                      <span className="text-sm text-gray-500">({merchant.rating?.toFixed(1) || '0.0'})</span>
+                      <span className="text-sm text-slate-500">({merchant.rating?.toFixed(1) || '0.0'})</span>
                     </div>
                   </div>
                 </div>
@@ -165,21 +165,21 @@ export function CustomerMerchantDetail() {
             {menuCategories.length === 0 ? (
               <div className="text-center py-12">
                 <p className="text-4xl mb-2">📋</p>
-                <p className="text-gray-500">Belum ada menu tersedia</p>
+                <p className="text-slate-500">Belum ada menu tersedia</p>
               </div>
             ) : (
               <Accordion type="multiple" defaultValue={menuCategories.map(c => c.id)} className="space-y-2">
                 {menuCategories.map((category) => (
                   <AccordionItem key={category.id} value={category.id} className="border rounded-xl px-4">
                     <AccordionTrigger className="hover:no-underline py-3">
-                      <span className="font-semibold text-gray-800">{category.name}</span>
+                      <span className="font-semibold text-slate-800">{category.name}</span>
                     </AccordionTrigger>
                     <AccordionContent>
                       <div className="space-y-3 pb-2">
                         {category.items?.filter(i => i.isAvailable).map((item) => {
                           const cartItem = getCartItem(item.id);
                           return (
-                            <Card key={item.id} className="border-gray-100">
+                            <Card key={item.id} className="border-slate-100">
                               <CardContent className="p-3">
                                 <div className="flex gap-3">
                                   <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-sky-100 to-sky-100 flex items-center justify-center text-2xl flex-shrink-0">
@@ -190,9 +190,9 @@ export function CustomerMerchantDetail() {
                                     )}
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <h4 className="font-medium text-gray-900 text-sm">{item.name}</h4>
+                                    <h4 className="font-medium text-slate-900 text-sm">{item.name}</h4>
                                     {item.description && (
-                                      <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{item.description}</p>
+                                      <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{item.description}</p>
                                     )}
                                     <p className="text-sm font-bold text-sky-400 mt-1">{formatCurrency(item.price)}</p>
                                   </div>
@@ -249,7 +249,7 @@ export function CustomerMerchantDetail() {
                   <MapPin className="h-5 w-5 text-sky-400 mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Alamat</h3>
-                    <p className="text-sm text-gray-600 mt-0.5">{merchant.address || 'Belum tersedia'}</p>
+                    <p className="text-sm text-slate-600 mt-0.5">{merchant.address || 'Belum tersedia'}</p>
                   </div>
                 </div>
                 <Separator />
@@ -257,7 +257,7 @@ export function CustomerMerchantDetail() {
                   <Clock className="h-5 w-5 text-sky-400 mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Jam Operasional</h3>
-                    <p className="text-sm text-gray-600 mt-0.5">
+                    <p className="text-sm text-slate-600 mt-0.5">
                       {merchant.isOpen ? 'Buka sekarang' : 'Sedang tutup'}
                     </p>
                   </div>
@@ -267,7 +267,7 @@ export function CustomerMerchantDetail() {
                   <Phone className="h-5 w-5 text-sky-400 mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Telepon</h3>
-                    <p className="text-sm text-gray-600 mt-0.5">{merchant.zoneCity?.name || 'Belum tersedia'}</p>
+                    <p className="text-sm text-slate-600 mt-0.5">{merchant.zoneCity?.name || 'Belum tersedia'}</p>
                   </div>
                 </div>
               </CardContent>

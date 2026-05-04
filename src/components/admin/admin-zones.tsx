@@ -335,7 +335,7 @@ export function AdminZones() {
                       <p className="text-xs text-muted-foreground text-center py-2">Belum ada kecamatan</p>
                     ) : (
                       city.kecamatan.map(kec => (
-                        <div key={kec.id} className="flex items-center justify-between py-1 px-2 rounded hover:bg-gray-50">
+                        <div key={kec.id} className="flex items-center justify-between py-1 px-2 rounded hover:bg-slate-50">
                           <div className="flex items-center gap-2">
                             <MapPin className="h-3 w-3 text-muted-foreground" />
                             <span className="text-sm">{kec.name}</span>

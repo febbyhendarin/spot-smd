@@ -304,7 +304,7 @@ export function AdminReports() {
                     <span>{s.label}</span>
                     <span className="font-semibold">{s.count}</span>
                   </div>
-                  <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div
                       className={`h-full ${s.color} rounded-full transition-all duration-500`}
                       style={{ width: `${(s.count / maxStatusCount) * 100}%` }}
@@ -328,7 +328,7 @@ export function AdminReports() {
                     <span>{u.label}</span>
                     <span className="font-semibold">{u.count}</span>
                   </div>
-                  <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div
                       className={`h-full ${u.color} rounded-full transition-all duration-500`}
                       style={{ width: `${(u.count / maxUserCount) * 100}%` }}
@@ -627,7 +627,7 @@ export function AdminReports() {
                           </span>
                           <span className="font-semibold text-xs">{formatCurrency(item.totalAmount)}</span>
                         </div>
-                        <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                           <div
                             className={`h-full ${TYPE_COLORS[i % TYPE_COLORS.length]} rounded-full transition-all duration-500`}
                             style={{ width: `${(item.totalAmount / maxAmount) * 100}%` }}
@@ -672,13 +672,13 @@ export function AdminReports() {
                   </TableHeader>
                   <TableBody>
                     {walletData.topWallets.map((w, i) => (
-                      <TableRow key={w.walletId} className="hover:bg-gray-50">
+                      <TableRow key={w.walletId} className="hover:bg-slate-50">
                         <TableCell>
                           <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                             i === 0 ? 'bg-amber-100 text-amber-600' :
-                            i === 1 ? 'bg-gray-200 text-gray-600' :
+                            i === 1 ? 'bg-slate-200 text-slate-600' :
                             i === 2 ? 'bg-sky-100 text-sky-400' :
-                            'bg-gray-100 text-gray-500'
+                            'bg-slate-100 text-slate-500'
                           }`}>
                             {i + 1}
                           </div>
@@ -693,7 +693,7 @@ export function AdminReports() {
                           {w.merchantName || `${w.vehicleType || ''} ${w.vehiclePlate || ''}`.trim() || '-'}
                         </TableCell>
                         <TableCell className="text-right">
-                          <span className={`font-bold text-sm ${w.balance >= 0 ? 'text-gray-900' : 'text-red-600'}`}>
+                          <span className={`font-bold text-sm ${w.balance >= 0 ? 'text-slate-900' : 'text-red-600'}`}>
                             {formatCurrency(w.balance)}
                           </span>
                         </TableCell>
@@ -716,7 +716,7 @@ export function AdminReports() {
           <BarChart3 className="w-6 h-6 text-sky-400" />
           Laporan & Analitik
         </h1>
-        <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
+        <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
           {activeTab === 'overview' && (
             <>
               {([['1', 'Hari Ini'], ['7', '7 Hari'], ['30', '30 Hari']] as const).map(([val, label]) => (

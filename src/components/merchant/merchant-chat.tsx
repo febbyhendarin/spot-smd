@@ -57,7 +57,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-sky-500',
     avatarText: 'text-white',
     bubble: 'bg-sky-100 border border-sky-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-sky-400',
     bubbleSelfText: 'text-white',
   },
@@ -79,7 +79,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-emerald-500',
     avatarText: 'text-white',
     bubble: 'bg-emerald-50 border border-emerald-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-emerald-600',
     bubbleSelfText: 'text-white',
   },
@@ -90,7 +90,7 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
     avatarBg: 'bg-purple-500',
     avatarText: 'text-white',
     bubble: 'bg-purple-50 border border-purple-200',
-    bubbleText: 'text-gray-900',
+    bubbleText: 'text-slate-900',
     bubbleSelf: 'bg-purple-600',
     bubbleSelfText: 'text-white',
   },
@@ -106,7 +106,7 @@ const formatDate = (iso: string) =>
 
 const getStatusBadge = (status: string) => {
   const s = ORDER_STATUSES.find((o) => o.value === status);
-  return s ? s.color : 'bg-gray-100 text-gray-800';
+  return s ? s.color : 'bg-slate-100 text-slate-800';
 };
 
 const getStatusLabel = (status: string) => {
@@ -258,7 +258,7 @@ export function MerchantChat() {
                 return (
                   <div
                     key={order.id}
-                    className={`p-3 cursor-pointer hover:bg-gray-50 transition-colors ${
+                    className={`p-3 cursor-pointer hover:bg-slate-50 transition-colors ${
                       activeOrderId === order.id
                         ? 'bg-amber-50 border-l-[3px] border-l-amber-500'
                         : ''
@@ -341,14 +341,14 @@ export function MerchantChat() {
                 <Users className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">{participants.length} orang</span>
               </Button>
-              <Button variant="ghost" size="icon" className="hidden md:flex h-8 w-8 flex-shrink-0 text-muted-foreground hover:text-gray-700" onClick={closeChat}>
+              <Button variant="ghost" size="icon" className="hidden md:flex h-8 w-8 flex-shrink-0 text-muted-foreground hover:text-slate-700" onClick={closeChat}>
                 <X className="h-4 w-4" />
               </Button>
             </div>
 
             {/* Participants Panel */}
             {showParticipants && (
-              <div className="px-4 py-3 border-b bg-gray-50 space-y-2">
+              <div className="px-4 py-3 border-b bg-slate-50 space-y-2">
                 <p className="text-[10px] font-semibold text-muted-foreground uppercase">Anggota Grup</p>
                 {participants.map((p) => {
                   const cfg = getRoleConfig(p.role);
@@ -401,7 +401,7 @@ export function MerchantChat() {
                       <div key={msg.id}>
                         {showDate && (
                           <div className="flex items-center justify-center my-4">
-                            <span className="text-[10px] text-muted-foreground bg-gray-100 px-3 py-1 rounded-full">
+                            <span className="text-[10px] text-muted-foreground bg-slate-100 px-3 py-1 rounded-full">
                               {formatDate(msg.createdAt)}
                             </span>
                           </div>

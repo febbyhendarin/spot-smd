@@ -169,8 +169,8 @@ export function DriverEarnings() {
                 {todayDeliveries} pesanan
               </Badge>
             </div>
-            <p className="text-xs sm:text-sm text-gray-500 font-medium">Hari Ini</p>
-            <p className="text-xl sm:text-2xl font-bold text-gray-900">{formatCurrency(todayEarnings)}</p>
+            <p className="text-xs sm:text-sm text-slate-500 font-medium">Hari Ini</p>
+            <p className="text-xl sm:text-2xl font-bold text-slate-900">{formatCurrency(todayEarnings)}</p>
           </CardContent>
         </Card>
 
@@ -184,8 +184,8 @@ export function DriverEarnings() {
                 Minggu ini
               </Badge>
             </div>
-            <p className="text-xs sm:text-sm text-gray-500 font-medium">Minggu Ini</p>
-            <p className="text-xl sm:text-2xl font-bold text-gray-900">{formatCurrency(weekEarnings)}</p>
+            <p className="text-xs sm:text-sm text-slate-500 font-medium">Minggu Ini</p>
+            <p className="text-xl sm:text-2xl font-bold text-slate-900">{formatCurrency(weekEarnings)}</p>
           </CardContent>
         </Card>
 
@@ -199,8 +199,8 @@ export function DriverEarnings() {
                 Bulan ini
               </Badge>
             </div>
-            <p className="text-xs sm:text-sm text-gray-500 font-medium">Bulan Ini</p>
-            <p className="text-xl sm:text-2xl font-bold text-gray-900">{formatCurrency(monthEarnings)}</p>
+            <p className="text-xs sm:text-sm text-slate-500 font-medium">Bulan Ini</p>
+            <p className="text-xl sm:text-2xl font-bold text-slate-900">{formatCurrency(monthEarnings)}</p>
           </CardContent>
         </Card>
       </div>
@@ -219,14 +219,14 @@ export function DriverEarnings() {
               <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
                 <div className="flex items-center gap-2">
                   <ArrowUpRight className="w-4 h-4 text-green-600" />
-                  <span className="text-sm text-gray-700">Total Biaya Pengiriman</span>
+                  <span className="text-sm text-slate-700">Total Biaya Pengiriman</span>
                 </div>
                 <span className="font-bold text-green-600">{formatCurrency(totalDeliveryFees)}</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
                 <div className="flex items-center gap-2">
                   <ArrowDownRight className="w-4 h-4 text-red-600" />
-                  <span className="text-sm text-gray-700">Total Fee Platform Dipotong</span>
+                  <span className="text-sm text-slate-700">Total Fee Platform Dipotong</span>
                 </div>
                 <span className="font-bold text-red-600">-{formatCurrency(totalCommissionDeducted)}</span>
               </div>
@@ -234,32 +234,32 @@ export function DriverEarnings() {
               <div className="flex justify-between items-center p-3 bg-sky-100 rounded-lg">
                 <div className="flex items-center gap-2">
                   <Wallet className="w-4 h-4 text-sky-400" />
-                  <span className="text-sm font-medium text-gray-700">Pendapatan Bersih di Wallet</span>
+                  <span className="text-sm font-medium text-slate-700">Pendapatan Bersih di Wallet</span>
                 </div>
                 <span className="font-bold text-sky-400 text-lg">
                   {formatCurrency(totalDeliveryFees - totalCommissionDeducted)}
                 </span>
               </div>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-slate-400">
                 *Fee platform Rp {commissionFlat.toLocaleString('id-ID')} dipotong dari ongkir setiap pesanan selesai
               </p>
             </div>
             <div className="space-y-3">
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm text-gray-600">Total Pesanan Selesai</span>
-                <span className="font-bold text-gray-900">{deliveredOrders.length}</span>
+              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                <span className="text-sm text-slate-600">Total Pesanan Selesai</span>
+                <span className="font-bold text-slate-900">{deliveredOrders.length}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm text-gray-600">Rata-rata per Pesanan</span>
-                <span className="font-bold text-gray-900">
+              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                <span className="text-sm text-slate-600">Rata-rata per Pesanan</span>
+                <span className="font-bold text-slate-900">
                   {deliveredOrders.length > 0
                     ? formatCurrency(totalDeliveryFees / deliveredOrders.length)
                     : formatCurrency(0)}
                 </span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm text-gray-600">Pesanan Hari Ini</span>
-                <span className="font-bold text-gray-900">{todayDeliveries}</span>
+              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                <span className="text-sm text-slate-600">Pesanan Hari Ini</span>
+                <span className="font-bold text-slate-900">{todayDeliveries}</span>
               </div>
             </div>
           </div>
@@ -277,11 +277,11 @@ export function DriverEarnings() {
         <CardContent>
           {transactions.length === 0 ? (
             <div className="text-center py-12">
-              <div className="w-16 h-16 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                <Package className="w-8 h-8 text-gray-300" />
+              <div className="w-16 h-16 mx-auto bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                <Package className="w-8 h-8 text-slate-300" />
               </div>
-              <p className="text-gray-500 font-medium">Belum ada transaksi</p>
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="text-slate-500 font-medium">Belum ada transaksi</p>
+              <p className="text-sm text-slate-400 mt-1">
                 Transaksi akan muncul setelah Anda menyelesaikan pengiriman
               </p>
             </div>
@@ -300,7 +300,7 @@ export function DriverEarnings() {
                   {transactions.map((tx) => {
                     const config = transactionTypeConfig[tx.type] || {
                       label: tx.type,
-                      color: 'text-gray-600',
+                      color: 'text-slate-600',
                       icon: ArrowUpRight,
                     };
                     const Icon = config.icon;
@@ -317,7 +317,7 @@ export function DriverEarnings() {
                           </div>
                         </TableCell>
                         <TableCell>
-                          <p className="text-sm text-gray-600 truncate max-w-[200px]">
+                          <p className="text-sm text-slate-600 truncate max-w-[200px]">
                             {tx.description || '-'}
                           </p>
                         </TableCell>
@@ -327,7 +327,7 @@ export function DriverEarnings() {
                           </span>
                         </TableCell>
                         <TableCell className="text-right hidden sm:table-cell">
-                          <span className="text-xs text-gray-500">{formatDate(tx.createdAt)}</span>
+                          <span className="text-xs text-slate-500">{formatDate(tx.createdAt)}</span>
                         </TableCell>
                       </TableRow>
                     );

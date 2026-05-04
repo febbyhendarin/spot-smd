@@ -140,7 +140,7 @@ export function CustomerSearch() {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <Input
             ref={inputRef}
             placeholder="Cari makanan atau restoran..."
@@ -176,7 +176,7 @@ export function CustomerSearch() {
         ))}
         <div className="flex-shrink-0 ml-auto">
           <div className="relative">
-            <SlidersHorizontal className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-500 pointer-events-none" />
+            <SlidersHorizontal className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500 pointer-events-none" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -200,8 +200,8 @@ export function CustomerSearch() {
       ) : hasSearched && merchants.length === 0 ? (
         <div className="text-center py-16">
           <div className="text-5xl mb-4">🔍</div>
-          <h3 className="text-lg font-semibold text-gray-700">Tidak ada hasil</h3>
-          <p className="text-gray-500 mt-1 text-sm">
+          <h3 className="text-lg font-semibold text-slate-700">Tidak ada hasil</h3>
+          <p className="text-slate-500 mt-1 text-sm">
             Coba cari dengan kata kunci lain
             {displayCity && ` di ${displayCity}`}
           </p>
@@ -209,8 +209,8 @@ export function CustomerSearch() {
       ) : !hasSearched ? (
         <div className="text-center py-16">
           <div className="text-5xl mb-4">🍽️</div>
-          <h3 className="text-lg font-semibold text-gray-700">Temukan Makanan Favorit</h3>
-          <p className="text-gray-500 mt-1 text-sm">
+          <h3 className="text-lg font-semibold text-slate-700">Temukan Makanan Favorit</h3>
+          <p className="text-slate-500 mt-1 text-sm">
             Ketik nama makanan atau restoran untuk mulai mencari
             {displayCity && ` di ${displayCity}`}
           </p>
@@ -234,15 +234,15 @@ export function CustomerSearch() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-semibold text-gray-900 truncate">{merchant.name}</h3>
+                      <h3 className="font-semibold text-slate-900 truncate">{merchant.name}</h3>
                       {merchant.isOpen ? (
                         <Badge className="bg-green-100 text-green-700 text-xs flex-shrink-0">Buka</Badge>
                       ) : (
                         <Badge variant="secondary" className="text-xs flex-shrink-0">Tutup</Badge>
                       )}
                     </div>
-                    <p className="text-sm text-gray-500 mt-1 line-clamp-1">{merchant.description || 'Restoran'}</p>
-                    <div className="flex items-center gap-3 mt-2 text-xs text-gray-500">
+                    <p className="text-sm text-slate-500 mt-1 line-clamp-1">{merchant.description || 'Restoran'}</p>
+                    <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
                       <span className="flex items-center gap-1 text-yellow-600">
                         <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
                         {merchant.rating?.toFixed(1) || '0.0'}
@@ -253,7 +253,7 @@ export function CustomerSearch() {
                       </span>
                     </div>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-gray-400 self-center flex-shrink-0" />
+                  <ChevronRight className="h-5 w-5 text-slate-400 self-center flex-shrink-0" />
                 </div>
               </CardContent>
             </Card>

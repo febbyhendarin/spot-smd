@@ -214,7 +214,7 @@ export function MerchantAnalytics() {
                       {day.revenue > 0 && <span className="font-medium text-sky-400">{formatRp(day.revenue)}</span>}
                     </div>
                   </div>
-                  <div className="w-full bg-gray-100 rounded-full h-5">
+                  <div className="w-full bg-slate-100 rounded-full h-5">
                     <div
                       className="h-full bg-gradient-to-r from-sky-500 to-sky-400 rounded-full transition-all duration-500"
                       style={{ width: `${Math.max((day.revenue / maxDailyRevenue) * 100, 0)}%` }}
@@ -284,7 +284,7 @@ export function MerchantAnalytics() {
               <div className="sm:hidden space-y-3">
                 {topItems.filter((i) => i.totalSold > 0).map((item, idx) => (
                   <div key={item.id} className="flex items-center gap-3 p-3 rounded-lg border">
-                    <div className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-sky-300'}`}>
+                    <div className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-slate-400' : idx === 2 ? 'bg-amber-700' : 'bg-sky-300'}`}>
                       {idx + 1}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -311,7 +311,7 @@ export function MerchantAnalytics() {
                     {topItems.filter((i) => i.totalSold > 0).map((item, idx) => (
                       <TableRow key={item.id}>
                         <TableCell>
-                          <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-sky-300'}`}>
+                          <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-slate-400' : idx === 2 ? 'bg-amber-700' : 'bg-sky-300'}`}>
                             {idx + 1}
                           </div>
                         </TableCell>

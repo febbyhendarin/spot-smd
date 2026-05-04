@@ -45,8 +45,8 @@ export function CustomerCart() {
           <div className="w-32 h-32 rounded-full bg-sky-100 flex items-center justify-center mb-6">
             <ShoppingBag className="h-16 w-16 text-sky-300" />
           </div>
-          <h2 className="text-xl font-bold text-gray-700">Keranjang kosong</h2>
-          <p className="text-gray-500 mt-2 text-sm text-center max-w-xs">
+          <h2 className="text-xl font-bold text-slate-700">Keranjang kosong</h2>
+          <p className="text-slate-500 mt-2 text-sm text-center max-w-xs">
             Yuk, mulai pesan makanan favorit Anda dari restoran terdekat!
           </p>
           <Button
@@ -82,13 +82,13 @@ export function CustomerCart() {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between">
-                          <h3 className="font-semibold text-sm text-gray-900 truncate pr-2">
+                          <h3 className="font-semibold text-sm text-slate-900 truncate pr-2">
                             {cartItem.menuItem.name}
                           </h3>
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 flex-shrink-0 text-gray-400 hover:text-red-500"
+                            className="h-8 w-8 flex-shrink-0 text-slate-400 hover:text-red-500"
                             onClick={() => removeItem(cartItem.menuItem.id)}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -97,7 +97,7 @@ export function CustomerCart() {
                         <p className="text-sm font-bold text-sky-400 mt-0.5">
                           {formatCurrency(itemSubtotal)}
                         </p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-slate-400">
                           {formatCurrency(cartItem.menuItem.price)} / porsi
                         </p>
 
@@ -142,12 +142,12 @@ export function CustomerCart() {
             <CardContent className="p-4">
               <h3 className="font-semibold mb-3">Ringkasan Pesanan</h3>
               <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Subtotal ({items.length} menu)</span>
+                <span className="text-slate-600">Subtotal ({items.length} menu)</span>
                 <span className="font-semibold">{formatCurrency(subtotal)}</span>
               </div>
               <Separator className="my-3" />
               <div className="flex justify-between">
-                <span className="font-semibold text-gray-900">Total</span>
+                <span className="font-semibold text-slate-900">Total</span>
                 <span className="font-bold text-sky-400 text-lg">{formatCurrency(subtotal)}</span>
               </div>
             </CardContent>

@@ -33,7 +33,7 @@ export function CustomerNavbar() {
               <div className="flex flex-col leading-tight">
                 <span className="font-bold text-base sm:text-xl text-sky-400">{appName}</span>
                 {slogan && (
-                  <span className="text-[10px] sm:text-xs text-gray-400 leading-tight hidden sm:block line-clamp-1 max-w-[180px]">{slogan}</span>
+                  <span className="text-[10px] sm:text-xs text-slate-400 leading-tight hidden sm:block line-clamp-1 max-w-[180px]">{slogan}</span>
                 )}
               </div>
             </div>
@@ -51,7 +51,7 @@ export function CustomerNavbar() {
           {/* Right - Actions (desktop only) */}
           <div className="flex items-center gap-1 sm:gap-2">
             <Button variant="ghost" size="icon" onClick={handleLogout} title="Logout" className="hidden sm:flex">
-              <LogOut className="h-5 w-5 text-gray-400" />
+              <LogOut className="h-5 w-5 text-slate-400" />
             </Button>
           </div>
         </div>
