@@ -31,7 +31,7 @@ function formatCurrency(amount: number): string {
 function getActiveOrderIcon(status: string) {
   switch (status) {
     case 'PENDING': return <Clock className="h-5 w-5 text-yellow-500" />;
-    case 'ACCEPTED_MERCHANT': return <Package className="h-5 w-5 text-blue-500" />;
+    case 'ACCEPTED_MERCHANT': return <Package className="h-5 w-5 text-orange-500" />;
     case 'PREPARING': return <ChefHat className="h-5 w-5 text-orange-500" />;
     case 'READY': return <Package className="h-5 w-5 text-green-500" />;
     case 'PICKED_UP': return <Truck className="h-5 w-5 text-indigo-500" />;
@@ -113,10 +113,10 @@ export function CustomerHome() {
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5 sm:space-y-6">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-500 rounded-2xl p-4 sm:p-6 text-white relative overflow-hidden">
+      <div className="bg-gradient-to-r from-orange-600 to-orange-500 rounded-2xl p-4 sm:p-6 text-white relative overflow-hidden">
         {/* Decorative circles */}
         <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-white/10 blur-xl" />
-        <div className="absolute bottom-2 right-16 w-20 h-20 rounded-full bg-blue-400/20 blur-lg" />
+        <div className="absolute bottom-2 right-16 w-20 h-20 rounded-full bg-orange-400/20 blur-lg" />
 
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-1">
@@ -128,10 +128,10 @@ export function CustomerHome() {
             <h1 className="text-xl sm:text-2xl font-bold">Selamat Datang, {user?.name?.split(' ')[0] || 'User'}! 👋</h1>
           </div>
           {slogan && (
-            <p className="text-blue-100 text-sm mt-1 line-clamp-1">{slogan}</p>
+            <p className="text-orange-100 text-sm mt-1 line-clamp-1">{slogan}</p>
           )}
           <Button
-            className="mt-3 sm:mt-4 bg-white text-blue-600 hover:bg-blue-50 gap-2 shadow-md min-h-11 sm:min-h-0"
+            className="mt-3 sm:mt-4 bg-white text-orange-600 hover:bg-orange-50 gap-2 shadow-md min-h-11 sm:min-h-0"
             onClick={() => navigate('customer-search')}
           >
             <Search className="h-4 w-4" />
@@ -145,10 +145,10 @@ export function CustomerHome() {
         <div>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
-              <Truck className="h-5 w-5 text-blue-600" />
+              <Truck className="h-5 w-5 text-orange-600" />
               Pesanan Aktif
             </h2>
-            <Button variant="ghost" size="sm" className="text-blue-600 text-sm min-h-9" onClick={() => navigate('customer-order-history')}>
+            <Button variant="ghost" size="sm" className="text-orange-600 text-sm min-h-9" onClick={() => navigate('customer-order-history')}>
               Lihat Semua
             </Button>
           </div>
@@ -156,7 +156,7 @@ export function CustomerHome() {
             {activeOrders.map((order) => (
               <Card
                 key={order.id}
-                className="hover:shadow-md transition-shadow cursor-pointer border-blue-200 bg-gradient-to-r from-blue-50/50 to-white active:scale-[0.99] transition-transform"
+                className="hover:shadow-md transition-shadow cursor-pointer border-orange-200 bg-gradient-to-r from-orange-50/50 to-white active:scale-[0.99] transition-transform"
                 onClick={() => {
                   setSelectedOrderId(order.id);
                   navigate('customer-order-tracking');
@@ -170,10 +170,10 @@ export function CustomerHome() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-gray-900">#{order.orderNumber.slice(-6)}</span>
-                        <span className="text-xs font-medium text-blue-600">{getStatusLabel(order.status)}</span>
+                        <span className="text-xs font-medium text-orange-600">{getStatusLabel(order.status)}</span>
                       </div>
                       <p className="text-sm text-gray-600 truncate mt-0.5">{order.merchant?.name || 'Merchant'}</p>
-                      <p className="text-sm font-semibold text-blue-600 mt-0.5">{formatCurrency(order.total)}</p>
+                      <p className="text-sm font-semibold text-orange-600 mt-0.5">{formatCurrency(order.total)}</p>
                     </div>
                     <ChevronRight className="h-5 w-5 text-gray-400 flex-shrink-0" />
                   </div>
@@ -187,11 +187,11 @@ export function CustomerHome() {
       {/* Quick Access: Pesanan Saya */}
       {!loading && activeOrders.length === 0 && (
         <button
-          className="w-full flex items-center gap-3 p-3 sm:p-4 bg-white rounded-xl border hover:border-blue-300 hover:shadow-sm transition-all min-h-[56px] active:scale-[0.99]"
+          className="w-full flex items-center gap-3 p-3 sm:p-4 bg-white rounded-xl border hover:border-orange-300 hover:shadow-sm transition-all min-h-[56px] active:scale-[0.99]"
           onClick={() => navigate('customer-order-history')}
         >
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
-            <Clock className="h-5 w-5 text-blue-600" />
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0">
+            <Clock className="h-5 w-5 text-orange-600" />
           </div>
           <div className="flex-1 text-left">
             <p className="text-sm font-semibold text-gray-900">Pesanan Saya</p>
@@ -204,7 +204,7 @@ export function CustomerHome() {
       {/* City Filter Indicator */}
       {displayCity && (
         <div className="flex items-center gap-2 px-1">
-          <Badge variant="outline" className="bg-blue-50 border-blue-200 text-blue-700 gap-1.5 py-1">
+          <Badge variant="outline" className="bg-orange-50 border-orange-200 text-orange-700 gap-1.5 py-1">
             <MapPin className="h-3 w-3" />
             Menampilkan merchant di <strong>{displayCity}</strong>
           </Badge>
@@ -216,7 +216,7 @@ export function CustomerHome() {
         <div>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-lg font-bold flex items-center gap-2">
-              <Gift className="h-5 w-5 text-blue-600" />
+              <Gift className="h-5 w-5 text-orange-600" />
               Promo Spesial
             </h2>
           </div>
@@ -257,14 +257,14 @@ export function CustomerHome() {
       {/* Popular Categories */}
       <div>
         <h2 className="text-base sm:text-lg font-bold mb-3 flex items-center gap-2">
-          <Utensils className="h-5 w-5 text-blue-600" />
+          <Utensils className="h-5 w-5 text-orange-600" />
           Kategori Populer
         </h2>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.name}
-              className="flex flex-col items-center gap-1.5 p-2 sm:p-3 rounded-xl bg-white border hover:border-blue-300 hover:shadow-sm transition-all active:scale-95 min-h-[72px] sm:min-h-0"
+              className="flex flex-col items-center gap-1.5 p-2 sm:p-3 rounded-xl bg-white border hover:border-orange-300 hover:shadow-sm transition-all active:scale-95 min-h-[72px] sm:min-h-0"
               onClick={() => handleCategoryClick(cat.name)}
             >
               <span className="text-2xl sm:text-3xl">{cat.emoji}</span>
@@ -281,7 +281,7 @@ export function CustomerHome() {
             {displayCity ? `Restoran di ${displayCity}` : 'Restoran Terdekat'}
           </h2>
           {!displayCity && (
-            <Button variant="ghost" size="sm" className="text-blue-600 text-sm min-h-9" onClick={() => navigate('customer-profile')}>
+            <Button variant="ghost" size="sm" className="text-orange-600 text-sm min-h-9" onClick={() => navigate('customer-profile')}>
               Pilih Kota
             </Button>
           )}
@@ -300,7 +300,7 @@ export function CustomerHome() {
                 ? 'Belum ada restoran di kota ini'
                 : 'Pilih kota terlebih dahulu untuk melihat restoran'}
             </p>
-            <Button variant="link" className="text-blue-600 mt-2" onClick={() => navigate('customer-profile')}>
+            <Button variant="link" className="text-orange-600 mt-2" onClick={() => navigate('customer-profile')}>
               {displayCity ? 'Ganti Kota' : 'Pilih Kota'}
             </Button>
           </Card>
@@ -315,7 +315,7 @@ export function CustomerHome() {
                 <CardContent className="p-3 sm:p-4">
                   <div className="flex gap-3 sm:gap-4">
                     {/* Merchant Logo */}
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center flex-shrink-0 overflow-hidden">
                       {merchant.logo ? (
                         <img src={merchant.logo} alt={merchant.name} className="w-full h-full object-cover" />
                       ) : (
@@ -342,7 +342,7 @@ export function CustomerHome() {
                           15-30 min
                         </span>
                         {merchant.zoneCity && (
-                          <span className="text-blue-500">{merchant.zoneCity.name}</span>
+                          <span className="text-orange-500">{merchant.zoneCity.name}</span>
                         )}
                       </div>
                     </div>

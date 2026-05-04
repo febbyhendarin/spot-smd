@@ -145,15 +145,15 @@ export function MerchantDashboard() {
 
       {/* Stats Cards - 2-col on mobile for better use of space */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
-        <Card className="border-l-4 border-l-blue-500">
+        <Card className="border-l-4 border-l-orange-500">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[10px] lg:text-xs font-medium text-muted-foreground uppercase tracking-wide">Total Penjualan</p>
                 <p className="text-base lg:text-2xl font-bold mt-0.5 lg:mt-1">{formatRp(totalRevenue)}</p>
               </div>
-              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-blue-50 flex items-center justify-center">
-                <DollarSign className="h-5 w-5 text-blue-600" />
+              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-orange-50 flex items-center justify-center">
+                <DollarSign className="h-5 w-5 text-orange-600" />
               </div>
             </div>
           </CardContent>
@@ -210,7 +210,7 @@ export function MerchantDashboard() {
         <Card className="lg:col-span-2">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-blue-600" />
+              <TrendingUp className="h-4 w-4 text-orange-600" />
               Pendapatan 7 Hari Terakhir
             </CardTitle>
           </CardHeader>
@@ -221,7 +221,7 @@ export function MerchantDashboard() {
                   <span className="text-[10px] lg:text-xs text-muted-foreground w-14 lg:w-20 shrink-0">{day.date}</span>
                   <div className="flex-1 bg-gray-100 rounded-full h-6 lg:h-7 relative overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full transition-all duration-500 flex items-center justify-end pr-2"
+                      className="h-full bg-gradient-to-r from-orange-500 to-orange-400 rounded-full transition-all duration-500 flex items-center justify-end pr-2"
                       style={{ width: `${Math.max((day.revenue / maxRevenue) * 100, day.orders > 0 ? 8 : 0)}%` }}
                     >
                       {day.revenue > 0 && (
@@ -267,10 +267,10 @@ export function MerchantDashboard() {
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between p-3 rounded-lg bg-blue-50">
+            <div className="flex items-center justify-between p-3 rounded-lg bg-orange-50">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
-                  <TrendingUp className="h-4 w-4 text-blue-600" />
+                <div className="h-8 w-8 rounded-full bg-orange-100 flex items-center justify-center">
+                  <TrendingUp className="h-4 w-4 text-orange-600" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Diproses</p>
@@ -300,7 +300,7 @@ export function MerchantDashboard() {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4 text-blue-600" />
+              <ShoppingBag className="h-4 w-4 text-orange-600" />
               Pesanan Terbaru
             </CardTitle>
             <Button variant="ghost" size="sm" onClick={() => navigate('merchant-orders')}>
@@ -323,8 +323,8 @@ export function MerchantDashboard() {
                   }}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
-                      <ShoppingBag className="h-4 w-4 text-blue-600" />
+                    <div className="h-9 w-9 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
+                      <ShoppingBag className="h-4 w-4 text-orange-600" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">

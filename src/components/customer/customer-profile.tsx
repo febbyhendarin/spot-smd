@@ -130,7 +130,7 @@ export function CustomerProfile() {
         </Button>
         <h1 className="text-lg sm:text-xl font-bold">Profil</h1>
         {!isEditing && (
-          <Button variant="ghost" size="sm" className="ml-auto gap-1 text-blue-600 min-h-9" onClick={handleEdit}>
+          <Button variant="ghost" size="sm" className="ml-auto gap-1 text-orange-600 min-h-9" onClick={handleEdit}>
             <Edit2 className="h-4 w-4" />
             Edit
           </Button>
@@ -142,7 +142,7 @@ export function CustomerProfile() {
         <Card>
           <CardContent className="p-4 sm:p-6">
             <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg">
                 {user?.name?.charAt(0)?.toUpperCase() || 'U'}
               </div>
               <div>
@@ -184,7 +184,7 @@ export function CustomerProfile() {
                 {/* Alamat Titik Tujuan with Map Picker */}
                 <div>
                   <Label className="text-sm font-medium flex items-center gap-1.5">
-                    <Navigation className="h-3.5 w-3.5 text-blue-600" />
+                    <Navigation className="h-3.5 w-3.5 text-orange-600" />
                     Alamat Titik Tujuan
                   </Label>
                   <div className="mt-1.5">
@@ -200,14 +200,14 @@ export function CustomerProfile() {
                         className="flex-1 gap-2 h-11 sm:h-10 text-sm"
                         onClick={() => setMapPickerOpen(true)}
                       >
-                        <MapPin className="h-4 w-4 text-blue-600" />
+                        <MapPin className="h-4 w-4 text-orange-600" />
                         Pilih dari Peta
                       </Button>
                     </div>
                     {hasLocation && (
-                      <div className="mt-2 p-3 bg-blue-50 rounded-lg border border-blue-100">
+                      <div className="mt-2 p-3 bg-orange-50 rounded-lg border border-orange-100">
                         <div className="flex items-start gap-2">
-                          <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                          <MapPin className="h-4 w-4 text-orange-600 mt-0.5 flex-shrink-0" />
                           <div className="flex-1 min-w-0">
                             <p className="text-xs text-gray-500">Lokasi dipilih</p>
                             <p className="text-sm text-gray-700 font-medium line-clamp-2 mt-0.5">{editAddress || 'Alamat tersimpan'}</p>
@@ -224,13 +224,13 @@ export function CustomerProfile() {
                 {/* Zone / Kota Dropdown */}
                 <div>
                   <Label className="text-sm font-medium flex items-center gap-1.5">
-                    <Building2 className="h-3.5 w-3.5 text-blue-600" />
+                    <Building2 className="h-3.5 w-3.5 text-orange-600" />
                     Kota / Zona
                   </Label>
                   <select
                     value={editZoneCityId}
                     onChange={(e) => setEditZoneCityId(e.target.value)}
-                    className="w-full h-10 mt-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none cursor-pointer transition-colors hover:border-blue-300"
+                    className="w-full h-10 mt-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 appearance-none cursor-pointer transition-colors hover:border-orange-300"
                     style={{
                       backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                       backgroundPosition: 'right 0.75rem center',
@@ -257,7 +257,7 @@ export function CustomerProfile() {
                     Batal
                   </Button>
                   <Button
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 gap-1 min-h-11"
+                    className="flex-1 bg-orange-600 hover:bg-orange-700 gap-1 min-h-11"
                     onClick={handleSave}
                     disabled={saving}
                   >
@@ -308,7 +308,7 @@ export function CustomerProfile() {
                     {profile?.zoneCity?.name ? (
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <p className="text-sm font-medium">{profile.zoneCity.name}</p>
-                        <Badge variant="outline" className="text-[10px] bg-blue-50 border-blue-200 text-blue-700">
+                        <Badge variant="outline" className="text-[10px] bg-orange-50 border-orange-200 text-orange-700">
                           Aktif
                         </Badge>
                       </div>

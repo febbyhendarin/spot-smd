@@ -195,8 +195,8 @@ export function DriverHome() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer active:scale-[0.98]" onClick={() => navigate('driver-delivery')}>
           <CardContent className="p-3 sm:p-4">
             <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
-                <Package className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
+                <Package className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
               </div>
               <div className="min-w-0">
                 <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Pengiriman Hari Ini</p>
@@ -257,7 +257,7 @@ export function DriverHome() {
           <CardHeader className="pb-3 px-4 sm:px-6">
             <div className="flex items-center justify-between">
               <CardTitle className="text-base sm:text-lg">Pesanan Tersedia</CardTitle>
-              <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-xs">
+              <Badge variant="secondary" className="bg-orange-100 text-orange-700 text-xs">
                 {availableOrders.length} pesanan
               </Badge>
             </div>
@@ -265,8 +265,8 @@ export function DriverHome() {
           <CardContent className="px-4 sm:px-6">
             {availableOrders.length === 0 ? (
               <div className="text-center py-8 sm:py-12">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-3 sm:mb-4">
-                  <MapPin className="w-7 h-7 sm:w-8 sm:h-8 text-blue-400" />
+                <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-orange-50 rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                  <MapPin className="w-7 h-7 sm:w-8 sm:h-8 text-orange-400" />
                 </div>
                 <p className="text-gray-500 font-medium text-sm sm:text-base">Belum ada pesanan baru</p>
                 <p className="text-xs sm:text-sm text-gray-400 mt-1">Pesanan baru akan muncul di sini secara otomatis</p>
@@ -276,7 +276,7 @@ export function DriverHome() {
                 {availableOrders.slice(0, 5).map((order) => (
                   <div
                     key={order.id}
-                    className="flex items-center justify-between p-3 sm:p-4 bg-gray-50 rounded-xl hover:bg-blue-50 active:bg-blue-100 transition-colors cursor-pointer"
+                    className="flex items-center justify-between p-3 sm:p-4 bg-gray-50 rounded-xl hover:bg-orange-50 active:bg-orange-100 transition-colors cursor-pointer"
                     onClick={() => navigate('driver-orders')}
                   >
                     <div className="flex-1 min-w-0">
@@ -310,7 +310,7 @@ export function DriverHome() {
                 ))}
                 {availableOrders.length > 5 && (
                   <button
-                    className="w-full text-center text-sm text-blue-600 font-medium py-2 hover:text-blue-700 active:text-blue-800"
+                    className="w-full text-center text-sm text-orange-600 font-medium py-2 hover:text-orange-700 active:text-orange-800"
                     onClick={() => navigate('driver-orders')}
                   >
                     Lihat semua {availableOrders.length} pesanan
@@ -339,8 +339,8 @@ export function DriverHome() {
         <Card>
           <CardContent className="p-3 sm:p-4">
             <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
-                <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
+                <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
               </div>
               <div className="min-w-0">
                 <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Saldo Wallet</p>
@@ -354,8 +354,8 @@ export function DriverHome() {
         <Card>
           <CardContent className="p-3 sm:p-4">
             <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
-                <Navigation className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
+                <Navigation className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
               </div>
               <div className="min-w-0">
                 <p className="text-[10px] sm:text-xs text-gray-500 font-medium">Kendaraan</p>

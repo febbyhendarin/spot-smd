@@ -42,15 +42,15 @@ export function CustomerCart() {
 
       {isEmpty ? (
         <div className="flex flex-col items-center justify-center py-20">
-          <div className="w-32 h-32 rounded-full bg-blue-50 flex items-center justify-center mb-6">
-            <ShoppingBag className="h-16 w-16 text-blue-300" />
+          <div className="w-32 h-32 rounded-full bg-orange-50 flex items-center justify-center mb-6">
+            <ShoppingBag className="h-16 w-16 text-orange-300" />
           </div>
           <h2 className="text-xl font-bold text-gray-700">Keranjang kosong</h2>
           <p className="text-gray-500 mt-2 text-sm text-center max-w-xs">
             Yuk, mulai pesan makanan favorit Anda dari restoran terdekat!
           </p>
           <Button
-            className="mt-6 bg-blue-600 hover:bg-blue-700 gap-2"
+            className="mt-6 bg-orange-600 hover:bg-orange-700 gap-2"
             onClick={() => navigate('customer-home')}
           >
             <Home className="h-4 w-4" />
@@ -94,7 +94,7 @@ export function CustomerCart() {
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
-                        <p className="text-sm font-bold text-blue-600 mt-0.5">
+                        <p className="text-sm font-bold text-orange-600 mt-0.5">
                           {formatCurrency(itemSubtotal)}
                         </p>
                         <p className="text-xs text-gray-400">
@@ -123,7 +123,7 @@ export function CustomerCart() {
                           <Button
                             size="icon"
                             variant="outline"
-                            className="h-8 w-8 rounded-full border-blue-300 text-blue-600 hover:bg-blue-50"
+                            className="h-8 w-8 rounded-full border-orange-300 text-orange-600 hover:bg-orange-50"
                             onClick={() => updateQuantity(cartItem.menuItem.id, cartItem.quantity + 1)}
                           >
                             <Plus className="h-3 w-3" />
@@ -148,7 +148,7 @@ export function CustomerCart() {
               <Separator className="my-3" />
               <div className="flex justify-between">
                 <span className="font-semibold text-gray-900">Total</span>
-                <span className="font-bold text-blue-600 text-lg">{formatCurrency(subtotal)}</span>
+                <span className="font-bold text-orange-600 text-lg">{formatCurrency(subtotal)}</span>
               </div>
             </CardContent>
           </Card>
@@ -157,7 +157,7 @@ export function CustomerCart() {
           <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40">
             <div className="max-w-4xl mx-auto">
               <Button
-                className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-base"
+                className="w-full h-14 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold text-base"
                 onClick={() => navigate('customer-checkout')}
               >
                 Lanjut ke Checkout — {formatCurrency(subtotal)}

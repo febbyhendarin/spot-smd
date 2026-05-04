@@ -47,13 +47,13 @@ interface ChatRoomInfo {
 const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; avatarBg: string; avatarText: string; bubble: string; bubbleText: string; bubbleSelf: string; bubbleSelfText: string }> = {
   CUSTOMER: {
     label: 'Anda',
-    bg: 'bg-blue-100',
-    text: 'text-blue-700',
-    avatarBg: 'bg-blue-500',
+    bg: 'bg-orange-100',
+    text: 'text-orange-700',
+    avatarBg: 'bg-orange-500',
     avatarText: 'text-white',
-    bubble: 'bg-blue-500',
+    bubble: 'bg-orange-500',
     bubbleText: 'text-white',
-    bubbleSelf: 'bg-blue-600',
+    bubbleSelf: 'bg-orange-600',
     bubbleSelfText: 'text-white',
   },
   MERCHANT: {
@@ -220,7 +220,7 @@ export function CustomerChat() {
           </Button>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-blue-500" />
+              <Users className="h-4 w-4 text-orange-500" />
               <h2 className="font-semibold text-sm truncate">#{activeOrder.orderNumber}</h2>
               {getStatusBadge(activeOrder.status)}
             </div>
@@ -273,7 +273,7 @@ export function CustomerChat() {
                   {p.phone && p.role !== myRole && (
                     <a
                       href={`tel:${p.phone}`}
-                      className="text-[11px] text-blue-600 font-medium"
+                      className="text-[11px] text-orange-600 font-medium"
                       onClick={(e) => e.stopPropagation()}
                     >
                       {p.phone}
@@ -297,8 +297,8 @@ export function CustomerChat() {
             <div className="space-y-3">
               {messages.length === 0 && (
                 <div className="text-center py-12 text-gray-400">
-                  <div className="h-14 w-14 rounded-full bg-blue-50 flex items-center justify-center mb-3 mx-auto">
-                    <MessageSquare className="h-7 w-7 text-blue-300" />
+                  <div className="h-14 w-14 rounded-full bg-orange-50 flex items-center justify-center mb-3 mx-auto">
+                    <MessageSquare className="h-7 w-7 text-orange-300" />
                   </div>
                   <p className="text-sm font-medium text-muted-foreground">Belum ada pesan</p>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -374,7 +374,7 @@ export function CustomerChat() {
               disabled={sending}
             />
             <Button
-              className="bg-blue-600 hover:bg-blue-700 rounded-full px-4"
+              className="bg-orange-600 hover:bg-orange-700 rounded-full px-4"
               size="icon"
               onClick={handleSendMessage}
               disabled={!newMessage.trim() || sending}
@@ -405,14 +405,14 @@ export function CustomerChat() {
         </div>
       ) : orders.length === 0 ? (
         <div className="text-center py-16">
-          <div className="h-14 w-14 rounded-full bg-blue-50 flex items-center justify-center mb-3 mx-auto">
-            <MessageSquare className="h-7 w-7 text-blue-300" />
+          <div className="h-14 w-14 rounded-full bg-orange-50 flex items-center justify-center mb-3 mx-auto">
+            <MessageSquare className="h-7 w-7 text-orange-300" />
           </div>
           <h3 className="text-lg font-semibold text-gray-700">Tidak Ada Chat Aktif</h3>
           <p className="text-gray-500 mt-1 text-sm">
             Chat grup tersedia untuk pesanan yang sedang aktif
           </p>
-          <Button variant="link" className="text-blue-600 mt-2" onClick={() => navigate('customer-home')}>
+          <Button variant="link" className="text-orange-600 mt-2" onClick={() => navigate('customer-home')}>
             Pesan sekarang
           </Button>
         </div>
@@ -426,8 +426,8 @@ export function CustomerChat() {
             >
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                    <Users className="w-5 h-5 text-blue-600" />
+                  <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+                    <Users className="w-5 h-5 text-orange-600" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">

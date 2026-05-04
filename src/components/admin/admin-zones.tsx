@@ -288,8 +288,8 @@ export function AdminZones() {
               <CardContent className="p-5">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="bg-blue-50 p-2 rounded-lg">
-                      <Building2 className="h-5 w-5 text-blue-600" />
+                    <div className="bg-orange-50 p-2 rounded-lg">
+                      <Building2 className="h-5 w-5 text-orange-600" />
                     </div>
                     <div>
                       <h3 className="font-semibold">{city.name}</h3>
@@ -395,7 +395,7 @@ export function AdminZones() {
               <Map className="h-4 w-4 mr-2" /> Pilih dari Peta
             </Button>
             {cityLat && cityLng && (
-              <div className="bg-blue-50 p-3 rounded-lg text-sm">
+              <div className="bg-orange-50 p-3 rounded-lg text-sm">
                 <p className="text-muted-foreground">Koordinat dipilih:</p>
                 <p className="font-mono font-medium">{cityLat}, {cityLng}</p>
               </div>
@@ -441,7 +441,7 @@ export function AdminZones() {
               <Map className="h-4 w-4 mr-2" /> Pilih dari Peta
             </Button>
             {kecLat && kecLng && (
-              <div className="bg-blue-50 p-3 rounded-lg text-sm">
+              <div className="bg-orange-50 p-3 rounded-lg text-sm">
                 <p className="text-muted-foreground">Koordinat dipilih:</p>
                 <p className="font-mono font-medium">{kecLat}, {kecLng}</p>
               </div>
@@ -525,7 +525,7 @@ export function AdminZones() {
                 {mapSearchResults.map(result => (
                   <button
                     key={result.place_id}
-                    className="w-full text-left px-3 py-2.5 hover:bg-blue-50 border-b last:border-b-0 transition-colors"
+                    className="w-full text-left px-3 py-2.5 hover:bg-orange-50 border-b last:border-b-0 transition-colors"
                     onClick={() => selectMapResult(result)}
                   >
                     <p className="text-sm font-medium">{result.display_name.split(',').slice(0, 3).join(',')}</p>

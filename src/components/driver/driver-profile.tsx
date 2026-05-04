@@ -147,7 +147,7 @@ export function DriverProfile() {
       <div className="flex items-center justify-between">
         <h1 className="text-lg sm:text-xl font-bold text-gray-900">Profil Driver</h1>
         {!isEditing && (
-          <Button variant="ghost" size="sm" className="gap-1 text-blue-600 min-h-[36px]" onClick={handleEdit}>
+          <Button variant="ghost" size="sm" className="gap-1 text-orange-600 min-h-[36px]" onClick={handleEdit}>
             <Edit2 className="h-4 w-4" />
             <span className="hidden sm:inline">Edit Profil</span>
             <span className="sm:hidden">Edit</span>
@@ -159,7 +159,7 @@ export function DriverProfile() {
       <Card>
         <CardContent className="p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg overflow-hidden shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg overflow-hidden shrink-0">
               {user?.avatar ? (
                 <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
               ) : (
@@ -285,13 +285,13 @@ export function DriverProfile() {
               </div>
               <div>
                 <Label className="text-sm font-medium flex items-center gap-1.5">
-                  <Navigation className="h-3.5 w-3.5 text-blue-600" />
+                  <Navigation className="h-3.5 w-3.5 text-orange-600" />
                   Zona / Kota
                 </Label>
                 <select
                   value={editZoneCityId}
                   onChange={(e) => setEditZoneCityId(e.target.value)}
-                  className="w-full h-10 mt-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none cursor-pointer transition-colors hover:border-blue-300"
+                  className="w-full h-10 mt-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 appearance-none cursor-pointer transition-colors hover:border-orange-300"
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                     backgroundPosition: 'right 0.75rem center',
@@ -318,7 +318,7 @@ export function DriverProfile() {
                   Batal
                 </Button>
                 <Button
-                  className="flex-1 min-h-[44px] bg-blue-600 hover:bg-blue-700 gap-1"
+                  className="flex-1 min-h-[44px] bg-orange-600 hover:bg-orange-700 gap-1"
                   onClick={handleSave}
                   disabled={saving}
                 >

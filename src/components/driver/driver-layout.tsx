@@ -35,11 +35,11 @@ export function DriverLayout() {
       <Sidebar className="border-r">
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('driver-home')}>
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">S</span>
             </div>
             <div>
-              <span className="font-bold text-lg text-blue-600">SPOT</span>
+              <span className="font-bold text-lg text-orange-600">SPOT</span>
               <p className="text-xs text-muted-foreground">Driver Panel</p>
             </div>
           </div>
@@ -92,7 +92,7 @@ export function DriverLayout() {
                   onClick={() => navigate(item.page)}
                   className={`relative flex flex-col items-center justify-center flex-1 min-w-0 gap-0.5 transition-colors active:scale-95 ${
                     isActive
-                      ? 'text-blue-600'
+                      ? 'text-orange-600'
                       : 'text-gray-400 active:text-gray-600'
                   }`}
                   aria-label={item.label}
@@ -103,7 +103,7 @@ export function DriverLayout() {
                     {item.label}
                   </span>
                   {isActive && (
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-blue-600" />
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-orange-600" />
                   )}
                 </button>
               );

@@ -67,8 +67,8 @@ const TX_TYPE_CONFIG: Record<string, { label: string; color: string; amountColor
   },
   TOPUP: {
     label: 'Top Up',
-    color: 'bg-blue-100 text-blue-800',
-    amountColor: 'text-blue-600',
+    color: 'bg-orange-100 text-orange-800',
+    amountColor: 'text-orange-600',
     icon: Plus,
   },
   PAYMENT: {
@@ -79,8 +79,8 @@ const TX_TYPE_CONFIG: Record<string, { label: string; color: string; amountColor
   },
   REFUND: {
     label: 'Refund',
-    color: 'bg-blue-100 text-blue-800',
-    amountColor: 'text-blue-600',
+    color: 'bg-orange-100 text-orange-800',
+    amountColor: 'text-orange-600',
     icon: TrendingUp,
   },
 };
@@ -146,15 +146,15 @@ export function MerchantWallet() {
       <h1 className="text-2xl font-bold">Wallet</h1>
 
       {/* Balance Card */}
-      <Card className="bg-gradient-to-br from-blue-600 to-blue-800 text-white overflow-hidden">
+      <Card className="bg-gradient-to-br from-orange-600 to-orange-800 text-white overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-blue-100 text-sm font-medium">Saldo Saat Ini</p>
+              <p className="text-orange-100 text-sm font-medium">Saldo Saat Ini</p>
               <p className="text-3xl font-bold mt-1">
                 {formatRp(walletData?.balance || me?.wallet?.balance || 0)}
               </p>
-              <p className="text-blue-200 text-xs mt-2">
+              <p className="text-orange-200 text-xs mt-2">
                 {me?.profile?.name || me?.user?.name || 'Merchant'}
               </p>
             </div>
@@ -163,7 +163,7 @@ export function MerchantWallet() {
             </div>
           </div>
         </CardContent>
-        <div className="h-1 bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400" />
+        <div className="h-1 bg-gradient-to-r from-orange-400 via-cyan-400 to-orange-400" />
       </Card>
 
       {/* Income / Expense Summary */}

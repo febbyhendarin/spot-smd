@@ -36,11 +36,11 @@ export function AdminLayout() {
       <Sidebar className="border-r">
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('admin-dashboard')}>
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">S</span>
             </div>
             <div>
-              <span className="font-bold text-lg text-blue-600">SPOT</span>
+              <span className="font-bold text-lg text-orange-600">SPOT</span>
               <p className="text-xs text-muted-foreground">Admin Panel</p>
             </div>
           </div>

@@ -154,14 +154,14 @@ export function LandingPage() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2 shrink-0"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-blue-600 rounded-lg flex items-center justify-center shadow-md shadow-blue-600/20 overflow-hidden">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-orange-600 rounded-lg flex items-center justify-center shadow-md shadow-orange-600/20 overflow-hidden">
               {logo ? (
                 <img src={logo} alt={appName} className="w-full h-full object-contain p-0.5" />
               ) : (
                 <span className="text-white font-extrabold text-base sm:text-lg leading-none">{appName.charAt(0) || 'S'}</span>
               )}
             </div>
-            <span className="font-extrabold text-lg sm:text-[22px] tracking-tight text-blue-600 select-none">
+            <span className="font-extrabold text-lg sm:text-[22px] tracking-tight text-orange-600 select-none">
               {appName}
             </span>
           </button>
@@ -177,10 +177,10 @@ export function LandingPage() {
               <button
                 key={item.target}
                 onClick={() => scrollTo(item.target)}
-                className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors relative group"
+                className="text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors relative group"
               >
                 {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full rounded-full" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-600 transition-all group-hover:w-full rounded-full" />
               </button>
             ))}
           </nav>
@@ -189,12 +189,12 @@ export function LandingPage() {
           <div className="hidden md:flex items-center gap-3">
             <Button
               variant="outline"
-              className="border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold"
+              className="border-orange-600 text-orange-600 hover:bg-orange-50 font-semibold"
               onClick={openLogin}
             >
               Login
             </Button>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md shadow-blue-600/25"
+            <Button className="bg-orange-600 hover:bg-orange-700 text-white font-semibold shadow-md shadow-orange-600/25"
               onClick={openRegister}
             >
               Daftar
@@ -226,7 +226,7 @@ export function LandingPage() {
               <button
                 key={item.target}
                 onClick={() => scrollTo(item.target)}
-                className="block w-full text-left px-3 py-2.5 rounded-lg text-gray-700 font-medium hover:bg-blue-50 hover:text-blue-600 transition text-sm"
+                className="block w-full text-left px-3 py-2.5 rounded-lg text-gray-700 font-medium hover:bg-orange-50 hover:text-orange-600 transition text-sm"
               >
                 {item.label}
               </button>
@@ -234,13 +234,13 @@ export function LandingPage() {
             <div className="pt-3 mt-2 border-t border-gray-100 flex flex-col gap-2">
               <Button
                 variant="outline"
-                className="w-full border-blue-600 text-blue-600 text-sm"
+                className="w-full border-orange-600 text-orange-600 text-sm"
                 onClick={() => { setMobileMenuOpen(false); openLogin(); }}
               >
                 Login
               </Button>
               <Button
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm"
+                className="w-full bg-orange-600 hover:bg-orange-700 text-white text-sm"
                 onClick={() => { setMobileMenuOpen(false); openRegister(); }}
               >
                 Daftar
@@ -255,13 +255,13 @@ export function LandingPage() {
           ────────────────────────────────────────────────────── */}
       <section
         id="hero"
-        className="relative flex flex-col justify-center min-h-[85svh] sm:min-h-[100svh] bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 overflow-hidden"
+        className="relative flex flex-col justify-center min-h-[85svh] sm:min-h-[100svh] bg-gradient-to-br from-orange-600 via-orange-700 to-orange-900 overflow-hidden"
       >
         {/* Decorative elements */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute -top-16 -left-16 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-white/5 blur-2xl" />
-          <div className="absolute top-1/4 right-[5%] w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-blue-400/10 blur-3xl" />
-          <div className="absolute bottom-[10%] left-[5%] w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-blue-300/10 blur-2xl" />
+          <div className="absolute top-1/4 right-[5%] w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-orange-400/10 blur-3xl" />
+          <div className="absolute bottom-[10%] left-[5%] w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-orange-300/10 blur-2xl" />
           {/* Subtle animated dots - fewer on mobile */}
           {[...Array(8)].map((_, i) => (
             <div
@@ -292,7 +292,7 @@ export function LandingPage() {
               {appName}
             </h1>
             {slogan && (
-              <p className="text-base sm:text-lg md:text-xl text-blue-200 font-medium max-w-md sm:max-w-2xl">
+              <p className="text-base sm:text-lg md:text-xl text-orange-200 font-medium max-w-md sm:max-w-2xl">
                 {slogan}
               </p>
             )}
@@ -307,7 +307,7 @@ export function LandingPage() {
               </span>{' '}
               Dalam Satu Aplikasi
             </h2>
-            <p className="mt-5 text-base sm:text-lg md:text-xl text-blue-100/90 max-w-3xl mx-auto leading-relaxed">
+            <p className="mt-5 text-base sm:text-lg md:text-xl text-orange-100/90 max-w-3xl mx-auto leading-relaxed">
               Pesan makanan favorit, kirim paket, dan nikmati layanan kurir terpercaya di{' '}
               <strong className="text-white">Balikpapan</strong>,{' '}
               <strong className="text-white">Tenggarong</strong>, dan <strong className="text-white">Bandung</strong>.
@@ -318,7 +318,7 @@ export function LandingPage() {
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto">
             <Button
               size="lg"
-              className="w-full sm:w-auto bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm sm:text-base px-6 sm:px-8 py-5 sm:py-6 shadow-lg shadow-black/10 rounded-xl"
+              className="w-full sm:w-auto bg-white text-orange-700 hover:bg-orange-50 font-bold text-sm sm:text-base px-6 sm:px-8 py-5 sm:py-6 shadow-lg shadow-black/10 rounded-xl"
               onClick={openOrder}
             >
               Order Sekarang
@@ -353,10 +353,10 @@ export function LandingPage() {
             ].map((stat) => (
               <div key={stat.label} className="text-center bg-white/10 backdrop-blur-sm rounded-xl py-3 sm:py-0 sm:bg-transparent">
                 <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1">
-                  <stat.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-200" />
+                  <stat.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-orange-200" />
                   <span className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">{stat.value}</span>
                 </div>
-                <span className="text-[11px] sm:text-sm text-blue-200 font-medium">{stat.label}</span>
+                <span className="text-[11px] sm:text-sm text-orange-200 font-medium">{stat.label}</span>
               </div>
             ))}
           </div>
@@ -383,11 +383,11 @@ export function LandingPage() {
       <section id="how-it-works" className="relative py-14 sm:py-20 md:py-28 bg-white">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-10 sm:mb-16">
-            <p className="text-xs sm:text-sm font-semibold text-blue-600 tracking-wider uppercase mb-2">
+            <p className="text-xs sm:text-sm font-semibold text-orange-600 tracking-wider uppercase mb-2">
               Cara Kerja
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Semudah <span className="text-blue-600">1-2-3</span>
+              Semudah <span className="text-orange-600">1-2-3</span>
             </h2>
             <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
               Pesan makanan favorit Anda hanya dalam tiga langkah sederhana
@@ -396,7 +396,7 @@ export function LandingPage() {
 
           <div className="relative grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
             {/* Dashed connecting line – desktop only */}
-            <div className="hidden sm:block absolute top-[52px] left-[calc(16.66%+20px)] right-[calc(16.66%+20px)] border-t-2 border-dashed border-blue-200" />
+            <div className="hidden sm:block absolute top-[52px] left-[calc(16.66%+20px)] right-[calc(16.66%+20px)] border-t-2 border-dashed border-orange-200" />
 
             {[
               { num: 1, icon: Search, title: 'Pilih & Pesan', desc: 'Temukan menu favorit dari merchant terdekat' },
@@ -404,7 +404,7 @@ export function LandingPage() {
               { num: 3, icon: Truck, title: 'Driver Antar', desc: 'Driver terpercaya mengantar pesanan ke tujuan' },
             ].map((step, i) => (
               <FadeIn key={step.num} delay={i * 0.15} className="flex flex-col items-center text-center">
-                <div className="relative z-10 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/25 mb-4 sm:mb-5">
+                <div className="relative z-10 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-orange-600 flex items-center justify-center shadow-lg shadow-orange-600/25 mb-4 sm:mb-5">
                   <step.icon className="h-7 w-7 sm:h-8 sm:w-8 text-white" />
                   <span className="absolute -top-2 -right-2 w-6 h-6 sm:w-7 sm:h-7 bg-amber-400 text-amber-900 text-[11px] sm:text-xs font-extrabold rounded-full flex items-center justify-center shadow">
                     {step.num}
@@ -424,11 +424,11 @@ export function LandingPage() {
       <section id="features" className="relative py-14 sm:py-20 md:py-28 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-10 sm:mb-16">
-            <p className="text-xs sm:text-sm font-semibold text-blue-600 tracking-wider uppercase mb-2">
+            <p className="text-xs sm:text-sm font-semibold text-orange-600 tracking-wider uppercase mb-2">
               Fitur Unggulan
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Kenapa Pilih <span className="text-blue-600">{appName}</span>?
+              Kenapa Pilih <span className="text-orange-600">{appName}</span>?
             </h2>
             <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
               Dirancang untuk memberikan pengalaman terbaik bagi pelanggan, merchant, dan driver
@@ -443,9 +443,9 @@ export function LandingPage() {
               { icon: CreditCard, title: 'Pembayaran Mudah', desc: 'Wallet, tunai, atau metode lain' },
             ].map((f, i) => (
               <FadeIn key={f.title} delay={i * 0.1}>
-                <div className="group relative bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:shadow-blue-100/50 hover:-translate-y-1 transition-all duration-300 h-full">
-                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-blue-50 group-hover:bg-blue-100 flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
-                    <f.icon className="h-5 w-5 sm:h-7 sm:w-7 text-blue-600" />
+                <div className="group relative bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:shadow-orange-100/50 hover:-translate-y-1 transition-all duration-300 h-full">
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-orange-50 group-hover:bg-orange-100 flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
+                    <f.icon className="h-5 w-5 sm:h-7 sm:w-7 text-orange-600" />
                   </div>
                   <h3 className="text-sm sm:text-lg font-bold text-gray-900 mb-1 sm:mb-2">{f.title}</h3>
                   <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">{f.desc}</p>
@@ -462,11 +462,11 @@ export function LandingPage() {
       <section id="cities" className="py-14 sm:py-20 md:py-28 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-10 sm:mb-16">
-            <p className="text-xs sm:text-sm font-semibold text-blue-600 tracking-wider uppercase mb-2">
+            <p className="text-xs sm:text-sm font-semibold text-orange-600 tracking-wider uppercase mb-2">
               Wilayah Layanan
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Tersedia di <span className="text-blue-600">Kota-Kota</span>
+              Tersedia di <span className="text-orange-600">Kota-Kota</span>
             </h2>
             <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
               Kami hadir untuk melayani kebutuhan kuliner dan kurir Anda
@@ -501,10 +501,10 @@ export function LandingPage() {
       {/* ──────────────────────────────────────────────────────
           CTA BANNER – Mulai Sekarang
           ────────────────────────────────────────────────────── */}
-      <section className="relative py-14 sm:py-20 md:py-28 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 overflow-hidden">
+      <section className="relative py-14 sm:py-20 md:py-28 bg-gradient-to-br from-orange-600 via-orange-700 to-orange-900 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-10 -right-10 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-blue-400/15 blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-blue-300/15 blur-3xl" />
+          <div className="absolute -top-10 -right-10 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-orange-400/15 blur-3xl" />
+          <div className="absolute -bottom-10 -left-10 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-orange-300/15 blur-3xl" />
         </div>
 
         <FadeIn className="relative z-10 mx-auto max-w-3xl px-4 text-center">
@@ -514,13 +514,13 @@ export function LandingPage() {
               pengguna {appName}
             </span>
           </h2>
-          <p className="mt-4 sm:mt-5 text-blue-100 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-orange-100 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
             Daftar sekarang dan nikmati kemudahan pesan antar makanan serta layanan kurir terpercaya
           </p>
           <div className="mt-8 sm:mt-10">
             <Button
               size="lg"
-              className="bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm sm:text-base md:text-lg px-8 sm:px-10 py-5 sm:py-7 rounded-xl shadow-lg shadow-black/10 w-full sm:w-auto max-w-xs"
+              className="bg-white text-orange-700 hover:bg-orange-50 font-bold text-sm sm:text-base md:text-lg px-8 sm:px-10 py-5 sm:py-7 rounded-xl shadow-lg shadow-black/10 w-full sm:w-auto max-w-xs"
               onClick={openRegister}
             >
               Daftar Sekarang
@@ -539,7 +539,7 @@ export function LandingPage() {
             {/* Brand column */}
             <div className="col-span-2 sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-2 mb-3 sm:mb-4">
-                <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center overflow-hidden">
+                <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center overflow-hidden">
                   {logo ? (
                     <img src={logo} alt={appName} className="w-full h-full object-contain p-0.5" />
                   ) : (

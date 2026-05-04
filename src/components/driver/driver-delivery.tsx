@@ -144,7 +144,7 @@ export function DriverDelivery() {
     <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-2">
-        <Truck className="w-5 h-5 text-blue-600" />
+        <Truck className="w-5 h-5 text-orange-600" />
         <h1 className="text-xl font-bold text-gray-900">Pengiriman Aktif</h1>
         {hasActive && (
           <Badge className="bg-green-100 text-green-700 ml-2">
@@ -157,8 +157,8 @@ export function DriverDelivery() {
       {!hasActive ? (
         <Card>
           <CardContent className="py-16 text-center">
-            <div className="w-20 h-20 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-4">
-              <Truck className="w-10 h-10 text-blue-400" />
+            <div className="w-20 h-20 mx-auto bg-orange-50 rounded-full flex items-center justify-center mb-4">
+              <Truck className="w-10 h-10 text-orange-400" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-2">Tidak ada pengiriman aktif</h3>
             <p className="text-gray-500 text-sm">
@@ -187,9 +187,9 @@ export function DriverDelivery() {
             const currentStatusLabel = activeStatusLabels[order.status] || order.status;
 
             return (
-              <Card key={order.id} className="overflow-hidden border-2 border-blue-100">
+              <Card key={order.id} className="overflow-hidden border-2 border-orange-100">
                 {/* Order Header */}
-                <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-3 sm:px-4 py-2.5 sm:py-3">
+                <div className="bg-gradient-to-r from-orange-600 to-orange-500 px-3 sm:px-4 py-2.5 sm:py-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                       <Package className="w-4 h-4 text-white shrink-0" />
@@ -199,7 +199,7 @@ export function DriverDelivery() {
                       {currentStatusLabel}
                     </Badge>
                   </div>
-                  <p className="text-blue-100 text-[10px] sm:text-xs mt-1">
+                  <p className="text-orange-100 text-[10px] sm:text-xs mt-1">
                     {formatDateTime(order.createdAt)}
                   </p>
                 </div>
@@ -241,20 +241,20 @@ export function DriverDelivery() {
                             <div
                               className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all ${
                                 isCompleted
-                                  ? 'bg-blue-600 text-white'
+                                  ? 'bg-orange-600 text-white'
                                   : 'bg-gray-100 text-gray-400'
-                              } ${isCurrent ? 'ring-4 ring-blue-100' : ''}`}
+                              } ${isCurrent ? 'ring-4 ring-orange-100' : ''}`}
                             >
                               <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                             </div>
-                            <span className={`text-[10px] sm:text-xs mt-1 text-center font-medium ${isCompleted ? 'text-blue-600' : 'text-gray-400'}`}>
+                            <span className={`text-[10px] sm:text-xs mt-1 text-center font-medium ${isCompleted ? 'text-orange-600' : 'text-gray-400'}`}>
                               {step.label}
                             </span>
                           </div>
                           {idx < activeSteps.length - 1 && (
                             <div
                               className={`flex-1 h-1 mx-0.5 sm:mx-1 rounded-full mt-[-16px] ${
-                                currentStepIdx > stepIdx ? 'bg-blue-600' : 'bg-gray-200'
+                                currentStepIdx > stepIdx ? 'bg-orange-600' : 'bg-gray-200'
                               }`}
                             />
                           )}
@@ -268,11 +268,11 @@ export function DriverDelivery() {
                   {/* Pickup */}
                   <div className="flex gap-3">
                     <div className="mt-0.5">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${order.status === 'READY' ? 'bg-green-100 animate-pulse' : 'bg-blue-50'}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${order.status === 'READY' ? 'bg-green-100 animate-pulse' : 'bg-orange-50'}`}>
                         {order.orderNumber.startsWith('SPOT-KR-') ? (
-                          <MapPin className={`w-4 h-4 text-blue-500`} />
+                          <MapPin className={`w-4 h-4 text-orange-500`} />
                         ) : (
-                          <Store className={`w-4 h-4 ${order.status === 'READY' ? 'text-green-600' : 'text-blue-500'}`} />
+                          <Store className={`w-4 h-4 ${order.status === 'READY' ? 'text-green-600' : 'text-orange-500'}`} />
                         )}
                       </div>
                     </div>
@@ -328,7 +328,7 @@ export function DriverDelivery() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="flex items-center justify-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors min-h-[44px]"
+                          className="flex items-center justify-center gap-2 w-full bg-orange-600 hover:bg-orange-700 text-white rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors min-h-[44px]"
                         >
                           <Navigation className="w-4 h-4" />
                           Buka Navigasi Google Maps
@@ -355,7 +355,7 @@ export function DriverDelivery() {
                         {order.customer?.user?.phone && (
                           <a
                             href={`tel:${order.customer.user.phone}`}
-                            className="text-blue-500 hover:text-blue-600"
+                            className="text-orange-500 hover:text-orange-600"
                             onClick={(e) => e.stopPropagation()}
                           >
                             <Phone className="w-3 h-3" />
