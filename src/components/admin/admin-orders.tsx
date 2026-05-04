@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
-import { Search, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, RefreshCw, ShoppingBag, MapPin, Clock } from 'lucide-react';
+import { Search, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, RefreshCw, ShoppingBag, MapPin, Clock, Bike, Store, Receipt, Calculator, TrendingUp } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface OrderRecord {
@@ -62,6 +62,20 @@ interface OrdersResponse {
   pagination: { page: number; limit: number; total: number; totalPages: number };
 }
 
+interface CommissionSettings {
+  driver_commission: number;
+  merchant_commission: number;
+  tax_rate: number;
+  service_fee_rate: number;
+}
+
+const DEFAULT_COMMISSION: CommissionSettings = {
+  driver_commission: 20,
+  merchant_commission: 15,
+  tax_rate: 10,
+  service_fee_rate: 5,
+};
+
 const ITEMS_PER_PAGE = 15;
 
 function getStatusBadge(status: string) {
@@ -79,6 +93,22 @@ export function AdminOrders() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [commission, setCommission] = useState<CommissionSettings>(DEFAULT_COMMISSION);
+
+  // Fetch commission settings
+  const fetchCommission = useCallback(async () => {
+    try {
+      const settings = await api.get<Record<string, string>>('/settings');
+      setCommission({
+        driver_commission: parseFloat(settings.driver_commission) || DEFAULT_COMMISSION.driver_commission,
+        merchant_commission: parseFloat(settings.merchant_commission) || DEFAULT_COMMISSION.merchant_commission,
+        tax_rate: parseFloat(settings.tax_rate) || DEFAULT_COMMISSION.tax_rate,
+        service_fee_rate: parseFloat(settings.service_fee_rate) || DEFAULT_COMMISSION.service_fee_rate,
+      });
+    } catch {
+      // use defaults
+    }
+  }, []);
 
   const fetchOrders = useCallback(async () => {
     try {
@@ -106,7 +136,8 @@ export function AdminOrders() {
 
   useEffect(() => {
     fetchOrders();
-  }, [fetchOrders]);
+    fetchCommission();
+  }, [fetchOrders, fetchCommission]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -241,6 +272,76 @@ export function AdminOrders() {
                                     </div>
                                     <div className="flex justify-between"><span className="text-muted-foreground">Status Bayar</span>
                                       <Badge variant={order.paymentStatus === 'PAID' ? 'default' : 'secondary'} className="text-xs">{order.paymentStatus}</Badge>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Komisi dan Biaya */}
+                              <div className="space-y-4">
+                                <div>
+                                  <h4 className="text-sm font-semibold mb-2 flex items-center gap-1.5">
+                                    <TrendingUp className="h-4 w-4 text-blue-600" />
+                                    Komisi dan Biaya
+                                  </h4>
+                                  <div className="space-y-1.5 text-sm">
+                                    <div className="flex justify-between items-center">
+                                      <span className="text-muted-foreground flex items-center gap-1.5">
+                                        <Bike className="h-3.5 w-3.5 text-emerald-500" />
+                                        Fee Driver
+                                        <span className="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded font-medium">
+                                          {(100 - commission.driver_commission)}% dari ongkir
+                                        </span>
+                                      </span>
+                                      <span className="font-medium text-emerald-700">
+                                        {formatCurrency(order.deliveryFee * (1 - commission.driver_commission / 100))}
+                                      </span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                      <span className="text-muted-foreground flex items-center gap-1.5">
+                                        <Store className="h-3.5 w-3.5 text-purple-500" />
+                                        Fee Merchant
+                                        <span className="text-[10px] bg-purple-50 text-purple-600 px-1.5 py-0.5 rounded font-medium">
+                                          {(100 - commission.merchant_commission)}% dari subtotal
+                                        </span>
+                                      </span>
+                                      <span className="font-medium text-purple-700">
+                                        {formatCurrency(order.subtotal * (1 - commission.merchant_commission / 100))}
+                                      </span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                      <span className="text-muted-foreground flex items-center gap-1.5">
+                                        <Calculator className="h-3.5 w-3.5 text-amber-500" />
+                                        Pajak
+                                        <span className="text-[10px] bg-amber-50 text-amber-600 px-1.5 py-0.5 rounded font-medium">
+                                          {commission.tax_rate}%
+                                        </span>
+                                      </span>
+                                      <span className="font-medium text-amber-700">{formatCurrency(order.tax)}</span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                      <span className="text-muted-foreground flex items-center gap-1.5">
+                                        <Receipt className="h-3.5 w-3.5 text-blue-500" />
+                                        Biaya Layanan
+                                        <span className="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded font-medium">
+                                          {commission.service_fee_rate}%
+                                        </span>
+                                      </span>
+                                      <span className="font-medium text-blue-700">{formatCurrency(order.serviceFee)}</span>
+                                    </div>
+                                    <Separator />
+                                    <div className="flex justify-between items-center font-semibold">
+                                      <span className="text-muted-foreground flex items-center gap-1.5">
+                                        <TrendingUp className="h-3.5 w-3.5 text-gray-500" />
+                                        Pendapatan Platform
+                                      </span>
+                                      <span className="text-gray-900">
+                                        {formatCurrency(
+                                          (order.deliveryFee * commission.driver_commission / 100) +
+                                          (order.subtotal * commission.merchant_commission / 100) +
+                                          order.serviceFee
+                                        )}
+                                      </span>
                                     </div>
                                   </div>
                                 </div>
