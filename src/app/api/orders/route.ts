@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
           customer: { include: { user: { select: { id: true, name: true, phone: true, avatar: true } } } },
           merchant: {
             include: {
-              user: { select: { id: true, name: true } },
+              user: { select: { id: true, name: true, phone: true } },
             },
           },
           driver: {

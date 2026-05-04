@@ -284,3 +284,102 @@ Stage Summary:
 - Warning banner shown when driver already has an active delivery
 - Accept button disabled with "Pesanan Aktif" label when busy
 - Clean lint (0 errors)
+
+---
+Task ID: 6
+Agent: Main Orchestrator
+Task: Add WhatsApp buttons for merchant and customer on driver orders page
+
+Work Log:
+- Added `getWhatsAppUrl` import from `@/lib/utils` at top of driver-orders.tsx
+- Added WhatsApp button for merchant in the "Penjemputan" (Pickup) section, after the pickup address line
+  - Conditionally renders when `(order as any).merchant?.user?.phone` exists
+  - Opens WhatsApp with pre-filled message: "Halo, saya driver untuk pesanan #<orderNumber>"
+  - Green styled inline link with WhatsApp SVG icon and "WA Merchant" label
+  - `stopPropagation()` to prevent card click events
+- Added WhatsApp icon button for customer in the "Route Info" section, next to customer name
+  - Conditionally renders when `order.customer?.user?.phone` exists
+  - Opens WhatsApp with pre-filled message: "Halo, saya driver untuk pesanan #<orderNumber>"
+  - Green WhatsApp SVG icon (3.5x3.5) next to customer name
+  - `stopPropagation()` to prevent card click events
+- Lint passes with 0 errors
+
+Stage Summary:
+- Driver can now WhatsApp the merchant directly from the pickup section of each order card
+- Driver can now WhatsApp the customer directly from the route info section of each order card
+- Both buttons open WhatsApp in new tab with pre-filled Indonesian greeting message
+- Clean lint (0 errors)
+
+---
+Task ID: 7
+Agent: Main Orchestrator
+Task: Add WhatsApp buttons for merchant and customer on driver delivery page
+
+Work Log:
+- Added `getWhatsAppUrl` import from `@/lib/utils` at top of driver-delivery.tsx
+- Added WhatsApp link for merchant in the "Penjemputan" (Pickup) section after pickup address
+  - Conditionally renders when `(order as any).merchant?.user?.phone` exists
+  - Opens WhatsApp with pre-filled message: "Halo, saya driver untuk pesanan #<orderNumber>"
+  - Green styled inline link with WhatsApp SVG icon and "WA Merchant" label
+  - `stopPropagation()` to prevent card click events
+- Added WhatsApp icon button for customer in the "Tujuan" (Destination) section, next to existing phone icon
+  - Conditionally renders when `order.customer?.user?.phone` exists
+  - Opens WhatsApp with pre-filled message: "Halo, saya driver pesanan #<orderNumber>"
+  - Green WhatsApp SVG icon (3x3) next to the existing blue phone icon
+  - `stopPropagation()` to prevent card click events
+- Added two green-styled WhatsApp action buttons in the bottom Action Buttons section:
+  - "WA Merchant" button: opens WhatsApp to merchant with order context
+  - "WA Customer" button: opens WhatsApp to customer with order context
+  - Both use green outlined Button style (bg-green-50, border-green-200, text-green-700)
+  - Original "Telepon" (Phone) button preserved alongside new WhatsApp buttons
+
+Stage Summary:
+- Driver can WhatsApp merchant from pickup section, destination info area, and action buttons
+- Driver can WhatsApp customer from destination section and action buttons
+- All WhatsApp links open in new tab with pre-filled Indonesian greeting + order number
+- Clean lint (0 errors)
+
+---
+Task ID: 5
+Agent: Main Orchestrator
+Task: Add WhatsApp buttons for customer and driver on merchant orders page
+
+Work Log:
+- Imported `getWhatsAppUrl` from `@/lib/utils` at the top of merchant-orders.tsx
+- Added "Info Customer" section in expanded order details (before "Status Driver" section):
+  - Blue card showing customer name and phone (clickable tel: link)
+  - Green WhatsApp button that opens wa.me with pre-filled message: "Halo, terkait pesanan #XXXXXXXX di toko kami"
+  - Only renders when customer has a phone number
+- Added WhatsApp link for driver inside existing "Status Driver" section:
+  - Green "WhatsApp Driver" text link placed after the existing phone link
+  - Opens wa.me with pre-filled message: "Halo driver, terkait pesanan #XXXXXXXX"
+  - Only renders when driver has a phone number
+
+Stage Summary:
+- Merchant can now WhatsApp customers directly from order details
+- Merchant can now WhatsApp assigned drivers directly from order details
+- Both WhatsApp links include order number context in pre-filled messages
+- Clean lint (0 errors)
+
+---
+Task ID: 4
+Agent: Main Orchestrator
+Task: Add WhatsApp buttons to customer order tracking page
+
+Work Log:
+- Imported `getWhatsAppUrl` from `@/lib/utils` at top of customer-order-tracking.tsx
+- Added new Merchant Info Card (between Addresses card and Driver Info card):
+  - Conditionally renders when `(order as any).merchant?.user?.phone` exists
+  - Shows 🏪 icon, merchant name, and pickup address (truncated)
+  - Green WhatsApp button opens wa.me with pre-filled message: "Halo, saya customer dari pesanan #<orderNumber>"
+- Enhanced Driver Info Card:
+  - Wrapped existing phone button and new WhatsApp button in flex container
+  - Existing "Hubungi" button now wrapped in `<a href="tel:...">` for proper phone linking
+  - Added green WhatsApp button with pre-filled message: "Halo driver, saya customer dari pesanan #<orderNumber>"
+  - Both buttons only render when `order.driver.user?.phone` is available
+
+Stage Summary:
+- Customer can now WhatsApp the merchant directly from the order tracking page
+- Customer can now WhatsApp the driver directly from the order tracking page
+- Both WhatsApp buttons open in new tab with pre-filled Indonesian greeting messages including order number
+- Clean lint (0 errors)
