@@ -1,9 +1,17 @@
 const API_BASE = '/api';
 
 export async function apiFetch<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  const token = typeof window !== 'undefined' ? localStorage.getItem('spot-app-store')
-    ? JSON.parse(localStorage.getItem('spot-app-store')!).state?.token
-    : null : null;
+  let token: string | null = null;
+  if (typeof window !== 'undefined') {
+    try {
+      const stored = localStorage.getItem('spot-app-store');
+      if (stored) {
+        token = JSON.parse(stored).state?.token ?? null;
+      }
+    } catch {
+      // ignore parse errors
+    }
+  }
 
   const res = await fetch(`${API_BASE}${endpoint}`, {
     ...options,
@@ -14,13 +22,19 @@ export async function apiFetch<T>(endpoint: string, options?: RequestInit): Prom
     },
   });
 
-  // Auto-logout on 401 (Unauthorized) or 404 on auth/me (user not found after reset)
-  if (res.status === 401 || res.status === 403) {
+  // Auto-logout on 401 (Unauthorized) — session expired
+  if (res.status === 401) {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('spot-app-store');
       window.location.reload();
     }
     throw new Error('Session expired. Please log in again.');
+  }
+
+  // 403 — forbidden (wrong role, etc.) — throw error but don't reload
+  if (res.status === 403) {
+    const error = await res.json().catch(() => ({ error: 'Akses ditolak' }));
+    throw new Error(error.error || 'Akses ditolak');
   }
 
   if (!res.ok) {

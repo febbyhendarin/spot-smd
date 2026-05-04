@@ -556,3 +556,31 @@ Stage Summary:
 - Courier orders now create with merchantId: null
 - All existing food orders continue to work normally
 - Clean lint (0 errors)
+
+---
+Task ID: 20
+Agent: Main
+Task: Customer Home sync with Admin settings + Remove lokasi from welcome box + Landing page mobile redesign
+
+Work Log:
+- Updated `customer-navbar.tsx` to use `appSettings` from store for dynamic logo, appName, and slogan display
+- Updated `customer-home.tsx` to show app logo + slogan in welcome banner, removed lokasi/city button from the blue welcome box
+- Redesigned `landing-page.tsx` with mobile-first approach:
+  - Hero section: compact on mobile with app logo/name/slogan synced from admin settings
+  - Stats row: compact with background blur cards on mobile
+  - CTA buttons: stacked layout on mobile, side-by-side on desktop
+  - Feature cards: 2-column grid on mobile, 4-column on desktop
+  - Cities: horizontal card layout on mobile
+  - Footer: 2-column grid on mobile
+  - All sections use smaller padding/text on mobile
+- Fixed `api.ts` error handling: 401 auto-reloads (session expired), 403 throws error without reload (access denied)
+- Added try/catch for localStorage parsing in api.ts token retrieval
+
+Stage Summary:
+- Customer Home, Navbar, and Landing Page now fully sync with Admin Pengaturan (logo, appName, slogan, companyName)
+- Welcome banner blue box no longer shows lokasi
+- Landing page is fully responsive with mobile-first design
+- API error handling improved to prevent silent save failures
+- Bottom navbar already correct (no Cari, has Pesanan for Riwayat)
+- Merchant menu image upload already implemented (300x300px, 500KB max)
+- Clean lint (0 errors)

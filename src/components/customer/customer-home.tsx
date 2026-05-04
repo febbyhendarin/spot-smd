@@ -45,7 +45,11 @@ function getStatusLabel(status: string): string {
 }
 
 export function CustomerHome() {
-  const { user, navigate, setSelectedMerchantId, setSelectedOrderId, customerZoneCityId, customerZoneCityName, setCustomerZone } = useAppStore();
+  const { user, navigate, setSelectedMerchantId, setSelectedOrderId, customerZoneCityId, customerZoneCityName, setCustomerZone, appSettings } = useAppStore();
+  const appName = appSettings?.appName || 'SPOT';
+  const slogan = appSettings?.slogan || '';
+  const logo = appSettings?.logo || '';
+
   const [promos, setPromos] = useState<Promo[]>([]);
   const [merchants, setMerchants] = useState<MerchantProfile[]>([]);
   const [activeOrders, setActiveOrders] = useState<Order[]>([]);
@@ -115,18 +119,16 @@ export function CustomerHome() {
         <div className="absolute bottom-2 right-16 w-20 h-20 rounded-full bg-blue-400/20 blur-lg" />
 
         <div className="relative z-10">
-          <h1 className="text-xl sm:text-2xl font-bold">Selamat Datang, {user?.name?.split(' ')[0] || 'User'}! 👋</h1>
-          {displayCity ? (
-            <button
-              className="mt-2 flex items-center gap-1.5 text-blue-100 hover:text-white transition-colors"
-              onClick={() => navigate('customer-profile')}
-            >
-              <MapPin className="h-4 w-4" />
-              <span className="font-medium">{displayCity}</span>
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-          ) : (
-            <p className="mt-2 text-blue-100">Pilih kota Anda untuk melihat restoran terdekat</p>
+          <div className="flex items-center gap-2 mb-1">
+            {logo ? (
+              <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center overflow-hidden flex-shrink-0">
+                <img src={logo} alt={appName} className="w-full h-full object-contain p-0.5" />
+              </div>
+            ) : null}
+            <h1 className="text-xl sm:text-2xl font-bold">Selamat Datang, {user?.name?.split(' ')[0] || 'User'}! 👋</h1>
+          </div>
+          {slogan && (
+            <p className="text-blue-100 text-sm mt-1 line-clamp-1">{slogan}</p>
           )}
           <Button
             className="mt-3 sm:mt-4 bg-white text-blue-600 hover:bg-blue-50 gap-2 shadow-md min-h-11 sm:min-h-0"

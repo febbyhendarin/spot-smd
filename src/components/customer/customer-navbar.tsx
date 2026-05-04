@@ -5,9 +5,12 @@ import { useAppStore } from '@/store/app-store';
 import { MapPin, LogOut } from 'lucide-react';
 
 export function CustomerNavbar() {
-  const { navigate, logout, customerZoneCityName } = useAppStore();
+  const { navigate, logout, customerZoneCityName, appSettings } = useAppStore();
 
   const cityName = customerZoneCityName || 'Pilih Kota';
+  const appName = appSettings?.appName || 'SPOT';
+  const logo = appSettings?.logo || '';
+  const slogan = appSettings?.slogan || '';
 
   const handleLogout = () => {
     logout();
@@ -20,10 +23,19 @@ export function CustomerNavbar() {
           {/* Left - Logo & City */}
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('customer-home')}>
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                <span className="text-white font-bold text-sm">S</span>
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+                {logo ? (
+                  <img src={logo} alt={appName} className="w-full h-full object-contain p-0.5" />
+                ) : (
+                  <span className="text-white font-bold text-sm">{appName.charAt(0) || 'S'}</span>
+                )}
               </div>
-              <span className="font-bold text-xl text-blue-600 hidden sm:block">SPOT</span>
+              <div className="flex flex-col leading-tight">
+                <span className="font-bold text-base sm:text-xl text-blue-600">{appName}</span>
+                {slogan && (
+                  <span className="text-[10px] sm:text-xs text-gray-400 leading-tight hidden sm:block line-clamp-1 max-w-[180px]">{slogan}</span>
+                )}
+              </div>
             </div>
             <Button
               variant="outline"
