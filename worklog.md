@@ -107,3 +107,27 @@ Stage Summary:
 - Map tiles, markers, and zoom controls all properly visible
 - Draggable markers work correctly
 - Clean lint (0 errors)
+
+---
+Task ID: 6
+Agent: Main Orchestrator
+Task: Fix customer "pesanan saya" - order list not showing
+
+Work Log:
+- Diagnosed: No seed orders in database (only 1 order from previous checkout test)
+- Diagnosed: `/api/orders/[id]` GET returned raw order object but frontend expected `{ order: {...} }` format
+- Diagnosed: `apiFetch` error handler read `error.message` but API returns `{ error: '...' }` format
+- Created 7 sample orders across 3 customers with varied statuses (DELIVERED, CANCELLED, PICKED_UP, PENDING)
+- Fixed `apiFetch` to read `error.error || error.message || HTTP status`
+- Fixed `/api/orders/[id]` GET and PUT to return `{ order }` wrapper
+- Added `user` field to `DriverProfile` type for TypeScript support
+- Added "Pesanan Aktif" section on customer home page (shows in-progress orders with status icons)
+- Added "Pesanan Saya" quick access button on home page when no active orders
+- Verified: orders API returns 200 with correct data, single order API returns wrapped format
+
+Stage Summary:
+- Customer home now shows active orders section and quick access to order history
+- Customer order history displays all orders properly
+- API format mismatches resolved for orders endpoints
+- Error handling in apiFetch improved
+- Clean lint (0 errors)

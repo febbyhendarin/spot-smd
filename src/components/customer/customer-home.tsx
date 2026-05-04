@@ -9,8 +9,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { MerchantProfile, Promo } from '@/lib/types';
+import type { Order } from '@/lib/types';
+import { ORDER_STATUSES } from '@/lib/constants';
 import {
-  Search, Star, Clock, ChevronRight, Gift, Utensils, MapPin,
+  Search, Star, Clock, ChevronRight, Gift, Utensils, MapPin, Package, Truck, ChefHat, CheckCircle, XCircle,
 } from 'lucide-react';
 
 const CATEGORIES = [
@@ -26,10 +28,27 @@ function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(amount);
 }
 
+function getActiveOrderIcon(status: string) {
+  switch (status) {
+    case 'PENDING': return <Clock className="h-5 w-5 text-yellow-500" />;
+    case 'ACCEPTED_MERCHANT': return <Package className="h-5 w-5 text-blue-500" />;
+    case 'PREPARING': return <ChefHat className="h-5 w-5 text-orange-500" />;
+    case 'READY': return <Package className="h-5 w-5 text-green-500" />;
+    case 'PICKED_UP': return <Truck className="h-5 w-5 text-indigo-500" />;
+    default: return <Clock className="h-5 w-5 text-gray-400" />;
+  }
+}
+
+function getStatusLabel(status: string): string {
+  const found = ORDER_STATUSES.find(s => s.value === status);
+  return found?.label || status;
+}
+
 export function CustomerHome() {
-  const { user, navigate, setSelectedMerchantId, customerZoneCityId, customerZoneCityName, setCustomerZone } = useAppStore();
+  const { user, navigate, setSelectedMerchantId, setSelectedOrderId, customerZoneCityId, customerZoneCityName, setCustomerZone } = useAppStore();
   const [promos, setPromos] = useState<Promo[]>([]);
   const [merchants, setMerchants] = useState<MerchantProfile[]>([]);
+  const [activeOrders, setActiveOrders] = useState<Order[]>([]);
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -48,10 +67,11 @@ export function CustomerHome() {
         // 2) Determine the zoneCityId to use for filtering
         const zoneId = profileData.profile?.zoneCityId || customerZoneCityId || '';
 
-        // 3) Fetch promos and merchants in parallel
-        const [promosData, merchantsData] = await Promise.all([
+        // 3) Fetch promos, merchants, and active orders in parallel
+        const [promosData, merchantsData, ordersData] = await Promise.all([
           api.get<Promo[]>('/promos').catch(() => []),
           api.get<{ merchants: MerchantProfile[] }>(`/merchants?zoneCityId=${zoneId}&limit=50`).catch(() => ({ merchants: [] })),
+          api.get<{ orders: Order[] }>('/orders').catch(() => ({ orders: [] })),
         ]);
 
         const activePromos = (promosData || [])
@@ -59,6 +79,12 @@ export function CustomerHome() {
           .slice(0, 3);
         setPromos(activePromos);
         setMerchants(merchantsData.merchants || []);
+
+        // Filter active orders (not delivered/cancelled)
+        const active = (ordersData?.orders || []).filter(
+          (o: Order) => !['DELIVERED', 'CANCELLED'].includes(o.status)
+        );
+        setActiveOrders(active);
       } catch {
         // silent
       } finally {
@@ -111,6 +137,67 @@ export function CustomerHome() {
           </Button>
         </div>
       </div>
+
+      {/* Active Orders Section */}
+      {!loading && activeOrders.length > 0 && (
+        <div>
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-lg font-bold flex items-center gap-2">
+              <Truck className="h-5 w-5 text-blue-600" />
+              Pesanan Aktif
+            </h2>
+            <Button variant="ghost" size="sm" className="text-blue-600 text-sm" onClick={() => navigate('customer-order-history')}>
+              Lihat Semua
+            </Button>
+          </div>
+          <div className="space-y-3">
+            {activeOrders.map((order) => (
+              <Card
+                key={order.id}
+                className="hover:shadow-md transition-shadow cursor-pointer border-blue-200 bg-gradient-to-r from-blue-50/50 to-white"
+                onClick={() => {
+                  setSelectedOrderId(order.id);
+                  navigate('customer-order-tracking');
+                }}
+              >
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0">
+                      {getActiveOrderIcon(order.status)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-bold text-gray-900">#{order.orderNumber.slice(-6)}</span>
+                        <span className="text-xs font-medium text-blue-600">{getStatusLabel(order.status)}</span>
+                      </div>
+                      <p className="text-sm text-gray-600 truncate mt-0.5">{order.merchant?.name || 'Merchant'}</p>
+                      <p className="text-sm font-semibold text-blue-600 mt-0.5">{formatCurrency(order.total)}</p>
+                    </div>
+                    <ChevronRight className="h-5 w-5 text-gray-400 flex-shrink-0" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Quick Access: Pesanan Saya */}
+      {!loading && activeOrders.length === 0 && (
+        <button
+          className="w-full flex items-center gap-3 p-4 bg-white rounded-xl border hover:border-blue-300 hover:shadow-sm transition-all"
+          onClick={() => navigate('customer-order-history')}
+        >
+          <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
+            <Clock className="h-5 w-5 text-blue-600" />
+          </div>
+          <div className="flex-1 text-left">
+            <p className="text-sm font-semibold text-gray-900">Pesanan Saya</p>
+            <p className="text-xs text-gray-500">Lihat riwayat dan status pesanan</p>
+          </div>
+          <ChevronRight className="h-5 w-5 text-gray-400" />
+        </button>
+      )}
 
       {/* City Filter Indicator */}
       {displayCity && (

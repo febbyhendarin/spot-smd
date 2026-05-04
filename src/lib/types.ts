@@ -64,6 +64,12 @@ export interface DriverProfile {
   rating: number;
   totalOrders: number;
   zoneCity?: ZoneCity;
+  user?: {
+    id: string;
+    name: string;
+    phone?: string;
+    avatar?: string;
+  };
 }
 
 export interface ZoneCity {

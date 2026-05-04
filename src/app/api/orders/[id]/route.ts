@@ -45,7 +45,7 @@ export async function GET(
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
 
-    return NextResponse.json(order);
+    return NextResponse.json({ order });
   } catch (error: unknown) {
     console.error('Get order error:', error);
     const message = error instanceof Error ? error.message : 'Internal server error';
@@ -177,7 +177,7 @@ export async function PUT(
       return updated;
     });
 
-    return NextResponse.json(updatedOrder);
+    return NextResponse.json({ order: updatedOrder });
   } catch (error: unknown) {
     console.error('Update order error:', error);
     const message = error instanceof Error ? error.message : 'Internal server error';
