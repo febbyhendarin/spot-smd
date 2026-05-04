@@ -6,6 +6,16 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { Order } from '@/lib/types';
@@ -14,6 +24,7 @@ import { getWhatsAppUrl } from '@/lib/utils';
 import {
   ArrowLeft, MapPin, Clock, Phone,
   Check, Circle, Truck, Package, ChefHat,
+  XCircle, Loader2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -31,10 +42,15 @@ const STATUS_ICONS: Record<string, React.ReactNode> = {
   CANCELLED: <Circle className="h-4 w-4" />,
 };
 
+// Customer can cancel in these statuses
+const CANCELLABLE_STATUSES = ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY'];
+
 export function CustomerOrderTracking() {
   const { selectedOrderId, navigate } = useAppStore();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
+  const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   useEffect(() => {
     if (!selectedOrderId) {
@@ -66,6 +82,21 @@ export function CustomerOrderTracking() {
     return () => clearInterval(interval);
   }, [selectedOrderId, navigate]);
 
+  const handleCancelOrder = async () => {
+    if (!order) return;
+    setCancelling(true);
+    try {
+      await api.put(`/orders/${order.id}`, { status: 'CANCELLED', note: 'Dibatalkan oleh customer' });
+      setOrder({ ...order, status: 'CANCELLED' });
+      toast.success('Pesanan berhasil dibatalkan');
+      setCancelDialogOpen(false);
+    } catch (err: any) {
+      toast.error(err.message || 'Gagal membatalkan pesanan');
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-4 space-y-4">
@@ -83,6 +114,7 @@ export function CustomerOrderTracking() {
 
   const currentStatusIdx = ORDER_STATUSES.findIndex(s => s.value === order.status);
   const isCancelled = order.status === 'CANCELLED';
+  const canCancel = CANCELLABLE_STATUSES.includes(order.status);
   const getETA = () => {
     if (order.estimatedTime) {
       const mins = Math.round(order.estimatedTime / 60);
@@ -94,16 +126,27 @@ export function CustomerOrderTracking() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 pb-8">
+    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 pb-32">
       {/* Header */}
       <div className="flex items-center gap-3 mb-4 sm:mb-6">
         <Button variant="ghost" size="icon" className="min-h-11 min-w-11" onClick={() => navigate('customer-order-history')}>
           <ArrowLeft className="h-5 w-5" />
         </Button>
-        <div>
+        <div className="flex-1">
           <h1 className="text-lg sm:text-xl font-bold">Lacak Pesanan</h1>
           <p className="text-sm text-gray-500">#{order.orderNumber}</p>
         </div>
+        {canCancel && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="border-red-300 text-red-600 hover:bg-red-50 hover:text-red-700 gap-1.5 min-h-9 text-xs sm:text-sm"
+            onClick={() => setCancelDialogOpen(true)}
+          >
+            <XCircle className="h-4 w-4" />
+            Batalkan
+          </Button>
+        )}
       </div>
 
       {/* Map Placeholder */}
@@ -126,15 +169,17 @@ export function CustomerOrderTracking() {
       </div>
 
       {/* ETA */}
-      <Card className="mb-4 bg-blue-50 border-blue-200">
-        <CardContent className="p-3 sm:p-4 flex items-center gap-3">
-          <Clock className="h-8 w-8 text-blue-600" />
-          <div>
-            <p className="font-semibold text-blue-900">Estimasi Waktu Pengiriman</p>
-            <p className="text-sm text-blue-700">{getETA()}</p>
-          </div>
-        </CardContent>
-      </Card>
+      {!isCancelled && (
+        <Card className="mb-4 bg-blue-50 border-blue-200">
+          <CardContent className="p-3 sm:p-4 flex items-center gap-3">
+            <Clock className="h-8 w-8 text-blue-600" />
+            <div>
+              <p className="font-semibold text-blue-900">Estimasi Waktu Pengiriman</p>
+              <p className="text-sm text-blue-700">{getETA()}</p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Status Timeline */}
       <Card className="mb-4">
@@ -311,18 +356,14 @@ export function CustomerOrderTracking() {
             <span className="text-gray-600">Pajak</span>
             <span>{formatCurrency(order.tax)}</span>
           </div>
-          {order.serviceFee > 0 && (
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Biaya Layanan</span>
-              <span>{formatCurrency(order.serviceFee)}</span>
-            </div>
-          )}
-          {order.danaTalangan > 0 && (
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Dana Talangan</span>
-              <span>{formatCurrency(order.danaTalangan)}</span>
-            </div>
-          )}
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-600">Biaya Layanan</span>
+            <span>{formatCurrency(order.serviceFee)}</span>
+          </div>
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-600">Dana Talangan</span>
+            <span>{order.danaTalangan > 0 ? formatCurrency(order.danaTalangan) : 'Rp0'}</span>
+          </div>
           <Separator />
           <div className="flex justify-between font-bold text-base">
             <span>Total</span>
@@ -336,6 +377,41 @@ export function CustomerOrderTracking() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Cancel Order Dialog */}
+      <AlertDialog open={cancelDialogOpen} onOpenChange={setCancelDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <XCircle className="h-5 w-5 text-red-500" />
+              Batalkan Pesanan?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Apakah Anda yakin ingin membatalkan pesanan <strong>#{order.orderNumber}</strong>? 
+              {order.paymentStatus === 'PAID' && (
+                <span className="text-green-600 font-medium"> Dana Anda akan dikembalikan ke wallet.</span>
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={cancelling}>Tidak, Kembali</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleCancelOrder}
+              disabled={cancelling}
+              className="bg-red-600 hover:bg-red-700 text-white"
+            >
+              {cancelling ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-1" />
+                  Membatalkan...
+                </>
+              ) : (
+                'Ya, Batalkan'
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

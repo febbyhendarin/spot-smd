@@ -57,6 +57,8 @@ export function MapPicker({
   const mapInstanceRef = useRef<any>(null);
   const markerRef = useRef<any>(null);
   const leafletRef = useRef<any>(null);
+  const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Reset state when opening
   useEffect(() => {
@@ -218,10 +220,13 @@ export function MapPicker({
     }
   };
 
+  // Debounced search with autocomplete - searches as user types
   const searchAddress = useCallback(async (query: string) => {
-    if (!query.trim()) return;
+    if (!query.trim() || query.trim().length < 3) {
+      setSearchResults([]);
+      return;
+    }
     setSearching(true);
-    setSearchResults([]);
     try {
       const res = await fetch(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=id&limit=5&addressdetails=1`
@@ -229,17 +234,47 @@ export function MapPicker({
       const data = await res.json();
       setSearchResults(data || []);
     } catch {
-      toast.error('Gagal mencari alamat');
+      // silent on autocomplete
     } finally {
       setSearching(false);
     }
   }, []);
+
+  // Handle search query change with debounce for autocomplete
+  const handleSearchQueryChange = (value: string) => {
+    setSearchQuery(value);
+
+    // Clear previous timeout
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+
+    // Debounce: wait 500ms after typing stops before searching
+    if (value.trim().length >= 3) {
+      searchTimeoutRef.current = setTimeout(() => {
+        searchAddress(value);
+      }, 500);
+    } else {
+      setSearchResults([]);
+    }
+  };
+
+  // Handle manual search (Enter key or button click) with immediate search
+  const handleManualSearch = () => {
+    if (!searchQuery.trim()) return;
+    // Clear debounce timeout
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+    searchAddress(searchQuery);
+  };
 
   const moveToLocation = (lat: number, lng: number, address: string) => {
     setMarkerLat(lat);
     setMarkerLng(lng);
     setMarkerAddress(address);
     setSearchResults([]);
+    setSearchQuery(''); // Clear search after selection
 
     if (!mapInstanceRef.current || !leafletRef.current) return;
     const L = leafletRef.current;
@@ -300,7 +335,34 @@ export function MapPicker({
     onOpenChange(false);
   };
 
+  // Cleanup debounce timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (searchTimeoutRef.current) {
+        clearTimeout(searchTimeoutRef.current);
+      }
+    };
+  }, []);
+
   if (!open) return null;
+
+  // Extract short address from full Nominatim display_name for result items
+  const getShortAddress = (displayName: string) => {
+    const parts = displayName.split(',');
+    if (parts.length <= 3) return displayName;
+    // Show first 3 parts (typically street, neighbourhood, city)
+    return parts.slice(0, 3).join(',').trim();
+  };
+
+  const getCityPart = (displayName: string) => {
+    const parts = displayName.split(',');
+    if (parts.length <= 3) return '';
+    return parts.slice(3).join(',').trim();
+  };
+
+  const hasSearchResults = searchResults.length > 0;
+  const isSearching = searching;
+  const showSuggestions = searchQuery.trim().length >= 3;
 
   return (
     <div className="fixed inset-0 z-[9999] bg-white flex flex-col">
@@ -322,16 +384,35 @@ export function MapPicker({
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
-              placeholder="Cari alamat..."
+              ref={searchInputRef}
+              placeholder="Cari alamat... (min. 3 karakter)"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && searchAddress(searchQuery)}
-              className="pl-9 h-10"
+              onChange={(e) => handleSearchQueryChange(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleManualSearch()}
+              onFocus={() => {
+                // Re-show results when focusing if there was a previous search
+                if (searchQuery.trim().length >= 3 && searchResults.length > 0) {
+                  // Results already shown
+                }
+              }}
+              className="pl-9 h-10 pr-8"
             />
+            {/* Clear button */}
+            {searchQuery && (
+              <button
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-100"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSearchResults([]);
+                }}
+              >
+                <X className="h-3.5 w-3.5 text-gray-400" />
+              </button>
+            )}
           </div>
           <Button
-            onClick={() => searchAddress(searchQuery)}
-            disabled={searching}
+            onClick={handleManualSearch}
+            disabled={searching || searchQuery.trim().length < 3}
             variant="outline"
             size="sm"
             className="px-3 h-10"
@@ -343,23 +424,51 @@ export function MapPicker({
           </Button>
         </div>
 
-        {/* Search Results Dropdown */}
-        {searchResults.length > 0 && (
-          <div className="mt-2 rounded-lg border border-gray-200 bg-white shadow-lg max-h-44 overflow-y-auto">
-            {searchResults.map((result, idx) => (
+        {/* Autocomplete Suggestions Dropdown */}
+        {showSuggestions && (
+          <div className="mt-2 rounded-lg border border-gray-200 bg-white shadow-lg max-h-52 overflow-y-auto">
+            {isSearching && (
+              <div className="px-4 py-3 flex items-center gap-2 text-sm text-gray-500">
+                <Loader2 className="h-4 w-4 animate-spin text-blue-500" />
+                Mencari alamat...
+              </div>
+            )}
+            {!isSearching && hasSearchResults && searchResults.map((result, idx) => (
               <button
                 key={idx}
-                className="w-full text-left px-3 py-2.5 hover:bg-blue-50 transition-colors border-b border-gray-100 last:border-b-0"
+                className="w-full text-left px-4 py-3 hover:bg-blue-50 transition-colors border-b border-gray-50 last:border-b-0"
                 onClick={() => moveToLocation(
                   parseFloat(result.lat),
                   parseFloat(result.lon),
                   result.display_name
                 )}
               >
-                <p className="text-sm text-gray-800 line-clamp-2">{result.display_name}</p>
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-sm text-gray-800 font-medium line-clamp-1">
+                      {getShortAddress(result.display_name)}
+                    </p>
+                    <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">
+                      {getCityPart(result.display_name)}
+                    </p>
+                  </div>
+                </div>
               </button>
             ))}
+            {!isSearching && !hasSearchResults && searchQuery.trim().length >= 3 && (
+              <div className="px-4 py-3 text-sm text-gray-400 text-center">
+                Tidak ditemukan alamat untuk &quot;{searchQuery}&quot;
+              </div>
+            )}
           </div>
+        )}
+
+        {/* Search hint */}
+        {!showSuggestions && searchQuery.trim().length > 0 && searchQuery.trim().length < 3 && (
+          <p className="text-xs text-gray-400 mt-1.5 pl-1">
+            Ketik minimal 3 karakter untuk pencarian otomatis
+          </p>
         )}
       </div>
 

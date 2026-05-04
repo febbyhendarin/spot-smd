@@ -42,6 +42,7 @@ export function CustomerCheckout() {
   const [defaultLng, setDefaultLng] = useState<number | null>(null);
 
   // Map picker
+  const [mapPickerTarget, setMapPickerTarget] = useState<'pickup' | 'destination' | null>(null);
   const [mapPickerOpen, setMapPickerOpen] = useState(false);
 
   // Fees
@@ -176,9 +177,20 @@ export function CustomerCheckout() {
 
   // Map picker selection handler
   const handleMapSelect = (data: { address: string; lat: number; lng: number }) => {
-    setDestAddress(data.address);
-    setDestLat(data.lat);
-    setDestLng(data.lng);
+    if (mapPickerTarget === 'pickup') {
+      setPickupAddress(data.address);
+      setPickupLat(data.lat);
+      setPickupLng(data.lng);
+    } else {
+      setDestAddress(data.address);
+      setDestLat(data.lat);
+      setDestLng(data.lng);
+    }
+  };
+
+  const openMapPicker = (target: 'pickup' | 'destination') => {
+    setMapPickerTarget(target);
+    setMapPickerOpen(true);
   };
 
   // Apply promo
@@ -316,6 +328,16 @@ export function CustomerCheckout() {
               <div className="mt-1 p-3 bg-gray-50 rounded-lg text-sm text-gray-700">
                 {pickupAddress || 'Memuat...'}
               </div>
+              {/* Pick from Map button for pickup */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-2 gap-2 text-xs h-9 border-blue-200 text-blue-600 hover:bg-blue-50"
+                onClick={() => openMapPicker('pickup')}
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                Ubah Lokasi Pengambilan
+              </Button>
             </div>
             <Separator />
             {/* Destination */}
@@ -409,7 +431,7 @@ export function CustomerCheckout() {
                 <Button
                   variant="outline"
                   className="flex-1 gap-2 h-11 sm:h-10 text-sm"
-                  onClick={() => setMapPickerOpen(true)}
+                  onClick={() => openMapPicker('destination')}
                 >
                   <MapPin className="h-4 w-4 text-blue-600" />
                   Pilih dari Peta
@@ -605,11 +627,11 @@ export function CustomerCheckout() {
         open={mapPickerOpen}
         onOpenChange={setMapPickerOpen}
         onSelect={handleMapSelect}
-        initialLat={destLat}
-        initialLng={destLng}
-        initialAddress={destAddress}
-        title="Pilih Alamat Pengiriman"
-        subtitle="Klik pada peta atau cari alamat untuk memilih titik tujuan"
+        initialLat={mapPickerTarget === 'pickup' ? pickupLat : destLat}
+        initialLng={mapPickerTarget === 'pickup' ? pickupLng : destLng}
+        initialAddress={mapPickerTarget === 'pickup' ? pickupAddress : destAddress}
+        title={mapPickerTarget === 'pickup' ? 'Pilih Lokasi Pengambilan' : 'Pilih Alamat Pengiriman'}
+        subtitle={mapPickerTarget === 'pickup' ? 'Klik pada peta atau cari alamat lokasi pengambilan' : 'Klik pada peta atau cari alamat untuk memilih titik tujuan'}
       />
     </div>
   );

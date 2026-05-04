@@ -9,7 +9,7 @@ export type PaymentMethod = 'WALLET' | 'CASH';
 
 // Pages/routes for each role
 export type LandingPage = 'landing';
-export type CustomerPage = 'customer-home' | 'customer-search' | 'customer-merchant-detail' | 'customer-cart' | 'customer-checkout' | 'customer-order-tracking' | 'customer-order-history' | 'customer-profile' | 'customer-chat';
+export type CustomerPage = 'customer-home' | 'customer-search' | 'customer-merchant-detail' | 'customer-cart' | 'customer-checkout' | 'customer-order-tracking' | 'customer-order-history' | 'customer-profile' | 'customer-chat' | 'customer-kurir';
 export type MerchantPage = 'merchant-dashboard' | 'merchant-menu' | 'merchant-orders' | 'merchant-analytics' | 'merchant-wallet' | 'merchant-settings' | 'merchant-chat';
 export type DriverPage = 'driver-home' | 'driver-orders' | 'driver-delivery' | 'driver-earnings' | 'driver-chat' | 'driver-profile';
 export type AdminPage = 'admin-dashboard' | 'admin-users' | 'admin-merchants' | 'admin-orders' | 'admin-reports' | 'admin-fraud' | 'admin-settings' | 'admin-zones' | 'admin-commission';

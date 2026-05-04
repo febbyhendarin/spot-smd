@@ -510,3 +510,28 @@ Stage Summary:
 - Files created: src/app/api/admin/wallets/transactions/route.ts
 - Files modified: src/components/admin/admin-wallet.tsx
 - Clean lint (0 errors)
+
+---
+Task ID: 18
+Agent: Main
+Task: Customer - Fix cancel order, add Kurir navbar, order detail field ordering, Dana Talangan field, Pick from Map for pickup, MapPicker autocomplete
+
+Work Log:
+- **Fix Cancel Order**: Added "Batalkan" button to customer-order-tracking.tsx header (red outline style). Button visible only for cancellable statuses (PENDING, ACCEPTED_MERCHANT, PREPARING, READY). Added AlertDialog confirmation dialog with loading state. Calls PUT /api/orders/[id] with status CANCELLED. Shows refund message if payment was WALLET.
+- **Add Kurir Navbar**: Added "Kurir" button with Truck icon to customer-navbar.tsx center position. Active state shows blue highlight when on kurir page.
+- **Created Customer Kurir Page** (customer-kurir.tsx): Full courier service page with pickup/destination address forms, item details, fee calculation, and MapPicker integration. Created /api/orders/courier/route.ts POST endpoint.
+- **Order Detail Field Ordering**: Fixed both customer-checkout.tsx and customer-order-tracking.tsx to show: Subtotal, Ongkos Kirim, Pajak, Biaya Layanan, Dana Talangan, Total.
+- **Dana Talangan Always Visible**: Changed from conditional (danaTalangan > 0) to always shown in order tracking (shows Rp0 when 0).
+- **Pick from Map for Pickup**: Added "Ubah Lokasi Pengambilan" button in checkout. MapPicker supports dual-mode via mapPickerTarget state.
+- **MapPicker Autocomplete**: Enhanced with 500ms debounced autocomplete. Results show short address + city parts. Clear button, loading spinner, min 3 chars hint.
+
+Stage Summary:
+- Customer can cancel orders via Batalkan button with confirmation dialog
+- Kurir added to customer navbar with new courier service page
+- Order detail fields ordered correctly
+- Dana Talangan always visible in order details
+- Pick from Map button added for both pickup and destination addresses
+- MapPicker enhanced with debounced autocomplete suggestions
+- New files: customer-kurir.tsx, src/app/api/orders/courier/route.ts
+- Files modified: customer-order-tracking.tsx, customer-checkout.tsx, customer-navbar.tsx, customer-layout.tsx, map-picker.tsx, types.ts
+- Clean lint (0 errors)

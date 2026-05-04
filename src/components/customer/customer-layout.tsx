@@ -9,6 +9,7 @@ import { CustomerOrderTracking } from './customer-order-tracking';
 import { CustomerOrderHistory } from './customer-order-history';
 import { CustomerProfile } from './customer-profile';
 import { CustomerNavbar } from './customer-navbar';
+import { CustomerKurir } from './customer-kurir';
 import { useAppStore } from '@/store/app-store';
 import { useCartStore } from '@/store/cart-store';
 import { Home, Search, Clock, User, ShoppingCart } from 'lucide-react';
@@ -41,6 +42,7 @@ export function CustomerLayout() {
         {currentPage === 'customer-order-tracking' && <CustomerOrderTracking />}
         {currentPage === 'customer-order-history' && <CustomerOrderHistory />}
         {currentPage === 'customer-profile' && <CustomerProfile />}
+        {currentPage === 'customer-kurir' && <CustomerKurir />}
       </main>
 
       {/* Mobile Bottom Navigation */}
