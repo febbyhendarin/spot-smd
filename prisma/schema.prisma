@@ -160,7 +160,7 @@ model Order {
   id                 String   @id @default(cuid())
   orderNumber        String   @unique
   customerId         String
-  merchantId         String
+  merchantId         String?
   driverId           String?
   status             String   @default("PENDING")
   subtotal           Float    @default(0)
@@ -187,7 +187,7 @@ model Order {
   updatedAt          DateTime @updatedAt
 
   customer     Customer      @relation(fields: [customerId], references: [id])
-  merchant     Merchant      @relation(fields: [merchantId], references: [id])
+  merchant     Merchant?     @relation(fields: [merchantId], references: [id])
   driver       Driver?       @relation(fields: [driverId], references: [id])
   items        OrderItem[]
   chatMessages ChatMessage[]

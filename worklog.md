@@ -535,3 +535,24 @@ Stage Summary:
 - New files: customer-kurir.tsx, src/app/api/orders/courier/route.ts
 - Files modified: customer-order-tracking.tsx, customer-checkout.tsx, customer-navbar.tsx, customer-layout.tsx, map-picker.tsx, types.ts
 - Clean lint (0 errors)
+
+---
+Task ID: 19
+Agent: Main
+Task: Fix POST /api/orders/courier 500 Internal Server Error
+
+Work Log:
+- Root cause: `merchantId` was required (non-nullable String) with FK to Merchant, but courier orders have no merchant
+- Route set `merchantId: ''` which violated the FK constraint → 500 error
+- Updated `prisma/schema.prisma`: `merchantId String` → `merchantId String?`, `merchant Merchant` → `merchant Merchant?`
+- Ran `bun run db:push` to sync schema changes to SQLite
+- Updated courier route: `merchantId: ''` → `merchantId: null`
+- Updated `src/lib/types.ts`: made `merchantId` optional in Order interface
+- Verified frontend already handles nullable merchant (optional chaining, conditional rendering)
+- Ran `bun run lint` — 0 errors
+
+Stage Summary:
+- Fixed 500 error by making merchantId optional on Order model
+- Courier orders now create with merchantId: null
+- All existing food orders continue to work normally
+- Clean lint (0 errors)

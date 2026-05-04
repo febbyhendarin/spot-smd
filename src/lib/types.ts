@@ -140,7 +140,7 @@ export interface Order {
   id: string;
   orderNumber: string;
   customerId: string;
-  merchantId: string;
+  merchantId?: string;
   driverId?: string;
   status: OrderStatus;
   subtotal: number;

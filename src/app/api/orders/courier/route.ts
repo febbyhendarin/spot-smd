@@ -157,7 +157,7 @@ export async function POST(request: NextRequest) {
         data: {
           orderNumber,
           customerId: customer.id,
-          merchantId: '',
+          merchantId: null,
           status: 'PENDING',
           subtotal: 0,
           deliveryFee,
