@@ -319,7 +319,7 @@ export function CustomerOrderTracking() {
                 <p className="text-sm text-red-500">Pesanan ini telah dibatalkan</p>
               </div>
             </div>
-          {isCourier ? (
+          ) : isCourier ? (
             <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
               <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
                 <Truck className="h-5 w-5 text-blue-600" />

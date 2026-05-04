@@ -285,7 +285,7 @@ export function DriverDelivery() {
                       </p>
                       <p className="text-xs text-gray-500 truncate">{order.pickupAddress}</p>
                     </div>
-                    {/* Ambil Pesanan - regular food orders */
+                    {/* Ambil Pesanan - regular food orders */}
                     {!isCourierOrder && order.status === 'READY' && (
                       <Button
                         size="sm"
