@@ -19,6 +19,8 @@ import {
   ShoppingBag,
   ChevronLeft,
   X,
+  Bike,
+  User as UserIcon,
 } from 'lucide-react';
 
 const formatTime = (iso: string) =>
@@ -28,6 +30,7 @@ const formatDate = (iso: string) =>
 
 interface ExtendedOrder extends Order {
   customer?: { id: string; userId: string; user?: { id: string; name: string; avatar?: string } };
+  driver?: { id: string; userId: string; vehicleType?: string; vehiclePlate?: string; user?: { id: string; name: string; phone?: string; avatar?: string } };
 }
 
 interface ChatMessageWithSender extends ChatMessage {
@@ -201,6 +204,12 @@ export function MerchantChat() {
                       <p className="text-[11px] text-muted-foreground truncate">
                         #{order.orderNumber.slice(-8)}
                       </p>
+                      {order.driver && order.driver.user && (
+                        <div className="flex items-center gap-1 mt-0.5">
+                          <Bike className="h-3 w-3 text-blue-500" />
+                          <span className="text-[10px] text-blue-600 font-medium">{order.driver.user.name}</span>
+                        </div>
+                      )}
                     </div>
                     <Badge
                       variant="secondary"
@@ -255,6 +264,13 @@ export function MerchantChat() {
                     {getStatusLabel(activeOrder.status)}
                   </Badge>
                 </div>
+                {activeOrder.driver && activeOrder.driver.user && (
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <Bike className="h-3 w-3 text-blue-500" />
+                    <span className="text-[10px] text-blue-600 font-medium">{activeOrder.driver.user.name}</span>
+                    <span className="text-[10px] text-muted-foreground">· Driver</span>
+                  </div>
+                )}
               </div>
               <Button
                 variant="ghost"
@@ -298,9 +314,18 @@ export function MerchantChat() {
                         <div className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                           <div className={`max-w-[75%] ${isMe ? 'order-2' : ''}`}>
                             {!isMe && (
-                              <p className="text-[10px] text-muted-foreground mb-0.5 ml-1">
-                                {msg.sender?.name || 'Customer'}
-                              </p>
+                              <div className="flex items-center gap-1.5 mb-0.5 ml-1">
+                                <p className="text-[10px] font-medium">
+                                  {msg.sender?.name || 'Unknown'}
+                                </p>
+                                <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-medium ${
+                                  msg.senderRole === 'DRIVER'
+                                    ? 'bg-blue-100 text-blue-600'
+                                    : 'bg-gray-100 text-gray-500'
+                                }`}>
+                                  {msg.senderRole === 'DRIVER' ? 'Driver' : 'Customer'}
+                                </span>
+                              </div>
                             )}
                             <div
                               className={`rounded-2xl px-3.5 py-2.5 ${

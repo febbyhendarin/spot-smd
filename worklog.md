@@ -214,3 +214,23 @@ Stage Summary:
 - Collapsed card view shows quick driver indicator
 - Expanded view shows full driver details with phone call capability
 - Clean lint (0 errors)
+
+---
+Task ID: 10
+Agent: Main Orchestrator
+Task: Add Chat Driver button on merchant orders page
+
+Work Log:
+- Added "Chat Driver" button in merchant-orders action buttons section (line 425-435)
+- Button only visible when: order is active (not DELIVERED/CANCELLED) AND has driver assigned
+- Blue-outlined style (border-blue-200 text-blue-600) with Bike icon to distinguish from customer "Chat" button
+- Updated merchant-chat.tsx: Added driver info to ExtendedOrder type
+- Updated chat order list sidebar: shows driver name with Bike icon under each order that has a driver
+- Updated chat header: shows driver name + "Driver" label when order has assigned driver
+- Updated message bubbles: added role badge (Driver/Customer) next to sender name so merchant can differentiate who sent each message
+
+Stage Summary:
+- Merchant can now tap "Chat Driver" to open chat for orders with assigned drivers
+- Chat UI shows role badges (Driver/Customer) on incoming messages
+- Order list and chat header show driver presence indicator
+- Clean lint (0 errors)

@@ -422,6 +422,17 @@ export function MerchantOrders() {
                           <MessageCircle className="h-4 w-4 mr-1" />
                           Chat
                         </Button>
+                        {isActive && order.driver && order.driver.user && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="border-blue-200 text-blue-600 hover:bg-blue-50 hover:text-blue-700"
+                            onClick={() => openChat(order.id)}
+                          >
+                            <Bike className="h-4 w-4 mr-1" />
+                            Chat Driver
+                          </Button>
+                        )}
                       </div>
                     )}
                   </div>
