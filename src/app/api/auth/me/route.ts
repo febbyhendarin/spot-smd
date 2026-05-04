@@ -10,36 +10,130 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { isOnline } = body;
+    const { name, phone, address, latitude, longitude, zoneCityId, isOnline } = body;
 
-    if (typeof isOnline !== 'boolean') {
-      return NextResponse.json({ error: 'isOnline (boolean) is required' }, { status: 400 });
-    }
-
-    if (authUser.role !== 'DRIVER') {
-      return NextResponse.json({ error: 'Only drivers can toggle online status' }, { status: 403 });
-    }
-
-    const driver = await db.driver.findUnique({
-      where: { userId: authUser.userId },
+    const user = await db.user.findUnique({
+      where: { id: authUser.userId },
+      include: {
+        customer: true,
+        merchant: true,
+        driver: true,
+      },
     });
 
-    if (!driver) {
-      return NextResponse.json({ error: 'Driver profile not found' }, { status: 404 });
+    if (!user) {
+      return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    const updatedDriver = await db.driver.update({
-      where: { id: driver.id },
-      data: { isOnline },
-      include: { zoneCity: true },
+    // Update user fields (name, phone) for all roles
+    const userUpdateData: Record<string, unknown> = {};
+    if (name !== undefined) userUpdateData.name = name;
+    if (phone !== undefined) userUpdateData.phone = phone;
+
+    let profile = null;
+
+    if (user.role === 'CUSTOMER' && user.customer) {
+      // Customer-specific updates
+      const customerUpdateData: Record<string, unknown> = {};
+      if (address !== undefined) customerUpdateData.address = address;
+      if (latitude !== undefined) customerUpdateData.latitude = parseFloat(latitude);
+      if (longitude !== undefined) customerUpdateData.longitude = parseFloat(longitude);
+      if (zoneCityId !== undefined) customerUpdateData.zoneCityId = zoneCityId || null;
+
+      // Update customer and user in transaction
+      const [updatedUser, updatedCustomer] = await db.$transaction([
+        ...(Object.keys(userUpdateData).length > 0
+          ? [db.user.update({ where: { id: authUser.userId }, data: userUpdateData, include: { customer: { include: { zoneCity: true } } } })]
+          : [db.user.findUnique({ where: { id: authUser.userId }, include: { customer: { include: { zoneCity: true } } } })]),
+        db.customer.update({
+          where: { id: user.customer.id },
+          data: customerUpdateData,
+          include: { zoneCity: true },
+        }),
+      ]);
+
+      profile = updatedCustomer;
+    } else if (user.role === 'DRIVER' && user.driver) {
+      // Driver-specific updates
+      const driverUpdateData: Record<string, unknown> = {};
+      if (typeof isOnline === 'boolean') driverUpdateData.isOnline = isOnline;
+      if (zoneCityId !== undefined) driverUpdateData.zoneCityId = zoneCityId || null;
+
+      const [updatedUser] = await db.$transaction([
+        ...(Object.keys(userUpdateData).length > 0
+          ? [db.user.update({ where: { id: authUser.userId }, data: userUpdateData, include: { driver: { include: { zoneCity: true } } } })]
+          : [db.user.findUnique({ where: { id: authUser.userId }, include: { driver: { include: { zoneCity: true } } } })]),
+        db.driver.update({
+          where: { id: user.driver.id },
+          data: driverUpdateData,
+          include: { zoneCity: true },
+        }),
+      ]);
+
+      profile = updatedUser.driver || user.driver;
+    } else if (user.role === 'MERCHANT' && user.merchant) {
+      // Merchant-specific updates
+      const merchantUpdateData: Record<string, unknown> = {};
+      if (address !== undefined) merchantUpdateData.address = address;
+      if (zoneCityId !== undefined) merchantUpdateData.zoneCityId = zoneCityId || null;
+
+      const [updatedUser] = await db.$transaction([
+        ...(Object.keys(userUpdateData).length > 0
+          ? [db.user.update({ where: { id: authUser.userId }, data: userUpdateData, include: { merchant: { include: { zoneCity: true } } } })]
+          : [db.user.findUnique({ where: { id: authUser.userId }, include: { merchant: { include: { zoneCity: true } } } })]),
+        db.merchant.update({
+          where: { id: user.merchant.id },
+          data: merchantUpdateData,
+          include: { zoneCity: true },
+        }),
+      ]);
+
+      profile = updatedUser.merchant || user.merchant;
+    } else {
+      // Admin or other roles - just update user
+      if (Object.keys(userUpdateData).length > 0) {
+        await db.user.update({
+          where: { id: authUser.userId },
+          data: userUpdateData,
+        });
+      }
+    }
+
+    // Fetch fresh data to return
+    const freshUser = await db.user.findUnique({
+      where: { id: authUser.userId },
+      include: {
+        customer: { include: { zoneCity: true } },
+        merchant: { include: { zoneCity: true } },
+        driver: { include: { zoneCity: true } },
+        wallet: true,
+      },
     });
+
+    let freshProfile = null;
+    if (freshUser) {
+      if (freshUser.role === 'CUSTOMER') freshProfile = freshUser.customer;
+      if (freshUser.role === 'MERCHANT') freshProfile = freshUser.merchant;
+      if (freshUser.role === 'DRIVER') freshProfile = freshUser.driver;
+    }
 
     return NextResponse.json({
-      message: isOnline ? 'You are now online' : 'You are now offline',
-      driver: updatedDriver,
+      message: 'Profile updated successfully',
+      user: freshUser ? {
+        id: freshUser.id,
+        email: freshUser.email,
+        name: freshUser.name,
+        phone: freshUser.phone,
+        avatar: freshUser.avatar,
+        role: freshUser.role,
+        isActive: freshUser.isActive,
+        createdAt: freshUser.createdAt,
+        updatedAt: freshUser.updatedAt,
+      } : null,
+      profile: freshProfile,
     });
   } catch (error: unknown) {
-    console.error('Update driver online status error:', error);
+    console.error('Update profile error:', error);
     const message = error instanceof Error ? error.message : 'Internal server error';
     return NextResponse.json({ error: message }, { status: 500 });
   }

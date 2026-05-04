@@ -201,7 +201,7 @@ export function MerchantMenu() {
         name: itemName.trim(),
         description: itemDesc.trim() || null,
         price: parseFloat(itemPrice),
-        categoryId: itemCategory || null,
+        categoryId: (itemCategory && itemCategory !== 'none') ? itemCategory : null,
         image: itemImage.trim() || null,
         isAvailable: itemAvailable,
       };

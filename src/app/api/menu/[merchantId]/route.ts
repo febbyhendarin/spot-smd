@@ -75,9 +75,10 @@ export async function POST(
     const body = await request.json();
     const { name, description, price, image, categoryId, isAvailable } = body;
 
-    if (!name || price === undefined) {
+    const parsedPrice = parseFloat(price);
+    if (!name || isNaN(parsedPrice)) {
       return NextResponse.json(
-        { error: 'name and price are required' },
+        { error: 'name and valid price are required' },
         { status: 400 }
       );
     }
@@ -100,7 +101,7 @@ export async function POST(
         merchantId,
         name,
         description: description || null,
-        price: parseFloat(price),
+        price: parsedPrice,
         image: image || null,
         categoryId: categoryId || null,
         isAvailable: isAvailable !== undefined ? isAvailable : true,

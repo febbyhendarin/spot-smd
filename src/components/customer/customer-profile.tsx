@@ -342,7 +342,7 @@ export function CustomerProfile() {
           </CardContent>
         </Card>
 
-        {/* Zone / City */}
+        {/* Zone / City Dropdown */}
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
@@ -351,31 +351,43 @@ export function CustomerProfile() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center gap-3 mb-3">
+            <div className="flex items-center gap-3 mb-4">
               <MapPin className="h-5 w-5 text-blue-600" />
               <div>
                 <p className="text-sm font-bold">{profile?.zoneCity?.name || 'Belum dipilih'}</p>
-                <p className="text-xs text-gray-500">Kota pengiriman Anda</p>
+                <p className="text-xs text-gray-500">Kota pengiriman Anda — merchant & pesanan difilter berdasarkan kota ini</p>
               </div>
             </div>
             {zones.length > 0 && (
               <div className="space-y-2">
-                <p className="text-xs text-gray-500 uppercase font-medium">Ganti Kota</p>
-                <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto">
+                <Label className="text-xs text-gray-500 uppercase font-medium">Pilih Kota</Label>
+                <select
+                  value={profile?.zoneCityId || ''}
+                  onChange={(e) => {
+                    if (e.target.value) handleChangeZone(e.target.value);
+                  }}
+                  className="w-full h-11 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none cursor-pointer transition-colors hover:border-blue-300"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
+                    backgroundPosition: 'right 0.75rem center',
+                    backgroundRepeat: 'no-repeat',
+                    backgroundSize: '1.25rem 1.25rem',
+                    paddingRight: '2.5rem',
+                  }}
+                >
+                  <option value="">-- Pilih Kota --</option>
                   {zones.map(zone => (
-                    <button
-                      key={zone.id}
-                      className={`p-3 rounded-lg border text-left text-sm transition-colors ${
-                        profile?.zoneCityId === zone.id
-                          ? 'border-blue-500 bg-blue-50 text-blue-700 font-medium'
-                          : 'border-gray-200 hover:border-blue-200 hover:bg-blue-50/50'
-                      }`}
-                      onClick={() => handleChangeZone(zone.id)}
-                    >
+                    <option key={zone.id} value={zone.id}>
                       {zone.name}
-                    </button>
+                    </option>
                   ))}
-                </div>
+                </select>
+                {profile?.zoneCityId && (
+                  <p className="text-xs text-blue-600 mt-1.5 flex items-center gap-1">
+                    <MapPin className="h-3 w-3" />
+                    Merchant dan pesanan akan difilter ke <strong>{profile.zoneCity.name}</strong>
+                  </p>
+                )}
               </div>
             )}
           </CardContent>
