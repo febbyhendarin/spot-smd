@@ -110,7 +110,7 @@ export function AdminCommission() {
                 <div className="bg-emerald-50 p-2 rounded-lg"><Bike className="h-5 w-5 text-emerald-600" /></div>
                 Komisi Driver
               </CardTitle>
-              <CardDescription>Persentase komisi yang dipotong dari pendapatan driver</CardDescription>
+              <CardDescription>Persentase fee platform yang dipotong langsung dari saldo wallet driver</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
@@ -131,13 +131,13 @@ export function AdminCommission() {
               </div>
               <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>Komisi driver dipotong dari biaya pengiriman setiap pesanan yang berhasil diselesaikan. Contoh: 20% dari ongkos kirim Rp 10.000 = Rp 2.000 untuk platform.</span>
+                <span>Fee driver dipotong dari saldo wallet driver setiap pesanan selesai dikirim. Contoh: ongkir Rp 10.000 masuk ke wallet driver, lalu dipotong 20% = Rp 2.000 untuk platform. Saldo driver bertambah Rp 8.000.</span>
               </div>
               {driverCommission && (
                 <div className="bg-emerald-50 p-3 rounded-lg">
-                  <p className="text-sm text-muted-foreground">Contoh perhitungan (ongkir Rp 10.000):</p>
+                  <p className="text-sm text-muted-foreground">Contoh (ongkir Rp 10.000):</p>
                   <p className="text-sm font-semibold text-emerald-700 mt-1">
-                    Platform: {formatCurrency(parseFloat(driverCommission) / 100 * 10000)} | Driver: {formatCurrency(10000 - parseFloat(driverCommission) / 100 * 10000)}
+                    Masuk wallet: +{formatCurrency(10000)} → Potong platform: -{formatCurrency(parseFloat(driverCommission) / 100 * 10000)} → Bersih driver: {formatCurrency(10000 - parseFloat(driverCommission) / 100 * 10000)}
                   </p>
                 </div>
               )}
@@ -151,7 +151,7 @@ export function AdminCommission() {
                 <div className="bg-purple-50 p-2 rounded-lg"><Store className="h-5 w-5 text-purple-600" /></div>
                 Komisi Merchant
               </CardTitle>
-              <CardDescription>Persentase komisi yang dipotong dari pendapatan merchant</CardDescription>
+              <CardDescription>Persentase fee platform yang dipotong langsung dari saldo wallet merchant</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
@@ -172,13 +172,13 @@ export function AdminCommission() {
               </div>
               <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>Komisi merchant dipotong dari subtotal pesanan setiap transaksi berhasil. Contoh: 15% dari subtotal Rp 50.000 = Rp 7.500 untuk platform.</span>
+                <span>Fee merchant dipotong dari saldo wallet merchant setiap pesanan selesai dikirim. Contoh: subtotal Rp 50.000 masuk ke wallet merchant, lalu dipotong 15% = Rp 7.500 untuk platform. Saldo merchant bertambah Rp 42.500.</span>
               </div>
               {merchantCommission && (
                 <div className="bg-purple-50 p-3 rounded-lg">
-                  <p className="text-sm text-muted-foreground">Contoh perhitungan (subtotal Rp 50.000):</p>
+                  <p className="text-sm text-muted-foreground">Contoh (subtotal Rp 50.000):</p>
                   <p className="text-sm font-semibold text-purple-700 mt-1">
-                    Platform: {formatCurrency(parseFloat(merchantCommission) / 100 * 50000)} | Merchant: {formatCurrency(50000 - parseFloat(merchantCommission) / 100 * 50000)}
+                    Masuk wallet: +{formatCurrency(50000)} → Potong platform: -{formatCurrency(parseFloat(merchantCommission) / 100 * 50000)} → Bersih merchant: {formatCurrency(50000 - parseFloat(merchantCommission) / 100 * 50000)}
                   </p>
                 </div>
               )}

@@ -53,6 +53,12 @@ const TX_TYPE_CONFIG: Record<string, { label: string; color: string; amountColor
     amountColor: 'text-green-600',
     icon: ArrowDownLeft,
   },
+  MERCHANT_FEE: {
+    label: 'Fee Platform',
+    color: 'bg-red-100 text-red-800',
+    amountColor: 'text-red-600',
+    icon: ArrowUpRight,
+  },
   COMMISSION: {
     label: 'Komisi',
     color: 'bg-red-100 text-red-800',

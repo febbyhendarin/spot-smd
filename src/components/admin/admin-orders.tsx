@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
-import { Search, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, RefreshCw, ShoppingBag, MapPin, Clock, Bike, Store, Receipt, Calculator, TrendingUp } from 'lucide-react';
+import { Search, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, RefreshCw, ShoppingBag, MapPin, Clock, Bike, Store, Receipt, Calculator, TrendingUp, ArrowDownRight } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface OrderRecord {
@@ -288,27 +288,59 @@ export function AdminOrders() {
                                     <div className="flex justify-between items-center">
                                       <span className="text-muted-foreground flex items-center gap-1.5">
                                         <Bike className="h-3.5 w-3.5 text-emerald-500" />
-                                        Fee Driver
-                                        <span className="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded font-medium">
-                                          {(100 - commission.driver_commission)}% dari ongkir
-                                        </span>
+                                        Pendapatan Driver
                                       </span>
                                       <span className="font-medium text-emerald-700">
-                                        {formatCurrency(order.deliveryFee * (1 - commission.driver_commission / 100))}
+                                        +{formatCurrency(order.deliveryFee)}
                                       </span>
                                     </div>
+                                    <div className="flex justify-between items-center pl-5">
+                                      <span className="text-muted-foreground flex items-center gap-1.5">
+                                        <ArrowDownRight className="h-3 w-3 text-red-400" />
+                                        Fee Driver
+                                        <span className="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded font-medium">
+                                          {commission.driver_commission}% potongan
+                                        </span>
+                                      </span>
+                                      <span className="font-medium text-red-600">
+                                        -{formatCurrency(Math.round(order.deliveryFee * commission.driver_commission / 100))}
+                                      </span>
+                                    </div>
+                                    <div className="flex justify-between items-center pl-5">
+                                      <span className="text-emerald-600 font-medium">Bersih Driver</span>
+                                      <span className="font-semibold text-emerald-700">
+                                        {formatCurrency(order.deliveryFee - Math.round(order.deliveryFee * commission.driver_commission / 100))}
+                                      </span>
+                                    </div>
+                                    <Separator />
                                     <div className="flex justify-between items-center">
                                       <span className="text-muted-foreground flex items-center gap-1.5">
                                         <Store className="h-3.5 w-3.5 text-purple-500" />
-                                        Fee Merchant
-                                        <span className="text-[10px] bg-purple-50 text-purple-600 px-1.5 py-0.5 rounded font-medium">
-                                          {(100 - commission.merchant_commission)}% dari subtotal
-                                        </span>
+                                        Pendapatan Merchant
                                       </span>
                                       <span className="font-medium text-purple-700">
-                                        {formatCurrency(order.subtotal * (1 - commission.merchant_commission / 100))}
+                                        +{formatCurrency(order.subtotal)}
                                       </span>
                                     </div>
+                                    <div className="flex justify-between items-center pl-5">
+                                      <span className="text-muted-foreground flex items-center gap-1.5">
+                                        <ArrowDownRight className="h-3 w-3 text-red-400" />
+                                        Fee Merchant
+                                        <span className="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded font-medium">
+                                          {commission.merchant_commission}% potongan
+                                        </span>
+                                      </span>
+                                      <span className="font-medium text-red-600">
+                                        -{formatCurrency(Math.round(order.subtotal * commission.merchant_commission / 100))}
+                                      </span>
+                                    </div>
+                                    <div className="flex justify-between items-center pl-5">
+                                      <span className="text-purple-600 font-medium">Bersih Merchant</span>
+                                      <span className="font-semibold text-purple-700">
+                                        {formatCurrency(order.subtotal - Math.round(order.subtotal * commission.merchant_commission / 100))}
+                                      </span>
+                                    </div>
+                                    <Separator />
                                     <div className="flex justify-between items-center">
                                       <span className="text-muted-foreground flex items-center gap-1.5">
                                         <Calculator className="h-3.5 w-3.5 text-amber-500" />
@@ -333,12 +365,12 @@ export function AdminOrders() {
                                     <div className="flex justify-between items-center font-semibold">
                                       <span className="text-muted-foreground flex items-center gap-1.5">
                                         <TrendingUp className="h-3.5 w-3.5 text-gray-500" />
-                                        Pendapatan Platform
+                                        Total Pendapatan Platform
                                       </span>
                                       <span className="text-gray-900">
                                         {formatCurrency(
-                                          (order.deliveryFee * commission.driver_commission / 100) +
-                                          (order.subtotal * commission.merchant_commission / 100) +
+                                          Math.round(order.deliveryFee * commission.driver_commission / 100) +
+                                          Math.round(order.subtotal * commission.merchant_commission / 100) +
                                           order.serviceFee
                                         )}
                                       </span>

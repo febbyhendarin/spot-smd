@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getAuthUser } from '@/lib/auth';
+import { settleOrderOnDelivery } from '@/lib/order-settlement';
 
 export async function GET(
   request: NextRequest,
@@ -140,6 +141,24 @@ export async function PUT(
           note: note || null,
         },
       });
+
+      // If delivered, settle wallets
+      if (status === 'DELIVERED' && order.driverId) {
+        const existingSettlement = await tx.walletTransaction.findFirst({
+          where: { referenceId: id, type: 'DELIVERY_FEE' },
+        });
+        if (!existingSettlement) {
+          await settleOrderOnDelivery({
+            tx,
+            orderId: id,
+            orderNumber: order.orderNumber,
+            driverId: order.driverId,
+            merchantId: order.merchantId,
+            subtotal: order.subtotal,
+            deliveryFee: order.deliveryFee,
+          });
+        }
+      }
 
       // If cancelled and was paid, refund wallet
       if (status === 'CANCELLED' && order.paymentStatus === 'PAID') {

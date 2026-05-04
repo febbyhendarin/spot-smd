@@ -49,7 +49,8 @@ interface OrdersResponse {
 }
 
 const transactionTypeConfig: Record<string, { label: string; color: string; icon: typeof ArrowUpRight }> = {
-  DELIVERY_FEE: { label: 'Biaya Pengiriman', color: 'text-green-600', icon: ArrowUpRight },
+  DELIVERY_FEE: { label: 'Pendapatan Ongkir', color: 'text-green-600', icon: ArrowUpRight },
+  DRIVER_FEE: { label: 'Fee Platform', color: 'text-red-600', icon: ArrowDownRight },
   PAYMENT: { label: 'Pembayaran', color: 'text-red-600', icon: ArrowDownRight },
   TOPUP: { label: 'Top Up', color: 'text-green-600', icon: ArrowUpRight },
   REFUND: { label: 'Refund', color: 'text-blue-600', icon: ArrowUpRight },
@@ -62,17 +63,22 @@ export function DriverEarnings() {
   const [transactions, setTransactions] = useState<WalletTransaction[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [commissionRate, setCommissionRate] = useState(20);
 
   const fetchData = useCallback(async () => {
     try {
-      const [meRes, ordersRes] = await Promise.all([
+      const [meRes, ordersRes, settingsRes] = await Promise.all([
         api.get<MeResponse>('/auth/me'),
         api.get<OrdersResponse>('/orders?limit=100'),
+        api.get<Record<string, string>>('/settings').catch(() => ({})),
       ]);
 
       setWallet(meRes.wallet);
       setTransactions(meRes.wallet?.transactions ?? []);
       setOrders(ordersRes.orders);
+      if (settingsRes.driver_commission) {
+        setCommissionRate(parseFloat(settingsRes.driver_commission));
+      }
     } catch {
       toast.error('Gagal memuat data pendapatan');
     } finally {
@@ -112,7 +118,10 @@ export function DriverEarnings() {
   ).length;
 
   const totalDeliveryFees = deliveredOrders.reduce((sum, o) => sum + o.deliveryFee, 0);
-  const estimatedCommission = Math.round(totalDeliveryFees * 0.2); // ~20% commission estimate
+  const totalCommissionDeducted = transactions
+    .filter((t) => t.type === 'DRIVER_FEE')
+    .reduce((sum, t) => sum + Math.abs(t.amount), 0);
+  const estimatedCommission = Math.round(totalDeliveryFees * commissionRate / 100);
 
   if (loading) {
     return (
@@ -214,25 +223,25 @@ export function DriverEarnings() {
                 </div>
                 <span className="font-bold text-green-600">{formatCurrency(totalDeliveryFees)}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
                 <div className="flex items-center gap-2">
-                  <ArrowDownRight className="w-4 h-4 text-orange-600" />
-                  <span className="text-sm text-gray-700">Estimasi Komisi*</span>
+                  <ArrowDownRight className="w-4 h-4 text-red-600" />
+                  <span className="text-sm text-gray-700">Total Fee Platform Dipotong</span>
                 </div>
-                <span className="font-bold text-orange-600">-{formatCurrency(estimatedCommission)}</span>
+                <span className="font-bold text-red-600">-{formatCurrency(totalCommissionDeducted)}</span>
               </div>
               <Separator />
               <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
                 <div className="flex items-center gap-2">
                   <Wallet className="w-4 h-4 text-blue-600" />
-                  <span className="text-sm font-medium text-gray-700">Estimasi Pendapatan Bersih</span>
+                  <span className="text-sm font-medium text-gray-700">Pendapatan Bersih di Wallet</span>
                 </div>
                 <span className="font-bold text-blue-600 text-lg">
-                  {formatCurrency(totalDeliveryFees - estimatedCommission)}
+                  {formatCurrency(totalDeliveryFees - totalCommissionDeducted)}
                 </span>
               </div>
               <p className="text-xs text-gray-400">
-                *Komisi 20% dihitung dari total biaya pengiriman
+                *Fee platform {commissionRate}% dipotong dari ongkir setiap pesanan selesai
               </p>
             </div>
             <div className="space-y-3">
