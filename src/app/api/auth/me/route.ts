@@ -10,7 +10,7 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { name, phone, address, latitude, longitude, zoneCityId, isOnline } = body;
+    const { name, phone, address, latitude, longitude, zoneCityId, isOnline, avatar } = body;
 
     const user = await db.user.findUnique({
       where: { id: authUser.userId },
@@ -29,6 +29,7 @@ export async function PUT(request: NextRequest) {
     const userUpdateData: Record<string, unknown> = {};
     if (name !== undefined) userUpdateData.name = name;
     if (phone !== undefined) userUpdateData.phone = phone;
+    if (avatar !== undefined) userUpdateData.avatar = avatar;
 
     let profile = null;
 

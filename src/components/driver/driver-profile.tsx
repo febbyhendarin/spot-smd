@@ -13,9 +13,48 @@ import { api } from '@/lib/api';
 import type { User as UserType, DriverProfile, ZoneCity } from '@/lib/types';
 import {
   User, Mail, Phone, Edit2, Save, Loader2, LogOut,
-  Bike, MapPin, Star, ShoppingBag, Building2, Navigation,
+  Bike, MapPin, Star, ShoppingBag, Building2, Navigation, ImageIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
+
+function compressImage(file: File, maxWidth: number, maxHeight: number, maxFileSizeKB: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+        const ratioW = maxWidth / width;
+        const ratioH = maxHeight / height;
+        const ratio = Math.min(ratioW, ratioH, 1);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('Canvas context failed')); return; }
+        ctx.drawImage(img, 0, 0, width, height);
+        let quality = 0.9;
+        const tryCompress = (): string => {
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const sizeKB = Math.round((dataUrl.length - `data:image/jpeg;base64,`.length) * 3 / 4 / 1024);
+          if (sizeKB > maxFileSizeKB && quality > 0.1) {
+            quality -= 0.1;
+            return tryCompress();
+          }
+          return dataUrl;
+        };
+        resolve(tryCompress());
+      };
+      img.onerror = () => reject(new Error('Failed to load image'));
+      img.src = e.target?.result as string;
+    };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
+}
 
 export function DriverProfile() {
   const { user, navigate, logout } = useAppStore();
@@ -31,6 +70,8 @@ export function DriverProfile() {
   const [editVehiclePlate, setEditVehiclePlate] = useState('');
   const [editZoneCityId, setEditZoneCityId] = useState('');
   const [saving, setSaving] = useState(false);
+  const [editAvatar, setEditAvatar] = useState('');
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   useEffect(() => {
     async function fetchData() {
@@ -57,6 +98,7 @@ export function DriverProfile() {
     setEditVehicleType(profile?.vehicleType || 'motorcycle');
     setEditVehiclePlate(profile?.vehiclePlate || '');
     setEditZoneCityId(profile?.zoneCityId || '');
+    setEditAvatar(user?.avatar || '');
     setIsEditing(true);
   };
 
@@ -67,7 +109,8 @@ export function DriverProfile() {
         name: editName,
         phone: editPhone,
         zoneCityId: editZoneCityId || null,
-      });
+        avatar: editAvatar || null,
+ });
       // Note: vehicleType and vehiclePlate are on the Driver model, not updated via /auth/me
       // They would need a separate API endpoint. For now, we show them as read-only.
 
@@ -77,7 +120,7 @@ export function DriverProfile() {
       // Update user in store
       const currentUser = useAppStore.getState().user;
       if (currentUser) {
-        useAppStore.getState().login({ ...currentUser, name: editName, phone: editPhone }, useAppStore.getState().token!);
+        useAppStore.getState().login({ ...currentUser, name: editName, phone: editPhone, avatar: editAvatar || null }, useAppStore.getState().token!);
       }
       setIsEditing(false);
       toast.success('Profil berhasil diperbarui');
@@ -115,8 +158,12 @@ export function DriverProfile() {
       <Card>
         <CardContent className="p-6">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
-              {user?.name?.charAt(0)?.toUpperCase() || 'D'}
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg overflow-hidden">
+              {user?.avatar ? (
+                <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+              ) : (
+                user?.name?.charAt(0)?.toUpperCase() || 'D'
+              )}
             </div>
             <div>
               <h2 className="text-xl font-bold text-gray-900">{user?.name}</h2>
@@ -133,6 +180,71 @@ export function DriverProfile() {
 
           {isEditing ? (
             <div className="space-y-4">
+              <div className="space-y-2">
+                <Label className="text-sm font-medium flex items-center gap-1.5">
+                  <ImageIcon className="h-3.5 w-3.5 text-gray-400" />
+                  Foto Profil
+                </Label>
+                <div className="flex items-center gap-4">
+                  <div className="h-16 w-16 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
+                    {editAvatar ? (
+                      <img src={editAvatar} alt="Foto" className="w-full h-full object-cover" />
+                    ) : (
+                      <User className="h-6 w-6 text-gray-300" />
+                    )}
+                  </div>
+                  <div className="flex-1 space-y-2">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      id="avatar-upload"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingAvatar(true);
+                        try {
+                          const compressed = await compressImage(file, 50, 50, 100);
+                          setEditAvatar(compressed);
+                          toast.success('Foto berhasil diunggah');
+                        } catch {
+                          toast.error('Gagal mengunggah foto');
+                        } finally {
+                          setUploadingAvatar(false);
+                          e.target.value = '';
+                        }
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => document.getElementById('avatar-upload')?.click()}
+                      disabled={uploadingAvatar}
+                    >
+                      {uploadingAvatar ? (
+                        <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Mengunggah...</>
+                      ) : (
+                        <><ImageIcon className="h-4 w-4 mr-2" /> Pilih Foto</>
+                      )}
+                    </Button>
+                    {editAvatar && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="w-full text-red-500 hover:text-red-600 hover:bg-red-50"
+                        onClick={() => setEditAvatar('')}
+                      >
+                        Hapus Foto
+                      </Button>
+                    )}
+                    <p className="text-xs text-muted-foreground">Maks. 50×50px, 100KB. Otomatis dikompres.</p>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <Label className="text-sm font-medium flex items-center gap-1.5">
                   <User className="h-3.5 w-3.5 text-gray-400" />

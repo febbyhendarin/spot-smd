@@ -9,7 +9,6 @@ import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { getWhatsAppUrl } from '@/lib/utils';
-import { useAppStore } from '@/store/app-store';
 import type { Order } from '@/lib/types';
 import {
   MapPin,
@@ -18,7 +17,6 @@ import {
   CheckCircle2,
   Truck,
   Phone,
-  MessageCircle,
   Clock,
   Navigation,
   ShoppingBag,
@@ -68,7 +66,6 @@ const statusOrderMap: Record<string, number> = {};
 allStatuses.forEach((s, i) => { statusOrderMap[s] = i; });
 
 export function DriverDelivery() {
-  const { navigate, setSelectedOrderId } = useAppStore();
   const [activeOrders, setActiveOrders] = useState<Order[]>([]);
   const [completedOrders, setCompletedOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
@@ -76,16 +73,19 @@ export function DriverDelivery() {
 
   const fetchOrders = useCallback(async () => {
     try {
-      const [activeRes, completedRes] = await Promise.all([
-        api.get<OrdersResponse>('/orders?status=READY&limit=20'),
-        api.get<OrdersResponse>('/orders?status=PICKED_UP&limit=20'),
-      ]);
+      // Fetch all driver orders (API filters by driverId automatically for driver role)
+      const allRes = await api.get<OrdersResponse>('/orders?limit=50');
+      const allOrders = allRes.orders || [];
 
-      setActiveOrders([...activeRes.orders, ...completedRes.orders]);
+      // Active orders: ACCEPTED_MERCHANT, PREPARING, READY, PICKED_UP
+      const active = allOrders.filter((o) =>
+        ['ACCEPTED_MERCHANT', 'PREPARING', 'READY', 'PICKED_UP'].includes(o.status)
+      );
+      setActiveOrders(active);
 
-      // Also fetch recently delivered for context
-      const deliveredRes = await api.get<OrdersResponse>('/orders?status=DELIVERED&limit=5');
-      setCompletedOrders(deliveredRes.orders);
+      // Recently delivered
+      const completed = allOrders.filter((o) => o.status === 'DELIVERED').slice(0, 5);
+      setCompletedOrders(completed);
     } catch {
       toast.error('Gagal memuat pesanan');
     } finally {
@@ -117,10 +117,7 @@ export function DriverDelivery() {
     }
   };
 
-  const openChat = (orderId: string) => {
-    setSelectedOrderId(orderId);
-    navigate('driver-chat');
-  };
+
 
   if (loading) {
     return (
@@ -163,9 +160,6 @@ export function DriverDelivery() {
         <div className="space-y-4">
           {activeOrders.map((order) => {
             const currentStepIdx = statusOrderMap[order.status] ?? 0;
-            const readyStepIdx = statusOrderMap['READY'] ?? 3;
-            const pickedUpStepIdx = statusOrderMap['PICKED_UP'] ?? 4;
-            const deliveredStepIdx = statusOrderMap['DELIVERED'] ?? 5;
 
             return (
               <Card key={order.id} className="overflow-hidden border-2 border-blue-100">
@@ -177,7 +171,7 @@ export function DriverDelivery() {
                       <span className="font-bold text-white text-sm">{order.orderNumber}</span>
                     </div>
                     <Badge className="bg-white/20 text-white border-0">
-                      {order.status === 'READY' ? 'Siap Diambil' : 'Dalam Pengiriman'}
+                      {order.status === 'ACCEPTED_MERCHANT' ? 'Diterima Merchant' : order.status === 'PREPARING' ? 'Sedang Disiapkan' : order.status === 'READY' ? 'Siap Diambil' : 'Dalam Pengiriman'}
                     </Badge>
                   </div>
                   <p className="text-blue-100 text-xs mt-1">
@@ -370,15 +364,7 @@ export function DriverDelivery() {
                         Selesai Diantar
                       </Button>
                     )}
-                    <Button
-                      variant="outline"
-                      className="flex-1"
-                      size="lg"
-                      onClick={() => openChat(order.id)}
-                    >
-                      <MessageCircle className="w-4 h-4 mr-2" />
-                      Chat
-                    </Button>
+
                     {order.customer?.user?.phone && (
                       <a href={`tel:${order.customer.user.phone}`}>
                         <Button variant="outline" size="lg" className="w-full md:w-auto">
