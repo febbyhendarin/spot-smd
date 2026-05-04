@@ -91,10 +91,19 @@ export async function POST(request: NextRequest) {
 
     const order = await db.order.findUnique({
       where: { id: orderId },
+      include: { merchant: { select: { zoneCityId: true, zoneCity: { select: { name: true } } } } },
     });
 
     if (!order) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+    }
+
+    // Validate driver zone matches merchant zone (kota aktif filter)
+    if (driver.zoneCityId && order.merchant.zoneCityId && driver.zoneCityId !== order.merchant.zoneCityId) {
+      return NextResponse.json(
+        { error: `Anda tidak dapat menerima pesanan dari kota lain. Pesanan ini dari ${order.merchant.zoneCity?.name || 'kota berbeda'}.` },
+        { status: 403 }
+      );
     }
 
     if (order.status !== 'READY') {

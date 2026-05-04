@@ -10,8 +10,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, Users, Store, Bike, Eye, Ban, CheckCircle, ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
+import { Search, Users, Store, Bike, Eye, Ban, CheckCircle, ChevronLeft, ChevronRight, RefreshCw, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
+
+interface ZoneCityInfo {
+  id: string;
+  name: string;
+}
 
 interface UserRecord {
   id: string;
@@ -21,9 +26,9 @@ interface UserRecord {
   role: UserRole;
   isActive: boolean;
   createdAt: string;
-  customer?: { id: string } | null;
-  merchant?: { id: string; name: string; rating: number; totalOrders: number } | null;
-  driver?: { id: string; vehicleType: string; isOnline: boolean; totalOrders: number } | null;
+  customer?: { id: string; zoneCity?: ZoneCityInfo | null } | null;
+  merchant?: { id: string; name: string; rating: number; totalOrders: number; zoneCity?: ZoneCityInfo | null } | null;
+  driver?: { id: string; vehicleType: string; isOnline: boolean; totalOrders: number; zoneCity?: ZoneCityInfo | null } | null;
   wallet?: { balance: number } | null;
 }
 
@@ -217,6 +222,7 @@ export function AdminUsers() {
                   <TableHead>Nama</TableHead>
                   <TableHead>Email</TableHead>
                   <TableHead>Role</TableHead>
+                  <TableHead>Kota</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Bergabung</TableHead>
                   <TableHead className="text-right">Aksi</TableHead>
@@ -226,14 +232,14 @@ export function AdminUsers() {
                 {loading ? (
                   Array.from({ length: 5 }).map((_, i) => (
                     <TableRow key={i}>
-                      {Array.from({ length: 6 }).map((_, j) => (
+                      {Array.from({ length: 7 }).map((_, j) => (
                         <TableCell key={j}><Skeleton className="h-4 w-24" /></TableCell>
                       ))}
                     </TableRow>
                   ))
                 ) : users.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                    <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
                       Tidak ada user ditemukan
                     </TableCell>
                   </TableRow>
@@ -253,6 +259,16 @@ export function AdminUsers() {
                         </Badge>
                       </TableCell>
                       <TableCell>
+                        {(user.customer?.zoneCity?.name || user.merchant?.zoneCity?.name || user.driver?.zoneCity?.name) ? (
+                          <Badge variant="outline" className="gap-1 text-xs bg-blue-50 border-blue-200 text-blue-700">
+                            <MapPin className="h-3 w-3" />
+                            {user.customer?.zoneCity?.name || user.merchant?.zoneCity?.name || user.driver?.zoneCity?.name}
+                          </Badge>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">-</span>
+                        )}
+                      </TableCell>
+                      <TableCell>
                         <Badge variant={user.isActive ? 'default' : 'destructive'} className="text-xs">
                           {user.isActive ? 'Aktif' : 'Ditangguhkan'}
                         </Badge>
@@ -266,7 +282,7 @@ export function AdminUsers() {
                             </Button>
                           )}
                           {user.driver && (
-                            <Button variant="ghost" size="sm" className="h-8 text-xs" onClick={() => toast.info(`Driver: ${user.driver.vehicleType}\nTotal Deliveries: ${user.driver.totalOrders}`)}>
+                            <Button variant="ghost" size="sm" className="h-8 text-xs" onClick={() => toast.info(`Driver: ${user.driver.vehicleType}\nKota: ${user.driver.zoneCity?.name || '-'}\nOnline: ${user.driver.isOnline ? 'Ya' : 'Tidak'}\nTotal Deliveries: ${user.driver.totalOrders}`)}>
                               <Eye className="h-3.5 w-3.5 mr-1" /> Detail
                             </Button>
                           )}

@@ -44,9 +44,9 @@ export async function GET(request: NextRequest) {
       db.user.findMany({
         where,
         include: {
-          customer: true,
-          merchant: true,
-          driver: true,
+          customer: { include: { zoneCity: true } },
+          merchant: { include: { zoneCity: true } },
+          driver: { include: { zoneCity: true } },
           wallet: { select: { balance: true } },
           _count: {
             select: {
@@ -114,9 +114,9 @@ export async function PUT(request: NextRequest) {
       where: { id: userId },
       data: { isActive },
       include: {
-        customer: true,
-        merchant: true,
-        driver: true,
+        customer: { include: { zoneCity: true } },
+        merchant: { include: { zoneCity: true } },
+        driver: { include: { zoneCity: true } },
         wallet: { select: { balance: true } },
       },
     });
