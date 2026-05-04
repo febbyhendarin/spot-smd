@@ -12,7 +12,7 @@ import { CustomerNavbar } from './customer-navbar';
 import { CustomerKurir } from './customer-kurir';
 import { useAppStore } from '@/store/app-store';
 import { useCartStore } from '@/store/cart-store';
-import { Home, Search, Clock, User, ShoppingCart } from 'lucide-react';
+import { Home, Search, Clock, User, ShoppingCart, Truck } from 'lucide-react';
 
 export function CustomerLayout() {
   const { currentPage, navigate } = useAppStore();
@@ -23,6 +23,7 @@ export function CustomerLayout() {
     { page: 'customer-home', label: 'Home', icon: Home },
     { page: 'customer-search', label: 'Cari', icon: Search },
     { page: 'customer-cart', label: 'Keranjang', icon: ShoppingCart, badge: itemCount },
+    { page: 'customer-kurir', label: 'Kurir', icon: Truck },
     { page: 'customer-order-history', label: 'Pesanan', icon: Clock },
     { page: 'customer-profile', label: 'Profil', icon: User },
   ] as const;
@@ -55,7 +56,7 @@ export function CustomerLayout() {
                 <button
                   key={page}
                   onClick={() => navigate(page)}
-                  className={`flex flex-col items-center justify-center min-w-[64px] min-h-[44px] gap-0.5 relative transition-colors ${
+                  className={`flex flex-col items-center justify-center min-w-[52px] min-h-[44px] gap-0.5 relative transition-colors ${
                     isActive ? 'text-blue-600' : 'text-gray-500 hover:text-gray-700'
                   }`}
                 >

@@ -2,10 +2,10 @@
 
 import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/store/app-store';
-import { MapPin, LogOut, Truck } from 'lucide-react';
+import { MapPin, LogOut } from 'lucide-react';
 
 export function CustomerNavbar() {
-  const { navigate, logout, customerZoneCityName, currentPage } = useAppStore();
+  const { navigate, logout, customerZoneCityName } = useAppStore();
 
   const cityName = customerZoneCityName || 'Pilih Kota';
 
@@ -36,18 +36,7 @@ export function CustomerNavbar() {
             </Button>
           </div>
 
-          {/* Center - Kurir */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className={`gap-1.5 text-xs sm:text-sm font-medium ${currentPage === 'customer-kurir' ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-blue-600'}`}
-            onClick={() => navigate('customer-kurir')}
-          >
-            <Truck className="h-4 w-4" />
-            <span className="hidden sm:inline">Kurir</span>
-          </Button>
-
-          {/* Right - Actions (desktop only for most, mobile minimal) */}
+          {/* Right - Actions (desktop only) */}
           <div className="flex items-center gap-1 sm:gap-2">
             <Button variant="ghost" size="icon" onClick={handleLogout} title="Logout" className="hidden sm:flex">
               <LogOut className="h-5 w-5 text-gray-400" />

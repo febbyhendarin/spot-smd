@@ -56,7 +56,16 @@ export function CustomerKurir() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  // Load user profile
+  // Track if pickup is using the customer's default address
+  const isPickupDefault = defaultAddress && pickupAddress === defaultAddress && pickupLat === defaultLat && pickupLng === defaultLng;
+
+  const useDefaultForPickup = () => {
+    if (defaultAddress) setPickupAddress(defaultAddress);
+    if (defaultLat) setPickupLat(defaultLat);
+    if (defaultLng) setPickupLng(defaultLng);
+  };
+
+  // Load user profile — pickup defaults to customer's address
   useEffect(() => {
     async function loadProfile() {
       try {
@@ -64,10 +73,12 @@ export function CustomerKurir() {
         const p = data.profile;
         if (p?.address) {
           setDefaultAddress(p.address);
-          setDestAddress(p.address);
+          // Pickup = Alamat Saya
+          setPickupAddress(p.address);
+          // Destination stays empty — user picks on map
         }
-        if (p?.latitude) { setDefaultLat(p.latitude); setDestLat(p.latitude); }
-        if (p?.longitude) { setDefaultLng(p.longitude); setDestLng(p.longitude); }
+        if (p?.latitude) { setDefaultLat(p.latitude); setPickupLat(p.latitude); }
+        if (p?.longitude) { setDefaultLng(p.longitude); setPickupLng(p.longitude); }
       } catch { /* ignore */ }
     }
     loadProfile();
@@ -225,11 +236,40 @@ export function CustomerKurir() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
+            {/* Restore default address if pickup was changed */}
+            {defaultAddress && !isPickupDefault && (
+              <button
+                onClick={useDefaultForPickup}
+                className="w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-blue-200 bg-blue-50 hover:bg-blue-100 hover:border-blue-300 transition-colors"
+              >
+                <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
+                  <Home className="h-4 w-4 text-white" />
+                </div>
+                <div className="flex-1 text-left min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-sm font-semibold text-blue-700">Gunakan Alamat Saya</p>
+                    <Badge variant="outline" className="text-[10px] bg-blue-100 border-blue-200 text-blue-600 h-4 px-1.5">
+                      Default
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-blue-600 truncate">{defaultAddress}</p>
+                </div>
+              </button>
+            )}
             {pickupAddress ? (
-              <div className="p-3 rounded-lg border border-gray-200 bg-white">
+              <div className={`p-3 rounded-lg border ${isPickupDefault ? 'border-2 border-blue-300 bg-blue-50' : 'border-gray-200 bg-white'}`}>
                 <div className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                  {isPickupDefault ? (
+                    <div className="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Home className="h-3.5 w-3.5 text-white" />
+                    </div>
+                  ) : (
+                    <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                  )}
                   <div className="flex-1 min-w-0">
+                    {isPickupDefault && (
+                      <p className="text-xs font-semibold text-blue-600 mb-0.5">Alamat Saya</p>
+                    )}
                     <p className="text-sm text-gray-700 line-clamp-2">{pickupAddress}</p>
                     {hasPickupCoords && (
                       <p className="text-xs text-gray-400 mt-1 font-mono">{pickupLat!.toFixed(6)}, {pickupLng!.toFixed(6)}</p>
