@@ -137,20 +137,9 @@ export function CustomerKurir() {
 
       // Fetch settings for tax rate and service fee rate
       try {
-        const settingsData = await api.get<any>('/admin/settings');
-        const settingsMap: Record<string, string> = {};
-        const settingsArr = settingsData.settings || settingsData;
-        if (Array.isArray(settingsArr)) {
-          for (const s of settingsArr) {
-            settingsMap[s.key] = s.value;
-          }
-        } else if (settingsData && typeof settingsData === 'object') {
-          for (const [key, value] of Object.entries(settingsData)) {
-            settingsMap[key] = String(value);
-          }
-        }
-        const tr = parseFloat(settingsMap['taxRate'] || settingsMap['tax_rate'] || '10');
-        const sr = parseFloat(settingsMap['service_fee_rate'] || '5');
+        const settingsData = await api.get<Record<string, string>>('/settings');
+        const tr = parseFloat(settingsData?.['taxRate'] || settingsData?.['tax_rate'] || '10');
+        const sr = parseFloat(settingsData?.['service_fee_rate'] || '5');
         setTaxRate(tr);
         setServiceFeeRate(sr);
       } catch {
