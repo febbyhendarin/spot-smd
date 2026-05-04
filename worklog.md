@@ -191,3 +191,26 @@ Stage Summary:
 - Checkout page shows distance and estimated delivery time
 - OSRM API properly calculates and returns delivery fee
 - Clean lint (0 errors)
+
+---
+Task ID: 9
+Agent: Main Orchestrator
+Task: Fix merchant pesanan masuk - driver status not showing
+
+Work Log:
+- Diagnosed: API already returns driver data with orders (include: driver with user), but merchant-orders.tsx didn't display it
+- Extended `ExtendedOrder` type to include `driver` field with user, vehicleType, vehiclePlate
+- Added "Status Driver" section in expanded order details:
+  - When driver assigned: Blue card showing driver name, vehicle plate, vehicle type, phone (clickable tel: link), "Driver Aktif" badge
+  - When no driver: Orange card with "Menunggu Driver" message, "Belum Ada Driver" badge
+- Added compact driver indicator on order card header (collapsed view):
+  - Shows driver name with Bike icon (blue) when assigned
+  - Shows "Menunggu driver" with Clock icon (orange) when unassigned
+- Both indicators only shown for active (non-delivered/cancelled) orders
+- Fixed JSX nesting issue caused by missing closing div tag
+
+Stage Summary:
+- Merchant can now see driver status on every incoming/active order
+- Collapsed card view shows quick driver indicator
+- Expanded view shows full driver details with phone call capability
+- Clean lint (0 errors)

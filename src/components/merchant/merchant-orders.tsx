@@ -21,6 +21,9 @@ import {
   ChevronUp,
   Clock,
   MapPin,
+  Bike,
+  Phone,
+  User as UserIcon,
 } from 'lucide-react';
 
 const formatRp = (n: number) =>
@@ -33,6 +36,7 @@ const formatDate = (iso: string) =>
 
 type ExtendedOrder = Order & {
   customer?: { id: string; userId: string; user?: { id: string; name: string; phone?: string; avatar?: string } };
+  driver?: { id: string; userId: string; vehicleType?: string; vehiclePlate?: string; user?: { id: string; name: string; phone?: string; avatar?: string } };
   items?: {
     id: string;
     quantity: number;
@@ -210,6 +214,22 @@ export function MerchantOrders() {
                         <p className="text-xs text-muted-foreground mt-0.5">
                           {order.customer?.user?.name || 'Customer'} · {formatTime(order.createdAt)} · {formatDate(order.createdAt)}
                         </p>
+                        {/* Compact driver status on header */}
+                        {isActive && (
+                          <div className="flex items-center gap-1 mt-1">
+                            {order.driver && order.driver.user ? (
+                              <>
+                                <Bike className="h-3 w-3 text-blue-500" />
+                                <span className="text-[11px] text-blue-600 font-medium">{order.driver.user.name}</span>
+                              </>
+                            ) : (
+                              <>
+                                <Clock className="h-3 w-3 text-orange-400" />
+                                <span className="text-[11px] text-orange-500">Menunggu driver</span>
+                              </>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -275,6 +295,63 @@ export function MerchantOrders() {
                         <span>Pembayaran</span>
                         <span>{order.paymentMethod === 'WALLET' ? 'Wallet' : 'Cash'}</span>
                       </div>
+                    </div>
+
+                    {/* Driver Status */}
+                    <div className="border-t pt-2 space-y-1">
+                      <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Status Driver</p>
+                      {order.driver && order.driver.user ? (
+                        <div className="flex items-center gap-3 bg-blue-50 rounded-lg p-3">
+                          <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+                            <Bike className="h-4 w-4 text-blue-600" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-semibold text-sm text-blue-900">
+                              {order.driver.user.name}
+                            </p>
+                            <div className="flex items-center gap-3 mt-0.5 text-xs text-blue-700">
+                              {order.driver.vehiclePlate && (
+                                <span className="flex items-center gap-1">
+                                  <span className="font-medium">{order.driver.vehiclePlate}</span>
+                                </span>
+                              )}
+                              {order.driver.vehicleType && (
+                                <span className="capitalize">{order.driver.vehicleType === 'motorcycle' ? 'Motor' : order.driver.vehicleType}</span>
+                              )}
+                            </div>
+                            {order.driver.user.phone && (
+                              <a
+                                href={`tel:${order.driver.user.phone}`}
+                                className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 mt-1 font-medium"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <Phone className="h-3 w-3" />
+                                {order.driver.user.phone}
+                              </a>
+                            )}
+                          </div>
+                          <Badge variant="secondary" className="bg-green-100 text-green-800 text-[10px] shrink-0">
+                            Driver Aktif
+                          </Badge>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-3 bg-orange-50 rounded-lg p-3">
+                          <div className="h-9 w-9 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
+                            <Clock className="h-4 w-4 text-orange-500" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-orange-800">
+                              Menunggu Driver
+                            </p>
+                            <p className="text-xs text-orange-600 mt-0.5">
+                              Pesanan belum memiliki driver
+                            </p>
+                          </div>
+                          <Badge variant="secondary" className="bg-orange-100 text-orange-800 text-[10px] shrink-0">
+                            Belum Ada Driver
+                          </Badge>
+                        </div>
+                      )}
                     </div>
 
                     {/* Delivery Info */}
