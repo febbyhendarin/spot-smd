@@ -47,10 +47,10 @@ export function CustomerProfile() {
       try {
         const [profileData, zonesData] = await Promise.all([
           api.get<{ profile: CustomerProfile; user: User }>('/auth/me'),
-          api.get<{ zones: ZoneCity[] }>('/zones').catch(() => ({ zones: [] })),
+          api.get<ZoneCity[]>('/zones').catch(() => []),
         ]);
         setProfile(profileData.profile);
-        setZones((zonesData.zones || []).filter(z => z.isActive));
+        setZones((zonesData || []).filter((z: ZoneCity) => z.isActive));
         // Sync zone to global store
         if (profileData.profile?.zoneCityId && profileData.profile?.zoneCity?.name) {
           setCustomerZone(profileData.profile.zoneCityId, profileData.profile.zoneCity.name);

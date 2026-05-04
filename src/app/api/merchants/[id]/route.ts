@@ -35,7 +35,7 @@ export async function GET(
     }
 
     // Group menu items by category
-    const menuByCategory = merchant.menuCategories.map((category) => ({
+    const categories = merchant.menuCategories.map((category) => ({
       id: category.id,
       name: category.name,
       sortOrder: category.sortOrder,
@@ -43,8 +43,27 @@ export async function GET(
     }));
 
     return NextResponse.json({
-      ...merchant,
-      menuByCategory,
+      merchant: {
+        id: merchant.id,
+        userId: merchant.userId,
+        zoneCityId: merchant.zoneCityId,
+        name: merchant.name,
+        description: merchant.description,
+        address: merchant.address,
+        latitude: merchant.latitude,
+        longitude: merchant.longitude,
+        logo: merchant.logo,
+        banner: merchant.banner,
+        isOpen: merchant.isOpen,
+        rating: merchant.rating,
+        totalOrders: merchant.totalOrders,
+        createdAt: merchant.createdAt,
+        updatedAt: merchant.updatedAt,
+        zoneCity: merchant.zoneCity,
+        user: merchant.user,
+        _count: merchant._count,
+      },
+      categories,
     });
   } catch (error: unknown) {
     console.error('Get merchant error:', error);

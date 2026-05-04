@@ -29,3 +29,21 @@ Stage Summary:
 - Fraud detection monitoring
 - All endpoints verified working (200 responses)
 - Clean lint (0 errors)
+
+---
+Task ID: 2
+Agent: Main Orchestrator
+Task: Fix customer profile zona/kota dropdown empty + beranda merchants not showing
+
+Work Log:
+- Diagnosed Bug 1: `/api/zones` returns raw array `[...]` but `customer-profile.tsx` expected `{ zones: [...] }` format → dropdown always empty
+- Fixed profile page to handle raw array format (matching 3 other consumers: auth-dialog, merchant-settings, admin-zones)
+- Diagnosed Bug 2: `/api/merchants/[id]` returned flat `{ ...merchant, menuByCategory }` but `customer-merchant-detail.tsx` expected `{ merchant: {...}, categories: [...] }` → menu items never rendered
+- Fixed merchant detail API to return `{ merchant: {...}, categories: [...] }` format
+- This also fixed `customer-checkout.tsx` which had the same format mismatch for pickup address
+- Beranda issue was a side-effect: customer's zone (Bandung) had no merchants, and zone dropdown was empty so user couldn't switch zones
+
+Stage Summary:
+- Fixed 3 bugs: profile zones dropdown empty, merchant detail menu not showing, checkout merchant data
+- All API format mismatches between frontend and backend resolved
+- Clean lint (0 errors)
