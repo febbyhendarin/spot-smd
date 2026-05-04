@@ -17,7 +17,7 @@ const merchantNav = [
   { page: 'merchant-menu', label: 'Menu', icon: Utensils },
   { page: 'merchant-orders', label: 'Pesanan', icon: ShoppingBag },
   { page: 'merchant-analytics', label: 'Analitik', icon: BarChart3 },
-  { page: 'merchant-wallet', label: 'Wallet', icon: Wallet },
+  { page: 'merchant-wallet', label: 'Dompet', icon: Wallet },
   { page: 'merchant-settings', label: 'Pengaturan', icon: Settings },
 ];
 
@@ -26,6 +26,7 @@ const bottomNavItems = [
   { page: 'merchant-dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { page: 'merchant-orders', label: 'Pesanan', icon: ShoppingBag },
   { page: 'merchant-menu', label: 'Menu', icon: Utensils },
+  { page: 'merchant-wallet', label: 'Dompet', icon: Wallet },
   { page: 'merchant-analytics', label: 'Analitik', icon: BarChart3 },
   { page: 'merchant-settings', label: 'Pengaturan', icon: Settings },
 ];
