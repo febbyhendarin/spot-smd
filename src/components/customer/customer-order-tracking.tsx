@@ -153,30 +153,37 @@ export function CustomerOrderTracking() {
               </div>
             </div>
           ) : (
-            <div className="space-y-0">
-              {ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').map((status, idx) => {
-                const isCompleted = idx <= currentStatusIdx && currentStatusIdx >= 0;
-                const isCurrent = idx === currentStatusIdx;
-                return (
-                  <div key={status.value} className="flex gap-3">
-                    <div className="flex flex-col items-center">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                        isCompleted ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-400'
-                      } ${isCurrent ? 'ring-4 ring-blue-100' : ''}`}>
-                        {isCompleted ? <Check className="h-4 w-4" /> : STATUS_ICONS[status.value]}
+            <div className="overflow-x-auto -mx-2 px-2 pb-1">
+              <div className="flex items-start min-w-max gap-0">
+                {ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').map((status, idx) => {
+                  const isCompleted = idx <= currentStatusIdx && currentStatusIdx >= 0;
+                  const isCurrent = idx === currentStatusIdx;
+                  const isLast = idx === ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').length - 1;
+                  return (
+                    <div key={status.value} className="flex items-center">
+                      <div className="flex flex-col items-center" style={{ minWidth: '64px' }}>
+                        <div className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+                          isCompleted
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-gray-100 text-gray-400'
+                        } ${isCurrent ? 'ring-4 ring-blue-100 scale-110' : ''}`}>
+                          {isCompleted ? <Check className="h-4 w-4" /> : STATUS_ICONS[status.value]}
+                        </div>
+                        <span className={`text-[11px] mt-1.5 text-center font-medium leading-tight ${
+                          isCurrent ? 'text-blue-600' : isCompleted ? 'text-gray-700' : 'text-gray-400'
+                        }`}>
+                          {status.label}
+                        </span>
                       </div>
-                      {idx < ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').length - 1 && (
-                        <div className={`w-0.5 h-8 ${isCompleted ? 'bg-blue-600' : 'bg-gray-200'}`} />
+                      {!isLast && (
+                        <div className={`h-1 w-6 mx-1 rounded-full mt-[-14px] ${
+                          isCompleted ? 'bg-blue-600' : 'bg-gray-200'
+                        }`} />
                       )}
                     </div>
-                    <div className="pb-6">
-                      <p className={`text-sm font-medium ${isCurrent ? 'text-blue-600' : isCompleted ? 'text-gray-700' : 'text-gray-400'}`}>
-                        {status.label}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           )}
         </CardContent>
