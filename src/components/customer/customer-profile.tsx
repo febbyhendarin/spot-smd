@@ -30,6 +30,7 @@ export function CustomerProfile() {
   const [editName, setEditName] = useState('');
   const [editPhone, setEditPhone] = useState('');
   const [editAddress, setEditAddress] = useState('');
+  const [editZoneCityId, setEditZoneCityId] = useState('');
   const [saving, setSaving] = useState(false);
 
   // Map dialog
@@ -69,6 +70,7 @@ export function CustomerProfile() {
     setEditAddress(profile?.address || '');
     setEditLat(profile?.latitude || null);
     setEditLng(profile?.longitude || null);
+    setEditZoneCityId(profile?.zoneCityId || '');
     setIsEditing(true);
   };
 
@@ -81,12 +83,19 @@ export function CustomerProfile() {
         address: editAddress,
         latitude: editLat,
         longitude: editLng,
+        zoneCityId: editZoneCityId || null,
       });
       // Refresh data
       const data = await api.get<{ profile: CustomerProfile; user: User }>('/auth/me');
       setProfile(data.profile);
       // Update user in store
       useAppStore.getState().login({ ...user!, name: editName, phone: editPhone }, useAppStore.getState().token!);
+      // Update global zone store
+      if (data.profile?.zoneCityId && data.profile?.zoneCity?.name) {
+        setCustomerZone(data.profile.zoneCityId, data.profile.zoneCity.name);
+      } else {
+        setCustomerZone(null, null);
+      }
       setIsEditing(false);
       toast.success('Profil berhasil diperbarui');
     } catch (err: any) {
@@ -117,21 +126,6 @@ export function CustomerProfile() {
     setMapDialogOpen(false);
     setMapSearchQuery('');
     setMapSearchResults([]);
-  };
-
-  const handleChangeZone = async (zoneCityId: string) => {
-    try {
-      await api.put('/auth/me', { zoneCityId });
-      const data = await api.get<{ profile: CustomerProfile }>('/auth/me');
-      setProfile(data.profile);
-      // Update global store so Home/Search/Navbar reflect the new city immediately
-      if (data.profile?.zoneCityId && data.profile?.zoneCity?.name) {
-        setCustomerZone(data.profile.zoneCityId, data.profile.zoneCity.name);
-      }
-      toast.success('Kota berhasil diubah');
-    } catch {
-      toast.error('Gagal mengubah kota');
-    }
   };
 
   if (loading) {
@@ -284,6 +278,33 @@ export function CustomerProfile() {
                     <p className="text-xs text-gray-400 mt-1">📍 {editLat.toFixed(6)}, {editLng.toFixed(6)}</p>
                   )}
                 </div>
+                {/* Zone / Kota Dropdown */}
+                <div>
+                  <Label className="text-sm font-medium flex items-center gap-1.5">
+                    <Building2 className="h-3.5 w-3.5 text-blue-600" />
+                    Kota / Zona
+                  </Label>
+                  <select
+                    value={editZoneCityId}
+                    onChange={(e) => setEditZoneCityId(e.target.value)}
+                    className="w-full h-10 mt-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none cursor-pointer transition-colors hover:border-blue-300"
+                    style={{
+                      backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
+                      backgroundPosition: 'right 0.75rem center',
+                      backgroundRepeat: 'no-repeat',
+                      backgroundSize: '1.25rem 1.25rem',
+                      paddingRight: '2.5rem',
+                    }}
+                  >
+                    <option value="">-- Pilih Kota --</option>
+                    {zones.map(zone => (
+                      <option key={zone.id} value={zone.id}>
+                        {zone.name}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-xs text-gray-400 mt-1">Merchant & pesanan difilter berdasarkan kota ini</p>
+                </div>
                 <div className="flex gap-2 pt-2">
                   <Button
                     variant="outline"
@@ -337,57 +358,22 @@ export function CustomerProfile() {
                     )}
                   </div>
                 </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Zone / City Dropdown */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-blue-600" />
-              Kota / Zona
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-3 mb-4">
-              <MapPin className="h-5 w-5 text-blue-600" />
-              <div>
-                <p className="text-sm font-bold">{profile?.zoneCity?.name || 'Belum dipilih'}</p>
-                <p className="text-xs text-gray-500">Kota pengiriman Anda — merchant & pesanan difilter berdasarkan kota ini</p>
-              </div>
-            </div>
-            {zones.length > 0 && (
-              <div className="space-y-2">
-                <Label className="text-xs text-gray-500 uppercase font-medium">Pilih Kota</Label>
-                <select
-                  value={profile?.zoneCityId || ''}
-                  onChange={(e) => {
-                    if (e.target.value) handleChangeZone(e.target.value);
-                  }}
-                  className="w-full h-11 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none cursor-pointer transition-colors hover:border-blue-300"
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
-                    backgroundPosition: 'right 0.75rem center',
-                    backgroundRepeat: 'no-repeat',
-                    backgroundSize: '1.25rem 1.25rem',
-                    paddingRight: '2.5rem',
-                  }}
-                >
-                  <option value="">-- Pilih Kota --</option>
-                  {zones.map(zone => (
-                    <option key={zone.id} value={zone.id}>
-                      {zone.name}
-                    </option>
-                  ))}
-                </select>
-                {profile?.zoneCityId && (
-                  <p className="text-xs text-blue-600 mt-1.5 flex items-center gap-1">
-                    <MapPin className="h-3 w-3" />
-                    Merchant dan pesanan akan difilter ke <strong>{profile.zoneCity.name}</strong>
-                  </p>
-                )}
+                <div className="flex items-center gap-3">
+                  <Building2 className="h-5 w-5 text-gray-400" />
+                  <div>
+                    <p className="text-xs text-gray-500">Kota / Zona</p>
+                    {profile?.zoneCity?.name ? (
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <p className="text-sm font-medium">{profile.zoneCity.name}</p>
+                        <Badge variant="outline" className="text-[10px] bg-blue-50 border-blue-200 text-blue-700">
+                          Aktif
+                        </Badge>
+                      </div>
+                    ) : (
+                      <p className="text-sm font-medium text-orange-500">Belum dipilih — tap Edit untuk mengatur</p>
+                    )}
+                  </div>
+                </div>
               </div>
             )}
           </CardContent>
