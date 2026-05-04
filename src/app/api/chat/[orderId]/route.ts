@@ -16,7 +16,17 @@ export async function GET(
 
     const order = await db.order.findUnique({
       where: { id: orderId },
-      include: { customer: { select: { userId: true } } },
+      include: {
+        customer: {
+          include: { user: { select: { id: true, name: true, phone: true, avatar: true } } },
+        },
+        merchant: {
+          include: { user: { select: { id: true, name: true, phone: true, avatar: true } } },
+        },
+        driver: {
+          include: { user: { select: { id: true, name: true, phone: true, avatar: true } } },
+        },
+      },
     });
 
     if (!order) {
@@ -50,7 +60,52 @@ export async function GET(
       orderBy: { createdAt: 'asc' },
     });
 
-    return NextResponse.json({ messages });
+    // Build participants list
+    const participants: Array<{
+      role: string;
+      name: string;
+      userId: string;
+      avatar?: string;
+      phone?: string;
+    }> = [];
+
+    if (order.customer?.user) {
+      participants.push({
+        role: 'CUSTOMER',
+        name: order.customer.user.name,
+        userId: order.customer.user.id,
+        avatar: order.customer.user.avatar || undefined,
+        phone: order.customer.user.phone || undefined,
+      });
+    }
+    if (order.merchant?.user) {
+      participants.push({
+        role: 'MERCHANT',
+        name: order.merchant.name,
+        userId: order.merchant.user.id,
+        avatar: order.merchant.user.avatar || undefined,
+        phone: order.merchant.user.phone || undefined,
+      });
+    }
+    if (order.driver?.user) {
+      participants.push({
+        role: 'DRIVER',
+        name: order.driver.user.name,
+        userId: order.driver.user.id,
+        avatar: order.driver.user.avatar || undefined,
+        phone: order.driver.user.phone || undefined,
+      });
+    }
+
+    return NextResponse.json({
+      messages,
+      participants,
+      order: {
+        id: order.id,
+        orderNumber: order.orderNumber,
+        status: order.status,
+      },
+    });
   } catch (error: unknown) {
     console.error('Get chat messages error:', error);
     const message = error instanceof Error ? error.message : 'Internal server error';

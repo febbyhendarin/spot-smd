@@ -232,5 +232,36 @@ Work Log:
 Stage Summary:
 - Merchant can now tap "Chat Driver" to open chat for orders with assigned drivers
 - Chat UI shows role badges (Driver/Customer) on incoming messages
-- Order list and chat header show driver presence indicator
+- Clean lint (0 errors)
+
+---
+Task ID: 11
+Agent: Main Orchestrator
+Task: Implement group chat concept per order (customer, merchant, driver)
+
+Work Log:
+- Enhanced chat API (GET /api/chat/[orderId]) to return participants list (customer, merchant, driver) with name, role, avatar, phone
+- Created consistent ROLE_CONFIG system with per-role colors for: avatar, bubble, labels (Customer=blue, Merchant=amber, Driver=emerald, Admin=purple)
+- Redesigned Customer Chat (customer-chat.tsx):
+  - Group chat header with Users icon, order number, participant pills
+  - Expandable participants panel showing all members with avatars, roles, phone
+  - Role-colored message bubbles with sender name + role badge
+  - Avatar-based messages with per-role background colors
+  - Date separators between messages from different days
+  - Chat list shows group icon, merchant name + driver name + item count
+- Redesigned Merchant Chat (merchant-chat.tsx):
+  - Amber-themed group chat (vs blue for customer, emerald for driver)
+  - Same group chat pattern: participants header, expandable panel, role-colored bubbles
+  - Order list shows participant count + driver name
+- Redesigned Driver Chat (driver-chat.tsx):
+  - Emerald-themed group chat
+  - Same group chat pattern: participants header, expandable panel, role-colored bubbles
+  - Order list shows merchant name + customer name
+
+Stage Summary:
+- All 3 roles now have consistent group chat UI per order number
+- Chat API returns participants info for dynamic member list
+- Each role has unique theme color: Customer=blue, Merchant=amber, Driver=emerald
+- Messages show sender name + role badge + colored avatar
+- Expandable participants panel with phone numbers
 - Clean lint (0 errors)
