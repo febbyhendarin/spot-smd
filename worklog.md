@@ -66,3 +66,23 @@ Stage Summary:
 - All 4 merchants now have valid lat/lng
 - API gracefully falls back to zone city coords if merchant has none
 - Clean lint (0 errors)
+
+---
+Task ID: 4
+Agent: Main Orchestrator
+Task: Add interactive map picker to customer profile and merchant settings
+
+Work Log:
+- Created shared `MapPicker` component (`src/components/shared/map-picker.tsx`) using Leaflet with dynamic import (SSR-safe)
+- Features: click-to-place draggable marker, Nominatim address search with results list, GPS "Locate Me" button, reverse geocoding to auto-fill address, zone-aware map centering
+- Customer profile: Replaced old text-only Nominatim dialog with full MapPicker; shows "Alamat Titik Tujuan" label with blue location badge
+- Merchant settings: Added "Alamat Titik Pickup" with MapPicker; added lat/lng state + save payload; location shown in blue badge
+- Added `leaflet/dist/leaflet.css` import to `layout.tsx` (was missing)
+- Merchant `hasChanges()` now includes latitude/longitude comparison
+
+Stage Summary:
+- New shared `MapPicker` component with interactive Leaflet map
+- Customer can pick destination point visually on map
+- Merchant can pick pickup point visually on map
+- Both support: click map, drag marker, search address, GPS locate, auto reverse-geocode
+- Clean lint (0 errors)

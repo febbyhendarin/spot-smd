@@ -9,10 +9,11 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
+import { MapPicker } from '@/components/shared/map-picker';
 import { api } from '@/lib/api';
 import type { MerchantProfile, ZoneCity } from '@/lib/types';
 import { toast } from 'sonner';
-import { Save, Store, ImageIcon, Loader2, MapPin } from 'lucide-react';
+import { Save, Store, ImageIcon, Loader2, MapPin, Navigation } from 'lucide-react';
 
 interface MeResponse {
   user: { id: string; name: string; role: string };
@@ -28,11 +29,14 @@ export function MerchantSettings() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [address, setAddress] = useState('');
+  const [latitude, setLatitude] = useState<number | null>(null);
+  const [longitude, setLongitude] = useState<number | null>(null);
   const [logo, setLogo] = useState('');
   const [banner, setBanner] = useState('');
   const [isOpen, setIsOpen] = useState(true);
   const [zoneCityId, setZoneCityId] = useState('');
   const [zones, setZones] = useState<ZoneCity[]>([]);
+  const [mapPickerOpen, setMapPickerOpen] = useState(false);
 
   const fetchMe = useCallback(async () => {
     try {
@@ -42,6 +46,8 @@ export function MerchantSettings() {
       setName(p.name || '');
       setDescription(p.description || '');
       setAddress(p.address || '');
+      setLatitude(p.latitude ?? null);
+      setLongitude(p.longitude ?? null);
       setLogo(p.logo || '');
       setBanner(p.banner || '');
       setIsOpen(p.isOpen ?? true);
@@ -63,6 +69,12 @@ export function MerchantSettings() {
     fetchMe();
   }, [fetchMe]);
 
+  const handleMapSelect = (data: { address: string; lat: number; lng: number }) => {
+    setAddress(data.address);
+    setLatitude(data.lat);
+    setLongitude(data.lng);
+  };
+
   const handleSave = async () => {
     if (!me?.profile?.id) return;
     setSaving(true);
@@ -72,6 +84,8 @@ export function MerchantSettings() {
         name: name.trim(),
         description: description.trim() || null,
         address: address.trim() || null,
+        latitude,
+        longitude,
         logo: logo.trim() || null,
         banner: banner.trim() || null,
         isOpen,
@@ -95,6 +109,8 @@ export function MerchantSettings() {
       name.trim() !== (p.name || '') ||
       description.trim() !== (p.description || '') ||
       address.trim() !== (p.address || '') ||
+      latitude !== (p.latitude ?? null) ||
+      longitude !== (p.longitude ?? null) ||
       logo.trim() !== (p.logo || '') ||
       banner.trim() !== (p.banner || '') ||
       isOpen !== (p.isOpen ?? true) ||
@@ -113,6 +129,8 @@ export function MerchantSettings() {
       </div>
     );
   }
+
+  const hasLocation = latitude !== null && longitude !== null;
 
   return (
     <div className="space-y-6">
@@ -174,15 +192,49 @@ export function MerchantSettings() {
             />
           </div>
 
+          {/* Alamat with Map Picker for Pickup Point */}
           <div className="space-y-2">
-            <Label htmlFor="store-address">Alamat</Label>
+            <Label htmlFor="store-address" className="flex items-center gap-1.5">
+              <Navigation className="h-3.5 w-3.5 text-blue-600" />
+              Alamat Titik Pickup
+            </Label>
             <Textarea
               id="store-address"
-              placeholder="Alamat lengkap toko"
+              placeholder="Alamat lengkap lokasi toko untuk pickup"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               rows={2}
             />
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="flex-1 gap-2 h-9 text-sm"
+                onClick={() => setMapPickerOpen(true)}
+              >
+                <MapPin className="h-4 w-4 text-blue-600" />
+                Pilih dari Peta
+              </Button>
+            </div>
+            {hasLocation && (
+              <div className="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                <div className="flex items-start gap-2">
+                  <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs text-gray-500">Lokasi pickup tersimpan</p>
+                    <p className="text-sm text-gray-700 font-medium line-clamp-2 mt-0.5">{address || 'Alamat tersimpan'}</p>
+                    <p className="text-[11px] text-gray-400 mt-1 font-mono">
+                      {latitude!.toFixed(6)}, {longitude!.toFixed(6)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+            {!hasLocation && (
+              <p className="text-xs text-orange-500 flex items-center gap-1">
+                <MapPin className="h-3 w-3" />
+                Pilih lokasi di peta agar customer dapat menemukan toko Anda
+              </p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -295,6 +347,18 @@ export function MerchantSettings() {
           )}
         </Button>
       </div>
+
+      {/* Map Picker Dialog */}
+      <MapPicker
+        open={mapPickerOpen}
+        onOpenChange={setMapPickerOpen}
+        onSelect={handleMapSelect}
+        initialLat={latitude}
+        initialLng={longitude}
+        initialAddress={address}
+        title="Pilih Titik Pickup"
+        subtitle="Klik pada peta atau cari alamat untuk memilih lokasi toko"
+      />
     </div>
   );
 }

@@ -1,21 +1,19 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState, useEffect } from 'react';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
+import { MapPicker } from '@/components/shared/map-picker';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { User, CustomerProfile, ZoneCity } from '@/lib/types';
 import {
   ArrowLeft, User, Mail, Phone, MapPin, Edit2,
-  Save, Loader2, LogOut, Building2,
+  Save, Loader2, LogOut, Building2, Navigation,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -31,15 +29,12 @@ export function CustomerProfile() {
   const [editPhone, setEditPhone] = useState('');
   const [editAddress, setEditAddress] = useState('');
   const [editZoneCityId, setEditZoneCityId] = useState('');
-  const [saving, setSaving] = useState(false);
-
-  // Map dialog
-  const [mapDialogOpen, setMapDialogOpen] = useState(false);
-  const [mapSearchQuery, setMapSearchQuery] = useState('');
-  const [mapSearchResults, setMapSearchResults] = useState<Array<{ display_name: string; lat: string; lon: string }>>([]);
-  const [mapSearching, setMapSearching] = useState(false);
   const [editLat, setEditLat] = useState<number | null>(null);
   const [editLng, setEditLng] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  // Map picker
+  const [mapPickerOpen, setMapPickerOpen] = useState(false);
 
   useEffect(() => {
     async function fetchData() {
@@ -105,27 +100,10 @@ export function CustomerProfile() {
     }
   };
 
-  const searchAddress = useCallback(async (query: string) => {
-    if (!query.trim()) return;
-    setMapSearching(true);
-    try {
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=id&limit=5`);
-      const data = await res.json();
-      setMapSearchResults(data);
-    } catch {
-      toast.error('Gagal mencari alamat');
-    } finally {
-      setMapSearching(false);
-    }
-  }, []);
-
-  const selectAddress = (result: { display_name: string; lat: string; lon: string }) => {
-    setEditAddress(result.display_name);
-    setEditLat(parseFloat(result.lat));
-    setEditLng(parseFloat(result.lon));
-    setMapDialogOpen(false);
-    setMapSearchQuery('');
-    setMapSearchResults([]);
+  const handleMapSelect = (data: { address: string; lat: number; lng: number }) => {
+    setEditAddress(data.address);
+    setEditLat(data.lat);
+    setEditLng(data.lng);
   };
 
   if (loading) {
@@ -140,6 +118,8 @@ export function CustomerProfile() {
       </div>
     );
   }
+
+  const hasLocation = editLat !== null && editLng !== null;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-4 pb-8">
@@ -200,84 +180,47 @@ export function CustomerProfile() {
                     placeholder="08xxxxxxxxxx"
                   />
                 </div>
+
+                {/* Alamat Titik Tujuan with Map Picker */}
                 <div>
-                  <Label className="text-sm font-medium">Alamat</Label>
-                  <div className="mt-1.5 flex gap-2">
+                  <Label className="text-sm font-medium flex items-center gap-1.5">
+                    <Navigation className="h-3.5 w-3.5 text-blue-600" />
+                    Alamat Titik Tujuan
+                  </Label>
+                  <div className="mt-1.5">
                     <Input
-                      className="flex-1"
+                      className="w-full"
                       value={editAddress}
                       onChange={(e) => setEditAddress(e.target.value)}
-                      placeholder="Masukkan alamat..."
+                      placeholder="Masukkan alamat tujuan..."
                     />
-                    <Dialog open={mapDialogOpen} onOpenChange={setMapDialogOpen}>
-                      <DialogTrigger asChild>
-                        <Button variant="outline" size="icon" className="flex-shrink-0">
-                          <MapPin className="h-4 w-4" />
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-md">
-                        <DialogHeader>
-                          <DialogTitle>Pilih Alamat dari Peta</DialogTitle>
-                        </DialogHeader>
-                        <div className="space-y-3">
-                          <div className="flex gap-2">
-                            <Input
-                              placeholder="Cari alamat..."
-                              value={mapSearchQuery}
-                              onChange={(e) => setMapSearchQuery(e.target.value)}
-                              onKeyDown={(e) => e.key === 'Enter' && searchAddress(mapSearchQuery)}
-                            />
-                            <Button onClick={() => searchAddress(mapSearchQuery)} disabled={mapSearching} size="sm">
-                              {mapSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Cari'}
-                            </Button>
-                          </div>
-                          {mapSearchResults.length > 0 && (
-                            <ScrollArea className="max-h-60">
-                              <div className="space-y-2">
-                                {mapSearchResults.map((result, idx) => (
-                                  <button
-                                    key={idx}
-                                    className="w-full text-left p-3 rounded-lg border hover:bg-blue-50 hover:border-blue-200 transition-colors"
-                                    onClick={() => selectAddress(result)}
-                                  >
-                                    <p className="text-sm font-medium text-gray-900 line-clamp-2">{result.display_name}</p>
-                                  </button>
-                                ))}
-                              </div>
-                            </ScrollArea>
-                          )}
-                          {editLat && editLng && (
-                            <div className="p-3 bg-green-50 rounded-lg border border-green-200">
-                              <p className="text-sm text-green-700 font-medium">📍 Alamat dipilih</p>
-                              <p className="text-xs text-green-600 mt-1">Lat: {editLat.toFixed(6)}, Lng: {editLng.toFixed(6)}</p>
-                            </div>
-                          )}
-                          <div className="grid grid-cols-2 gap-2">
-                            <div>
-                              <Label className="text-xs">Latitude</Label>
-                              <Input
-                                type="number" step="any"
-                                value={editLat ?? ''}
-                                onChange={(e) => setEditLat(e.target.value ? parseFloat(e.target.value) : null)}
-                              />
-                            </div>
-                            <div>
-                              <Label className="text-xs">Longitude</Label>
-                              <Input
-                                type="number" step="any"
-                                value={editLng ?? ''}
-                                onChange={(e) => setEditLng(e.target.value ? parseFloat(e.target.value) : null)}
-                              />
-                            </div>
+                    <div className="mt-2 flex gap-2">
+                      <Button
+                        variant="outline"
+                        className="flex-1 gap-2 h-10 text-sm"
+                        onClick={() => setMapPickerOpen(true)}
+                      >
+                        <MapPin className="h-4 w-4 text-blue-600" />
+                        Pilih dari Peta
+                      </Button>
+                    </div>
+                    {hasLocation && (
+                      <div className="mt-2 p-3 bg-blue-50 rounded-lg border border-blue-100">
+                        <div className="flex items-start gap-2">
+                          <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs text-gray-500">Lokasi dipilih</p>
+                            <p className="text-sm text-gray-700 font-medium line-clamp-2 mt-0.5">{editAddress || 'Alamat tersimpan'}</p>
+                            <p className="text-[11px] text-gray-400 mt-1 font-mono">
+                              {editLat!.toFixed(6)}, {editLng!.toFixed(6)}
+                            </p>
                           </div>
                         </div>
-                      </DialogContent>
-                    </Dialog>
+                      </div>
+                    )}
                   </div>
-                  {editLat && editLng && (
-                    <p className="text-xs text-gray-400 mt-1">📍 {editLat.toFixed(6)}, {editLng.toFixed(6)}</p>
-                  )}
                 </div>
+
                 {/* Zone / Kota Dropdown */}
                 <div>
                   <Label className="text-sm font-medium flex items-center gap-1.5">
@@ -347,12 +290,12 @@ export function CustomerProfile() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <MapPin className="h-5 w-5 text-gray-400" />
-                  <div>
-                    <p className="text-xs text-gray-500">Alamat</p>
+                  <Navigation className="h-5 w-5 text-gray-400" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs text-gray-500">Alamat Titik Tujuan</p>
                     <p className="text-sm font-medium">{profile?.address || 'Belum diatur'}</p>
                     {profile?.latitude && profile?.longitude && (
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-400 font-mono">
                         {profile.latitude.toFixed(6)}, {profile.longitude.toFixed(6)}
                       </p>
                     )}
@@ -393,6 +336,18 @@ export function CustomerProfile() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Map Picker Dialog */}
+      <MapPicker
+        open={mapPickerOpen}
+        onOpenChange={setMapPickerOpen}
+        onSelect={handleMapSelect}
+        initialLat={editLat}
+        initialLng={editLng}
+        initialAddress={editAddress}
+        title="Pilih Titik Tujuan"
+        subtitle="Klik pada peta atau cari alamat untuk memilih lokasi pengiriman"
+      />
     </div>
   );
 }
