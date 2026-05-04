@@ -9,9 +9,10 @@ import { AdminFraud } from './admin-fraud';
 import { AdminSettings } from './admin-settings';
 import { AdminZones } from './admin-zones';
 import { AdminCommission } from './admin-commission';
+import { AdminWallets } from './admin-wallet';
 import { useAppStore } from '@/store/app-store';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
-import { LayoutDashboard, Users, Store, ShoppingBag, BarChart3, Shield, Settings, MapPin, Percent, LogOut } from 'lucide-react';
+import { LayoutDashboard, Users, Store, ShoppingBag, BarChart3, Shield, Settings, MapPin, Percent, LogOut, Wallet } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const adminNav = [
@@ -23,6 +24,7 @@ const adminNav = [
   { page: 'admin-fraud', label: 'Fraud & Log', icon: Shield },
   { page: 'admin-zones', label: 'Zona Lokasi', icon: MapPin },
   { page: 'admin-commission', label: 'Komisi & Biaya', icon: Percent },
+  { page: 'admin-wallet', label: 'Kelola Dompet', icon: Wallet },
   { page: 'admin-settings', label: 'Pengaturan', icon: Settings },
 ];
 
@@ -77,6 +79,7 @@ export function AdminLayout() {
           {currentPage === 'admin-fraud' && <AdminFraud />}
           {currentPage === 'admin-zones' && <AdminZones />}
           {currentPage === 'admin-commission' && <AdminCommission />}
+          {currentPage === 'admin-wallet' && <AdminWallets />}
           {currentPage === 'admin-settings' && <AdminSettings />}
         </main>
       </SidebarInset>
