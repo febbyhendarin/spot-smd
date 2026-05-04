@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { getWhatsAppUrl } from '@/lib/utils';
 import type { Order } from '@/lib/types';
+import { DeliveryMap } from '@/components/shared/delivery-map';
 import {
   MapPin,
   Store,
@@ -19,9 +20,9 @@ import {
   Phone,
   Clock,
   Navigation,
-  ShoppingBag,
   User,
   CircleDot,
+  Map,
 } from 'lucide-react';
 
 const formatCurrency = (amount: number) =>
@@ -179,7 +180,29 @@ export function DriverDelivery() {
                   </p>
                 </div>
 
-                <CardContent className="p-4 space-y-4">
+                <CardContent className="p-0">
+                  {/* Live Tracking Map */}
+                  {order.pickupLat && order.pickupLng && order.destinationLat && order.destinationLng ? (
+                    <DeliveryMap
+                      pickupLat={order.pickupLat}
+                      pickupLng={order.pickupLng}
+                      destinationLat={order.destinationLat}
+                      destinationLng={order.destinationLng}
+                      pickupAddress={order.pickupAddress}
+                      destinationAddress={order.destinationAddress}
+                      status={order.status}
+                      orderNumber={order.orderNumber}
+                    />
+                  ) : (
+                    <div className="h-48 bg-gray-100 flex items-center justify-center">
+                      <div className="flex items-center gap-2 text-gray-400">
+                        <Map className="w-5 h-5" />
+                        <span className="text-sm">Peta tidak tersedia (koordinat belum lengkap)</span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="p-4 space-y-4">
                   {/* Status Timeline */}
                   <div className="flex items-center gap-0">
                     {statusSteps.map((step, idx) => {
@@ -397,6 +420,7 @@ export function DriverDelivery() {
                         </Button>
                       </a>
                     )}
+                  </div>
                   </div>
                 </CardContent>
               </Card>
