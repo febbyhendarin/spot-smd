@@ -29,7 +29,7 @@ export function CustomerLayout() {
   ] as const;
 
   // Pages where the bottom nav should be hidden (they have their own fixed bottom bars)
-  const hideBottomNav = currentPage === 'customer-checkout' || currentPage === 'customer-cart';
+  const hideBottomNav = currentPage === 'customer-checkout' || currentPage === 'customer-cart' || currentPage === 'customer-kurir';
 
   return (
     <div className="min-h-screen min-h-[100dvh] flex flex-col bg-gray-50">
