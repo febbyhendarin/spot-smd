@@ -219,7 +219,7 @@ export function CustomerOrderTracking() {
       </Card>
 
       {/* Merchant Info */}
-      {((order as any).merchant?.user?.phone) && (
+      {order.merchant?.user?.phone && (
         <Card className="mb-4">
           <CardContent className="p-4">
             <div className="flex items-center gap-4">
@@ -231,7 +231,7 @@ export function CustomerOrderTracking() {
                 <p className="text-sm text-gray-500 truncate">{order.pickupAddress}</p>
               </div>
               <a
-                href={getWhatsAppUrl((order as any).merchant.user.phone, `Halo, saya customer dari pesanan #${order.orderNumber}`)}
+                href={getWhatsAppUrl(order.merchant.user.phone, `Halo, saya customer dari pesanan #${order.orderNumber}`)}
                 target="_blank"
                 rel="noopener noreferrer"
               >

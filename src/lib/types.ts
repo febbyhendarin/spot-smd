@@ -27,6 +27,14 @@ export interface User {
   createdAt: string;
 }
 
+// Relation user info (common shape used in includes)
+export interface RelationUser {
+  id: string;
+  name: string;
+  phone?: string;
+  avatar?: string;
+}
+
 export interface CustomerProfile {
   id: string;
   userId: string;
@@ -35,6 +43,7 @@ export interface CustomerProfile {
   latitude?: number;
   longitude?: number;
   zoneCity?: ZoneCity;
+  user?: RelationUser;
 }
 
 export interface MerchantProfile {
@@ -52,6 +61,11 @@ export interface MerchantProfile {
   rating: number;
   totalOrders: number;
   zoneCity?: ZoneCity;
+  user?: {
+    id: string;
+    name: string;
+    phone?: string;
+  };
 }
 
 export interface DriverProfile {
@@ -64,12 +78,7 @@ export interface DriverProfile {
   rating: number;
   totalOrders: number;
   zoneCity?: ZoneCity;
-  user?: {
-    id: string;
-    name: string;
-    phone?: string;
-    avatar?: string;
-  };
+  user?: RelationUser;
 }
 
 export interface ZoneCity {
@@ -153,6 +162,7 @@ export interface Order {
   estimatedTime?: number;
   notes?: string;
   createdAt: string;
+  customer?: CustomerProfile;
   merchant?: MerchantProfile;
   driver?: DriverProfile;
   items?: OrderItem[];

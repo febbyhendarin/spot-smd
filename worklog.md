@@ -383,3 +383,30 @@ Stage Summary:
 - Customer can now WhatsApp the driver directly from the order tracking page
 - Both WhatsApp buttons open in new tab with pre-filled Indonesian greeting messages including order number
 - Clean lint (0 errors)
+
+---
+Task ID: 13
+Agent: Main Orchestrator
+Task: Fix 3 bugs - driver profile edit, driver polling stop, merchant WhatsApp not showing
+
+Work Log:
+- Bug 1 (Driver Profile Edit): Fixed `User` import naming conflict between lucide-react icon and TypeScript type in driver-profile.tsx
+  - Renamed type import to `User as UserType` to avoid shadowing the lucide `User` icon component
+  - Updated all references to use `UserType` for type annotations
+- Bug 2 (Driver Polling Stop): Verified existing implementation already correctly stops polling when driver accepts order
+  - useEffect checks `hasActiveOrder` and returns early without creating setInterval
+  - When driver accepts, `fetchOrders()` updates `hasActiveOrder` to true via API
+- Bug 3 (Merchant WhatsApp Not Showing): Fixed Customer Info section gating in merchant-orders.tsx
+  - Previously entire "Info Customer" section was hidden when customer had no phone
+  - Changed to always show customer info, WhatsApp button conditionally rendered inside
+  - Added "No. WhatsApp belum diatur" hint when customer has no phone
+- Updated types.ts: Added `customer` field to `Order` interface, `user` field to `MerchantProfile` and `CustomerProfile`
+- Removed all `(order as any)` casts from customer-order-tracking, driver-orders, driver-delivery
+- Removed redundant `ExtendedOrder` type from merchant-orders
+
+Stage Summary:
+- Driver profile edit fixed (import conflict resolved)
+- Driver polling correctly stops after accepting order (already working)
+- Merchant orders now always show customer info with conditional WhatsApp button
+- All `as any` casts removed - proper TypeScript typing
+- Clean lint (0 errors)

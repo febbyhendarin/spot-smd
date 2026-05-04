@@ -10,7 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
-import type { User, DriverProfile, ZoneCity } from '@/lib/types';
+import type { User as UserType, DriverProfile, ZoneCity } from '@/lib/types';
 import {
   User, Mail, Phone, Edit2, Save, Loader2, LogOut,
   Bike, MapPin, Star, ShoppingBag, Building2, Navigation,
@@ -37,7 +37,7 @@ export function DriverProfile() {
       setLoading(true);
       try {
         const [profileData, zonesData] = await Promise.all([
-          api.get<{ profile: DriverProfile; user: User }>('/auth/me'),
+          api.get<{ profile: DriverProfile; user: UserType }>('/auth/me'),
           api.get<ZoneCity[]>('/zones').catch(() => []),
         ]);
         setProfile(profileData.profile);

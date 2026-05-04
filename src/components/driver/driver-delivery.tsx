@@ -237,9 +237,9 @@ export function DriverDelivery() {
                         {order.merchant?.name || 'Merchant'}
                       </p>
                       <p className="text-xs text-gray-500 truncate">{order.pickupAddress}</p>
-                      {(order as any).merchant?.user?.phone && (
+                      {order.merchant?.user?.phone && (
                         <a
-                          href={getWhatsAppUrl((order as any).merchant.user.phone, `Halo, saya driver untuk pesanan #${order.orderNumber}`)}
+                          href={getWhatsAppUrl(order.merchant.user.phone, `Halo, saya driver untuk pesanan #${order.orderNumber}`)}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
@@ -387,9 +387,9 @@ export function DriverDelivery() {
                         </Button>
                       </a>
                     )}
-                    {(order as any).merchant?.user?.phone && (
+                    {order.merchant?.user?.phone && (
                       <a
-                        href={getWhatsAppUrl((order as any).merchant.user.phone, `Halo, saya driver pesanan #${order.orderNumber}`)}
+                        href={getWhatsAppUrl(order.merchant.user.phone, `Halo, saya driver pesanan #${order.orderNumber}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
