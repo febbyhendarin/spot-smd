@@ -25,9 +25,9 @@ export async function GET(request: NextRequest) {
     }
 
     // Get available orders in driver's zone
-    // Driver can see orders that need a driver: PENDING, ACCEPTED_MERCHANT, PREPARING, READY
+    // Driver can see orders that merchant has accepted: ACCEPTED_MERCHANT, PREPARING, READY
     const where: Record<string, unknown> = {
-      status: { in: ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY'] },
+      status: { in: ['ACCEPTED_MERCHANT', 'PREPARING', 'READY'] },
       driverId: null,
     };
 
@@ -114,9 +114,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY'].includes(order.status)) {
+    if (!['ACCEPTED_MERCHANT', 'PREPARING', 'READY'].includes(order.status)) {
       return NextResponse.json(
-        { error: `Order cannot be accepted (status: ${order.status})` },
+        { error: `Pesanan belum bisa diterima driver (status: ${order.status})` },
         { status: 400 }
       );
     }

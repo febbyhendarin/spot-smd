@@ -16,6 +16,7 @@ export async function GET(
 
     const order = await db.order.findUnique({
       where: { id: orderId },
+      include: { customer: { select: { userId: true } } },
     });
 
     if (!order) {
@@ -23,27 +24,20 @@ export async function GET(
     }
 
     // Check if user is part of this order
+    const merchant = await db.merchant.findUnique({ where: { userId: authUser.userId } });
+    const driver = await db.driver.findUnique({ where: { userId: authUser.userId } });
+
     const isParticipant =
-      order.customer.userId === authUser.userId ||
-      order.merchantId === authUser.userId ||
-      order.driverId === authUser.userId ||
+      order.customer?.userId === authUser.userId ||
+      (merchant && merchant.id === order.merchantId) ||
+      (driver && driver.id === order.driverId) ||
       authUser.role === 'ADMIN';
 
     if (!isParticipant) {
-      // Also check merchant/driver by their userId
-      const merchant = await db.merchant.findUnique({ where: { userId: authUser.userId } });
-      const driver = await db.driver.findUnique({ where: { userId: authUser.userId } });
-
-      const hasAccess =
-        (merchant && merchant.id === order.merchantId) ||
-        (driver && driver.id === order.driverId);
-
-      if (!hasAccess) {
-        return NextResponse.json(
-          { error: 'You are not authorized to view messages for this order' },
-          { status: 403 }
-        );
-      }
+      return NextResponse.json(
+        { error: 'You are not authorized to view messages for this order' },
+        { status: 403 }
+      );
     }
 
     const messages = await db.chatMessage.findMany({
