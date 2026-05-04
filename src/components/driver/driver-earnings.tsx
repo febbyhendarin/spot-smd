@@ -129,69 +129,69 @@ export function DriverEarnings() {
   }
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
+    <div className="space-y-4 sm:space-y-6 max-w-4xl mx-auto">
       {/* Balance Card */}
       <Card className="overflow-hidden border-2 border-blue-100">
-        <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-              <Wallet className="w-6 h-6 text-white" />
+        <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-4 sm:px-6 py-6 sm:py-8">
+          <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-xl flex items-center justify-center shrink-0">
+              <Wallet className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
-            <div>
-              <p className="text-blue-100 text-sm font-medium">Saldo SPOT Wallet</p>
-              <p className="text-3xl font-bold text-white">{formatCurrency(wallet?.balance ?? 0)}</p>
+            <div className="min-w-0">
+              <p className="text-blue-100 text-xs sm:text-sm font-medium">Saldo SPOT Wallet</p>
+              <p className="text-2xl sm:text-3xl font-bold text-white truncate">{formatCurrency(wallet?.balance ?? 0)}</p>
             </div>
           </div>
-          <p className="text-blue-200 text-xs">
+          <p className="text-blue-200 text-[10px] sm:text-xs">
             Saldo dapat ditarik kapan saja ke rekening bank Anda
           </p>
         </div>
       </Card>
 
       {/* Earnings Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <Card className="hover:shadow-md transition-shadow">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
-                <Calendar className="w-5 h-5 text-green-600" />
+          <CardContent className="p-3 sm:p-5">
+            <div className="flex items-center justify-between mb-2 sm:mb-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
               </div>
-              <Badge className="bg-green-50 text-green-700 border-0">
+              <Badge className="bg-green-50 text-green-700 border-0 text-xs">
                 {todayDeliveries} pesanan
               </Badge>
             </div>
-            <p className="text-sm text-gray-500 font-medium">Hari Ini</p>
-            <p className="text-2xl font-bold text-gray-900">{formatCurrency(todayEarnings)}</p>
+            <p className="text-xs sm:text-sm text-gray-500 font-medium">Hari Ini</p>
+            <p className="text-xl sm:text-2xl font-bold text-gray-900">{formatCurrency(todayEarnings)}</p>
           </CardContent>
         </Card>
 
         <Card className="hover:shadow-md transition-shadow">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-blue-600" />
+          <CardContent className="p-3 sm:p-5">
+            <div className="flex items-center justify-between mb-2 sm:mb-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
               </div>
-              <Badge className="bg-blue-50 text-blue-700 border-0">
+              <Badge className="bg-blue-50 text-blue-700 border-0 text-xs">
                 Minggu ini
               </Badge>
             </div>
-            <p className="text-sm text-gray-500 font-medium">Minggu Ini</p>
-            <p className="text-2xl font-bold text-gray-900">{formatCurrency(weekEarnings)}</p>
+            <p className="text-xs sm:text-sm text-gray-500 font-medium">Minggu Ini</p>
+            <p className="text-xl sm:text-2xl font-bold text-gray-900">{formatCurrency(weekEarnings)}</p>
           </CardContent>
         </Card>
 
         <Card className="hover:shadow-md transition-shadow">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
-                <DollarSign className="w-5 h-5 text-purple-600" />
+          <CardContent className="p-3 sm:p-5">
+            <div className="flex items-center justify-between mb-2 sm:mb-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
               </div>
-              <Badge className="bg-purple-50 text-purple-700 border-0">
+              <Badge className="bg-purple-50 text-purple-700 border-0 text-xs">
                 Bulan ini
               </Badge>
             </div>
-            <p className="text-sm text-gray-500 font-medium">Bulan Ini</p>
-            <p className="text-2xl font-bold text-gray-900">{formatCurrency(monthEarnings)}</p>
+            <p className="text-xs sm:text-sm text-gray-500 font-medium">Bulan Ini</p>
+            <p className="text-xl sm:text-2xl font-bold text-gray-900">{formatCurrency(monthEarnings)}</p>
           </CardContent>
         </Card>
       </div>
@@ -277,14 +277,14 @@ export function DriverEarnings() {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto -mx-4 sm:-mx-6">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Jenis</TableHead>
-                    <TableHead>Deskripsi</TableHead>
-                    <TableHead className="text-right">Jumlah</TableHead>
-                    <TableHead className="text-right hidden sm:table-cell">Tanggal</TableHead>
+                    <TableHead className="text-xs">Jenis</TableHead>
+                    <TableHead className="text-xs hidden sm:table-cell">Deskripsi</TableHead>
+                    <TableHead className="text-xs text-right">Jumlah</TableHead>
+                    <TableHead className="text-xs text-right hidden md:table-cell">Tanggal</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

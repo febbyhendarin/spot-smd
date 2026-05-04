@@ -143,16 +143,16 @@ export function MerchantDashboard() {
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Stats Cards - 2-col on mobile for better use of space */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
         <Card className="border-l-4 border-l-blue-500">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Total Penjualan</p>
-                <p className="text-2xl font-bold mt-1">{formatRp(totalRevenue)}</p>
+                <p className="text-[10px] lg:text-xs font-medium text-muted-foreground uppercase tracking-wide">Total Penjualan</p>
+                <p className="text-base lg:text-2xl font-bold mt-0.5 lg:mt-1">{formatRp(totalRevenue)}</p>
               </div>
-              <div className="h-10 w-10 rounded-lg bg-blue-50 flex items-center justify-center">
+              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-blue-50 flex items-center justify-center">
                 <DollarSign className="h-5 w-5 text-blue-600" />
               </div>
             </div>
@@ -163,10 +163,10 @@ export function MerchantDashboard() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Pesanan Hari Ini</p>
-                <p className="text-2xl font-bold mt-1">{todayOrders.length}</p>
+                <p className="text-[10px] lg:text-xs font-medium text-muted-foreground uppercase tracking-wide">Pesanan Hari Ini</p>
+                <p className="text-base lg:text-2xl font-bold mt-0.5 lg:mt-1">{todayOrders.length}</p>
               </div>
-              <div className="h-10 w-10 rounded-lg bg-emerald-50 flex items-center justify-center">
+              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-emerald-50 flex items-center justify-center">
                 <ShoppingBag className="h-5 w-5 text-emerald-600" />
               </div>
             </div>
@@ -177,13 +177,13 @@ export function MerchantDashboard() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Rating</p>
-                <p className="text-2xl font-bold mt-1">
+                <p className="text-[10px] lg:text-xs font-medium text-muted-foreground uppercase tracking-wide">Rating</p>
+                <p className="text-base lg:text-2xl font-bold mt-0.5 lg:mt-1">
                   {merchant?.rating ? merchant.rating.toFixed(1) : '-'}
                   {merchant?.rating ? <span className="text-sm font-normal text-muted-foreground">/5</span> : ''}
                 </p>
               </div>
-              <div className="h-10 w-10 rounded-lg bg-amber-50 flex items-center justify-center">
+              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-amber-50 flex items-center justify-center">
                 <Star className="h-5 w-5 text-amber-500" />
               </div>
             </div>
@@ -194,10 +194,10 @@ export function MerchantDashboard() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Total Pesanan</p>
-                <p className="text-2xl font-bold mt-1">{orders.length}</p>
+                <p className="text-[10px] lg:text-xs font-medium text-muted-foreground uppercase tracking-wide">Total Pesanan</p>
+                <p className="text-base lg:text-2xl font-bold mt-0.5 lg:mt-1">{orders.length}</p>
               </div>
-              <div className="h-10 w-10 rounded-lg bg-purple-50 flex items-center justify-center">
+              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-purple-50 flex items-center justify-center">
                 <Utensils className="h-5 w-5 text-purple-600" />
               </div>
             </div>
@@ -217,19 +217,19 @@ export function MerchantDashboard() {
           <CardContent>
             <div className="space-y-3">
               {last7Days.map((day, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <span className="text-xs text-muted-foreground w-20 shrink-0">{day.date}</span>
-                  <div className="flex-1 bg-gray-100 rounded-full h-7 relative overflow-hidden">
+                <div key={i} className="flex items-center gap-2 lg:gap-3">
+                  <span className="text-[10px] lg:text-xs text-muted-foreground w-14 lg:w-20 shrink-0">{day.date}</span>
+                  <div className="flex-1 bg-gray-100 rounded-full h-6 lg:h-7 relative overflow-hidden">
                     <div
                       className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full transition-all duration-500 flex items-center justify-end pr-2"
                       style={{ width: `${Math.max((day.revenue / maxRevenue) * 100, day.orders > 0 ? 8 : 0)}%` }}
                     >
                       {day.revenue > 0 && (
-                        <span className="text-[10px] font-semibold text-white">{formatRp(day.revenue)}</span>
+                        <span className="text-[9px] lg:text-[10px] font-semibold text-white hidden sm:inline">{formatRp(day.revenue)}</span>
                       )}
                     </div>
                   </div>
-                  <span className="text-xs text-muted-foreground w-12 text-right">{day.orders} order</span>
+                  <span className="text-[10px] lg:text-xs text-muted-foreground w-10 lg:w-12 text-right">{day.orders} ord</span>
                 </div>
               ))}
             </div>

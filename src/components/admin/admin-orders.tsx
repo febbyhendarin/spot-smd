@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, Fragment } from 'react';
 import { api } from '@/lib/api';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import { ORDER_STATUSES } from '@/lib/constants';
@@ -205,8 +205,8 @@ export function AdminOrders() {
                   </TableRow>
                 ) : (
                   orders.map(order => (
-                    <>
-                      <TableRow key={order.id} className="cursor-pointer hover:bg-gray-50" onClick={() => toggleExpand(order.id)}>
+                    <Fragment key={order.id}>
+                      <TableRow className="cursor-pointer hover:bg-gray-50" onClick={() => toggleExpand(order.id)}>
                         <TableCell>
                           {expandedId === order.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                         </TableCell>
@@ -337,7 +337,7 @@ export function AdminOrders() {
                           </TableCell>
                         </TableRow>
                       )}
-                    </>
+                    </Fragment>
                   ))
                 )}
               </TableBody>

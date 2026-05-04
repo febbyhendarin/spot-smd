@@ -143,36 +143,37 @@ export function DriverProfile() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-gray-900">Profil Driver</h1>
+        <h1 className="text-lg sm:text-xl font-bold text-gray-900">Profil Driver</h1>
         {!isEditing && (
-          <Button variant="ghost" size="sm" className="gap-1 text-blue-600" onClick={handleEdit}>
+          <Button variant="ghost" size="sm" className="gap-1 text-blue-600 min-h-[36px]" onClick={handleEdit}>
             <Edit2 className="h-4 w-4" />
-            Edit Profil
+            <span className="hidden sm:inline">Edit Profil</span>
+            <span className="sm:hidden">Edit</span>
           </Button>
         )}
       </div>
 
       {/* Profile Card */}
       <Card>
-        <CardContent className="p-6">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg overflow-hidden">
+        <CardContent className="p-4 sm:p-6">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg overflow-hidden shrink-0">
               {user?.avatar ? (
                 <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
               ) : (
                 user?.name?.charAt(0)?.toUpperCase() || 'D'
               )}
             </div>
-            <div>
-              <h2 className="text-xl font-bold text-gray-900">{user?.name}</h2>
-              <div className="flex items-center gap-2 mt-1">
-                <Badge variant="outline">Driver</Badge>
+            <div className="text-center sm:text-left">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900">{user?.name}</h2>
+              <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
+                <Badge variant="outline" className="text-xs">Driver</Badge>
                 {profile?.isOnline ? (
-                  <Badge className="bg-green-100 text-green-700 border-0">Online</Badge>
+                  <Badge className="bg-green-100 text-green-700 border-0 text-xs">Online</Badge>
                 ) : (
-                  <Badge className="bg-gray-100 text-gray-500 border-0">Offline</Badge>
+                  <Badge className="bg-gray-100 text-gray-500 border-0 text-xs">Offline</Badge>
                 )}
               </div>
             </div>
@@ -311,13 +312,13 @@ export function DriverProfile() {
               <div className="flex gap-2 pt-2">
                 <Button
                   variant="outline"
-                  className="flex-1"
+                  className="flex-1 min-h-[44px]"
                   onClick={() => setIsEditing(false)}
                 >
                   Batal
                 </Button>
                 <Button
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 gap-1"
+                  className="flex-1 min-h-[44px] bg-blue-600 hover:bg-blue-700 gap-1"
                   onClick={handleSave}
                   disabled={saving}
                 >
@@ -410,10 +411,10 @@ export function DriverProfile() {
 
       {/* Logout */}
       <Card>
-        <CardContent className="p-4">
+        <CardContent className="p-3 sm:p-4">
           <Button
             variant="outline"
-            className="w-full gap-2 text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
+            className="w-full gap-2 text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700 min-h-[44px]"
             onClick={logout}
           >
             <LogOut className="h-4 w-4" />

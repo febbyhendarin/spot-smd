@@ -175,10 +175,10 @@ export function MerchantOrders() {
             const isActive = !['DELIVERED', 'CANCELLED'].includes(order.status);
 
             return (
-              <Card key={order.id} className={`overflow-hidden transition-all ${isPending ? 'border-yellow-300 bg-yellow-50/30' : ''}`}>
+              <Card key={order.id} className={`overflow-hidden transition-all ${isPending ? 'border-yellow-300 bg-yellow-50/30' : ''} active:scale-[0.99]`}>
                 {/* Order Header */}
                 <div
-                  className="p-4 cursor-pointer hover:bg-gray-50/50 transition-colors"
+                  className="p-3 sm:p-4 cursor-pointer hover:bg-gray-50/50 transition-colors"
                   onClick={() => setExpandedId(isExpanded ? null : order.id)}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -220,7 +220,7 @@ export function MerchantOrders() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <p className="font-bold text-sm">{formatRp(order.total)}</p>
-                      <Button variant="ghost" size="icon" className="h-7 w-7">
+                      <Button variant="ghost" size="icon" className="h-9 w-9 min-h-[36px] min-w-[36px]">
                         {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                       </Button>
                     </div>
@@ -406,50 +406,51 @@ export function MerchantOrders() {
                       )}
                     </div>
 
-                    {/* Action Buttons */}
+                    {/* Action Buttons - full width on mobile for easy tapping */}
                     {isActive && (
-                      <div className="border-t pt-3 flex flex-wrap gap-2">
+                      <div className="border-t pt-3 flex flex-col sm:flex-row gap-2">
                         {isPending && (
                           <>
                             <Button
-                              size="sm"
-                              className="bg-green-600 hover:bg-green-700"
+                              size="lg"
+                              className="bg-green-600 hover:bg-green-700 h-12 text-sm sm:h-9 sm:text-xs"
                               onClick={() => updateStatus(order.id, 'ACCEPTED_MERCHANT')}
                               disabled={isUpdating}
                             >
-                              <CheckCircle className="h-4 w-4 mr-1" />
+                              <CheckCircle className="h-5 w-5 sm:h-4 sm:w-4 mr-1.5" />
                               {isUpdating ? 'Memproses...' : 'Terima Pesanan'}
                             </Button>
                             <Button
-                              size="sm"
+                              size="lg"
                               variant="destructive"
+                              className="h-12 text-sm sm:h-9 sm:text-xs"
                               onClick={() => updateStatus(order.id, 'CANCELLED')}
                               disabled={isUpdating}
                             >
-                              <XCircle className="h-4 w-4 mr-1" />
+                              <XCircle className="h-5 w-5 sm:h-4 sm:w-4 mr-1.5" />
                               Tolak
                             </Button>
                           </>
                         )}
                         {isAccepted && (
                           <Button
-                            size="sm"
-                            className="bg-blue-600 hover:bg-blue-700"
+                            size="lg"
+                            className="bg-blue-600 hover:bg-blue-700 h-12 text-sm sm:h-9 sm:text-xs"
                             onClick={() => updateStatus(order.id, 'PREPARING')}
                             disabled={isUpdating}
                           >
-                            <ChefHat className="h-4 w-4 mr-1" />
+                            <ChefHat className="h-5 w-5 sm:h-4 sm:w-4 mr-1.5" />
                             {isUpdating ? 'Memproses...' : 'Mulai Persiapan'}
                           </Button>
                         )}
                         {isPreparing && (
                           <Button
-                            size="sm"
-                            className="bg-emerald-600 hover:bg-emerald-700"
+                            size="lg"
+                            className="bg-emerald-600 hover:bg-emerald-700 h-12 text-sm sm:h-9 sm:text-xs"
                             onClick={() => updateStatus(order.id, 'READY')}
                             disabled={isUpdating}
                           >
-                            <PackageCheck className="h-4 w-4 mr-1" />
+                            <PackageCheck className="h-5 w-5 sm:h-4 sm:w-4 mr-1.5" />
                             {isUpdating ? 'Memproses...' : 'Pesanan Siap'}
                           </Button>
                         )}

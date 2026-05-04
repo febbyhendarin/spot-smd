@@ -487,12 +487,12 @@ export function MerchantSettings() {
         </CardContent>
       </Card>
 
-      {/* Save Button */}
-      <div className="flex justify-end">
+      {/* Save Button - sticky on mobile for easy access */}
+      <div className="sticky bottom-16 sm:bottom-0 z-10 bg-gray-50 pt-4 pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 border-t sm:border-t-0 border-gray-100 sm:bg-transparent flex justify-end">
         <Button
           onClick={handleSave}
           disabled={saving || !hasChanges() || !name.trim()}
-          className="min-w-32"
+          className="min-w-[120px] sm:min-w-32 h-11 sm:h-10"
         >
           {saving ? (
             <>

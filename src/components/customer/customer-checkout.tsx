@@ -291,13 +291,13 @@ export function CustomerCheckout() {
   const isDefaultComplete = hasDefaultAddress && hasDefaultCoords;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-4 pb-32">
+    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 pb-32">
       {/* Header */}
-      <div className="flex items-center gap-3 mb-6">
-        <Button variant="ghost" size="icon" onClick={() => navigate('customer-cart')}>
+      <div className="flex items-center gap-3 mb-4 sm:mb-6">
+        <Button variant="ghost" size="icon" className="min-h-11 min-w-11" onClick={() => navigate('customer-cart')}>
           <ArrowLeft className="h-5 w-5" />
         </Button>
-        <h1 className="text-xl font-bold">Checkout</h1>
+        <h1 className="text-lg sm:text-xl font-bold">Checkout</h1>
       </div>
 
       <div className="space-y-4">
@@ -408,7 +408,7 @@ export function CustomerCheckout() {
               <div className="mt-3 flex gap-2">
                 <Button
                   variant="outline"
-                  className="flex-1 gap-2 h-10 text-sm"
+                  className="flex-1 gap-2 h-11 sm:h-10 text-sm"
                   onClick={() => setMapPickerOpen(true)}
                 >
                   <MapPin className="h-4 w-4 text-blue-600" />
@@ -575,7 +575,7 @@ export function CustomerCheckout() {
       </div>
 
       {/* Submit Button */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40">
+      <div className="fixed bottom-0 left-0 right-0 p-3 sm:p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40 pb-safe">
         <div className="max-w-4xl mx-auto">
           <Button
             className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-base gap-2"

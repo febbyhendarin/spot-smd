@@ -307,7 +307,7 @@ export function DeliveryMap({
   };
 
   return (
-    <div className="relative w-full h-64 md:h-80 rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+    <div className="relative w-full h-52 sm:h-64 md:h-80 rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
       {/* Map container */}
       <div ref={mapContainerRef} className="absolute inset-0" />
 

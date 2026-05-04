@@ -183,3 +183,20 @@
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
+
+/* Safe area utilities for iOS devices */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.bottom-safe {
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Ensure full height on mobile browsers */
+html, body {
+  height: -webkit-fill-available;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -107,15 +107,15 @@ export function CustomerHome() {
   const displayCity = customerZoneCityName || profile?.zoneCity?.name;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5 sm:space-y-6">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-500 rounded-2xl p-6 text-white relative overflow-hidden">
+      <div className="bg-gradient-to-r from-blue-600 to-blue-500 rounded-2xl p-4 sm:p-6 text-white relative overflow-hidden">
         {/* Decorative circles */}
         <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-white/10 blur-xl" />
         <div className="absolute bottom-2 right-16 w-20 h-20 rounded-full bg-blue-400/20 blur-lg" />
 
         <div className="relative z-10">
-          <h1 className="text-2xl font-bold">Selamat Datang, {user?.name?.split(' ')[0] || 'User'}! 👋</h1>
+          <h1 className="text-xl sm:text-2xl font-bold">Selamat Datang, {user?.name?.split(' ')[0] || 'User'}! 👋</h1>
           {displayCity ? (
             <button
               className="mt-2 flex items-center gap-1.5 text-blue-100 hover:text-white transition-colors"
@@ -129,7 +129,7 @@ export function CustomerHome() {
             <p className="mt-2 text-blue-100">Pilih kota Anda untuk melihat restoran terdekat</p>
           )}
           <Button
-            className="mt-4 bg-white text-blue-600 hover:bg-blue-50 gap-2 shadow-md"
+            className="mt-3 sm:mt-4 bg-white text-blue-600 hover:bg-blue-50 gap-2 shadow-md min-h-11 sm:min-h-0"
             onClick={() => navigate('customer-search')}
           >
             <Search className="h-4 w-4" />
@@ -142,11 +142,11 @@ export function CustomerHome() {
       {!loading && activeOrders.length > 0 && (
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-lg font-bold flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
               <Truck className="h-5 w-5 text-blue-600" />
               Pesanan Aktif
             </h2>
-            <Button variant="ghost" size="sm" className="text-blue-600 text-sm" onClick={() => navigate('customer-order-history')}>
+            <Button variant="ghost" size="sm" className="text-blue-600 text-sm min-h-9" onClick={() => navigate('customer-order-history')}>
               Lihat Semua
             </Button>
           </div>
@@ -154,13 +154,13 @@ export function CustomerHome() {
             {activeOrders.map((order) => (
               <Card
                 key={order.id}
-                className="hover:shadow-md transition-shadow cursor-pointer border-blue-200 bg-gradient-to-r from-blue-50/50 to-white"
+                className="hover:shadow-md transition-shadow cursor-pointer border-blue-200 bg-gradient-to-r from-blue-50/50 to-white active:scale-[0.99] transition-transform"
                 onClick={() => {
                   setSelectedOrderId(order.id);
                   navigate('customer-order-tracking');
                 }}
               >
-                <CardContent className="p-4">
+                <CardContent className="p-3 sm:p-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0">
                       {getActiveOrderIcon(order.status)}
@@ -185,10 +185,10 @@ export function CustomerHome() {
       {/* Quick Access: Pesanan Saya */}
       {!loading && activeOrders.length === 0 && (
         <button
-          className="w-full flex items-center gap-3 p-4 bg-white rounded-xl border hover:border-blue-300 hover:shadow-sm transition-all"
+          className="w-full flex items-center gap-3 p-3 sm:p-4 bg-white rounded-xl border hover:border-blue-300 hover:shadow-sm transition-all min-h-[56px] active:scale-[0.99]"
           onClick={() => navigate('customer-order-history')}
         >
-          <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
             <Clock className="h-5 w-5 text-blue-600" />
           </div>
           <div className="flex-1 text-left">
@@ -254,19 +254,19 @@ export function CustomerHome() {
 
       {/* Popular Categories */}
       <div>
-        <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
+        <h2 className="text-base sm:text-lg font-bold mb-3 flex items-center gap-2">
           <Utensils className="h-5 w-5 text-blue-600" />
           Kategori Populer
         </h2>
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.name}
-              className="flex flex-col items-center gap-2 p-3 rounded-xl bg-white border hover:border-blue-300 hover:shadow-sm transition-all active:scale-95"
+              className="flex flex-col items-center gap-1.5 p-2 sm:p-3 rounded-xl bg-white border hover:border-blue-300 hover:shadow-sm transition-all active:scale-95 min-h-[72px] sm:min-h-0"
               onClick={() => handleCategoryClick(cat.name)}
             >
-              <span className="text-3xl">{cat.emoji}</span>
-              <span className="text-xs font-medium text-gray-700 text-center leading-tight">{cat.name}</span>
+              <span className="text-2xl sm:text-3xl">{cat.emoji}</span>
+              <span className="text-[11px] sm:text-xs font-medium text-gray-700 text-center leading-tight">{cat.name}</span>
             </button>
           ))}
         </div>
@@ -275,11 +275,11 @@ export function CustomerHome() {
       {/* Nearby Merchants */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-bold">
+          <h2 className="text-base sm:text-lg font-bold">
             {displayCity ? `Restoran di ${displayCity}` : 'Restoran Terdekat'}
           </h2>
           {!displayCity && (
-            <Button variant="ghost" size="sm" className="text-blue-600 text-sm" onClick={() => navigate('customer-profile')}>
+            <Button variant="ghost" size="sm" className="text-blue-600 text-sm min-h-9" onClick={() => navigate('customer-profile')}>
               Pilih Kota
             </Button>
           )}
@@ -307,13 +307,13 @@ export function CustomerHome() {
             {merchants.map((merchant) => (
               <Card
                 key={merchant.id}
-                className="hover:shadow-md transition-shadow cursor-pointer overflow-hidden"
+                className="hover:shadow-md transition-shadow cursor-pointer overflow-hidden active:scale-[0.99] transition-transform"
                 onClick={() => handleMerchantClick(merchant)}
               >
-                <CardContent className="p-4">
-                  <div className="flex gap-4">
+                <CardContent className="p-3 sm:p-4">
+                  <div className="flex gap-3 sm:gap-4">
                     {/* Image placeholder */}
-                    <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center flex-shrink-0">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center flex-shrink-0">
                       <span className="text-3xl">🍽️</span>
                     </div>
                     <div className="flex-1 min-w-0">

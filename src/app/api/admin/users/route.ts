@@ -26,12 +26,31 @@ export async function GET(request: NextRequest) {
       where.role = role;
     }
 
-    if (search) {
+    // Filter by zone city (kota)
+    const zoneCityId = searchParams.get('zoneCityId');
+    if (zoneCityId) {
       where.OR = [
+        { customer: { zoneCityId } },
+        { merchant: { zoneCityId } },
+        { driver: { zoneCityId } },
+      ];
+    }
+
+    if (search) {
+      const searchOr = [
         { name: { contains: search } },
         { email: { contains: search } },
         { phone: { contains: search } },
       ];
+      if (where.OR) {
+        // Merge with existing OR (zoneCityId filter)
+        where.OR = [
+          ...searchOr.map(s => ({ ...s })),
+          ...(Array.isArray(where.OR) ? where.OR.map(o => ({ ...o })) : [where.OR]),
+        ];
+      } else {
+        where.OR = searchOr;
+      }
     }
 
     if (isActive !== null && isActive !== undefined && isActive !== '') {

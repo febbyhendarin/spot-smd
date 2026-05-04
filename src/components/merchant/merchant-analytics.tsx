@@ -143,12 +143,12 @@ export function MerchantAnalytics() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Analitik</h1>
 
-      {/* Summary Cards */}
+      {/* Summary Cards - 2-col on mobile */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="border-l-4 border-l-blue-500">
-          <CardContent className="p-5">
+          <CardContent className="p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-lg bg-blue-50 flex items-center justify-center">
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-blue-50 flex items-center justify-center">
                 <DollarSign className="h-5 w-5 text-blue-600" />
               </div>
               <div>
@@ -161,9 +161,9 @@ export function MerchantAnalytics() {
         </Card>
 
         <Card className="border-l-4 border-l-emerald-500">
-          <CardContent className="p-5">
+          <CardContent className="p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-lg bg-emerald-50 flex items-center justify-center">
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-emerald-50 flex items-center justify-center">
                 <TrendingUp className="h-5 w-5 text-emerald-600" />
               </div>
               <div>
@@ -176,9 +176,9 @@ export function MerchantAnalytics() {
         </Card>
 
         <Card className="border-l-4 border-l-amber-500">
-          <CardContent className="p-5">
+          <CardContent className="p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-lg bg-amber-50 flex items-center justify-center">
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-amber-50 flex items-center justify-center">
                 <ShoppingBag className="h-5 w-5 text-amber-600" />
               </div>
               <div>
@@ -279,40 +279,58 @@ export function MerchantAnalytics() {
           {topItems.length === 0 || topItems.every((i) => i.totalSold === 0) ? (
             <p className="text-center text-sm text-muted-foreground py-8">Belum ada data penjualan menu</p>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="w-12">#</TableHead>
-                    <TableHead>Nama Menu</TableHead>
-                    <TableHead className="text-right">Harga</TableHead>
-                    <TableHead className="text-right">Terjual</TableHead>
-                    <TableHead className="text-right">Pendapatan</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {topItems.filter((i) => i.totalSold > 0).map((item, idx) => (
-                    <TableRow key={item.id}>
-                      <TableCell>
-                        <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-blue-300'}`}>
-                          {idx + 1}
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-medium">{item.name}</TableCell>
-                      <TableCell className="text-right">{formatRp(item.price)}</TableCell>
-                      <TableCell className="text-right">
-                        <Badge variant="outline" className="font-mono">
-                          {item.totalSold}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-right font-medium text-blue-600">
-                        {formatRp(item.price * item.totalSold)}
-                      </TableCell>
+            <>
+              {/* Mobile card view */}
+              <div className="sm:hidden space-y-3">
+                {topItems.filter((i) => i.totalSold > 0).map((item, idx) => (
+                  <div key={item.id} className="flex items-center gap-3 p-3 rounded-lg border">
+                    <div className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-blue-300'}`}>
+                      {idx + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-sm truncate">{item.name}</p>
+                      <p className="text-xs text-muted-foreground">{formatRp(item.price)} × {item.totalSold}</p>
+                    </div>
+                    <p className="font-semibold text-sm text-blue-600 shrink-0">{formatRp(item.price * item.totalSold)}</p>
+                  </div>
+                ))}
+              </div>
+              {/* Desktop table view */}
+              <div className="hidden sm:block overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-12">#</TableHead>
+                      <TableHead>Nama Menu</TableHead>
+                      <TableHead className="text-right">Harga</TableHead>
+                      <TableHead className="text-right">Terjual</TableHead>
+                      <TableHead className="text-right">Pendapatan</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                  </TableHeader>
+                  <TableBody>
+                    {topItems.filter((i) => i.totalSold > 0).map((item, idx) => (
+                      <TableRow key={item.id}>
+                        <TableCell>
+                          <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${idx === 0 ? 'bg-amber-500' : idx === 1 ? 'bg-gray-400' : idx === 2 ? 'bg-amber-700' : 'bg-blue-300'}`}>
+                            {idx + 1}
+                          </div>
+                        </TableCell>
+                        <TableCell className="font-medium">{item.name}</TableCell>
+                        <TableCell className="text-right">{formatRp(item.price)}</TableCell>
+                        <TableCell className="text-right">
+                          <Badge variant="outline" className="font-mono">
+                            {item.totalSold}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right font-medium text-blue-600">
+                          {formatRp(item.price * item.totalSold)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

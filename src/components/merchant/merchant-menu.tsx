@@ -264,18 +264,18 @@ export function MerchantMenu() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Kelola Menu</h1>
-        <Button onClick={activeTab === 'categories' ? openAddCategory : openAddItem} size="sm">
-          <Plus className="h-4 w-4 mr-1" />
-          {activeTab === 'categories' ? 'Tambah Kategori' : 'Tambah Menu'}
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-xl sm:text-2xl font-bold">Kelola Menu</h1>
+        <Button onClick={activeTab === 'categories' ? openAddCategory : openAddItem} size="default" className="sm:size-sm h-10 min-w-[44px]">
+          <Plus className="h-4 w-4 sm:mr-1" />
+          <span className="hidden sm:inline">{activeTab === 'categories' ? 'Tambah Kategori' : 'Tambah Menu'}</span>
         </Button>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full max-w-md grid-cols-2">
-          <TabsTrigger value="categories">Kategori ({menuData?.categories.length || 0})</TabsTrigger>
-          <TabsTrigger value="items">Menu Items ({allItems.length})</TabsTrigger>
+        <TabsList className="grid w-full max-w-md grid-cols-2 h-11">
+          <TabsTrigger value="categories" className="text-xs sm:text-sm">Kategori ({menuData?.categories.length || 0})</TabsTrigger>
+          <TabsTrigger value="items" className="text-xs sm:text-sm">Menu Items ({allItems.length})</TabsTrigger>
         </TabsList>
 
         {/* Categories Tab */}
@@ -295,7 +295,7 @@ export function MerchantMenu() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {menuData.categories.map((cat) => (
                 <Card key={cat.id} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4">
+                  <CardContent className="p-3 sm:p-4">
                     <div className="flex items-start justify-between">
                       <div>
                         <h3 className="font-semibold">{cat.name}</h3>
@@ -305,7 +305,7 @@ export function MerchantMenu() {
                       </div>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <Button variant="ghost" size="icon" className="h-9 w-9 min-h-[36px] min-w-[36px]">
                             <MoreVertical className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
@@ -353,7 +353,7 @@ export function MerchantMenu() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Cari menu..."
-                className="pl-9"
+                className="pl-9 h-11"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -407,7 +407,7 @@ export function MerchantMenu() {
                       </div>
                     )}
                   </div>
-                  <CardContent className="p-4">
+                  <CardContent className="p-3 sm:p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="font-semibold text-sm truncate">{item.name}</h3>
@@ -429,8 +429,8 @@ export function MerchantMenu() {
                         />
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-7 w-7">
-                              <MoreVertical className="h-3 w-3" />
+                            <Button variant="ghost" size="icon" className="h-9 w-9 min-h-[36px] min-w-[36px]">
+                              <MoreVertical className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">

@@ -71,7 +71,7 @@ export function CustomerMerchantDetail() {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto space-y-4">
-        <div className="flex items-center gap-3 px-4 pt-4">
+        <div className="flex items-center gap-3 px-3 sm:px-4 pt-4">
           <Skeleton className="h-10 w-10 rounded-full" />
           <Skeleton className="h-8 w-48" />
         </div>
@@ -110,7 +110,7 @@ export function CustomerMerchantDetail() {
         >
           <ArrowLeft className="h-5 w-5" />
         </Button>
-        <div className="absolute -bottom-6 left-4 right-4">
+        <div className="absolute -bottom-6 left-3 sm:left-4 right-3 sm:right-4">
           <Card className="shadow-lg">
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
@@ -137,7 +137,7 @@ export function CustomerMerchantDetail() {
       </div>
 
       {/* Content */}
-      <div className="px-4 pt-16 pb-24">
+      <div className="px-3 sm:px-4 pt-16 pb-24">
         <Tabs defaultValue="menu">
           <TabsList className="w-full grid grid-cols-2">
             <TabsTrigger value="menu" className="gap-1.5">
@@ -190,18 +190,18 @@ export function CustomerMerchantDetail() {
                                       <Button
                                         size="icon"
                                         variant="outline"
-                                        className="h-8 w-8 rounded-full border-blue-300 text-blue-600 hover:bg-blue-50"
+                                        className="h-9 w-9 sm:h-8 sm:w-8 rounded-full border-blue-300 text-blue-600 hover:bg-blue-50"
                                         onClick={() => handleAddToCart(item)}
                                         disabled={!merchant.isOpen}
                                       >
                                         <Plus className="h-4 w-4" />
                                       </Button>
                                     ) : (
-                                      <div className="flex items-center gap-1.5">
+                                      <div className="flex items-center gap-2">
                                         <Button
                                           size="icon"
                                           variant="outline"
-                                          className="h-8 w-8 rounded-full"
+                                          className="h-9 w-9 sm:h-8 sm:w-8 rounded-full"
                                           onClick={() => updateQuantity(item.id, cartItem.quantity - 1)}
                                         >
                                           <Minus className="h-3 w-3" />
@@ -210,7 +210,7 @@ export function CustomerMerchantDetail() {
                                         <Button
                                           size="icon"
                                           variant="outline"
-                                          className="h-8 w-8 rounded-full border-blue-300 text-blue-600 hover:bg-blue-50"
+                                          className="h-9 w-9 sm:h-8 sm:w-8 rounded-full border-blue-300 text-blue-600 hover:bg-blue-50"
                                           onClick={() => handleAddToCart(item)}
                                         >
                                           <Plus className="h-3 w-3" />
@@ -267,7 +267,7 @@ export function CustomerMerchantDetail() {
 
       {/* Floating Cart Button */}
       {hasCartItems && (
-        <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40">
+        <div className="fixed bottom-0 left-0 right-0 p-3 sm:p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40 pb-safe">
           <div className="max-w-4xl mx-auto">
             <Button
               className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl gap-3"

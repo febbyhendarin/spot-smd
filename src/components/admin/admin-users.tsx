@@ -10,7 +10,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, Users, Store, Bike, Eye, Ban, CheckCircle, ChevronLeft, ChevronRight, RefreshCw, MapPin } from 'lucide-react';
+import { Search, Users, Store, Bike, Eye, Ban, CheckCircle, ChevronLeft, ChevronRight, RefreshCw, MapPin, Filter } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 
 interface ZoneCityInfo {
@@ -44,6 +45,11 @@ const ROLES: { value: string; label: string }[] = [
   { value: 'DRIVER', label: 'Driver' },
 ];
 
+interface ZoneOption {
+  id: string;
+  name: string;
+}
+
 const ITEMS_PER_PAGE = 10;
 
 export function AdminUsers() {
@@ -56,6 +62,8 @@ export function AdminUsers() {
   const [page, setPage] = useState(1);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [stats, setStats] = useState<{ customers: number; merchants: number; drivers: number; total: number } | null>(null);
+  const [zones, setZones] = useState<ZoneOption[]>([]);
+  const [zoneFilter, setZoneFilter] = useState('');
 
   const fetchUsers = useCallback(async () => {
     try {
@@ -63,6 +71,7 @@ export function AdminUsers() {
       let query = `/admin/users?page=${page}&limit=${ITEMS_PER_PAGE}`;
       if (role) query += `&role=${role}`;
       if (search) query += `&search=${encodeURIComponent(search)}`;
+      if (zoneFilter) query += `&zoneCityId=${zoneFilter}`;
       const result = await api.get<UsersResponse>(query);
       setUsers(result.users);
       setTotal(result.pagination.total);
@@ -71,7 +80,16 @@ export function AdminUsers() {
     } finally {
       setLoading(false);
     }
-  }, [page, role, search]);
+  }, [page, role, search, zoneFilter]);
+
+  const fetchZones = useCallback(async () => {
+    try {
+      const result = await api.get<ZoneOption[]>('/zones');
+      setZones(result);
+    } catch {
+      // silently fail
+    }
+  }, []);
 
   const fetchStats = useCallback(async () => {
     try {
@@ -95,6 +113,10 @@ export function AdminUsers() {
   useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
+
+  useEffect(() => {
+    fetchZones();
+  }, [fetchZones]);
 
   useEffect(() => {
     fetchStats();
@@ -208,6 +230,19 @@ export function AdminUsers() {
               </div>
               <Button type="submit" size="sm">Cari</Button>
             </form>
+            {/* Kota Filter */}
+            <Select value={zoneFilter} onValueChange={(v) => { setZoneFilter(v === '__all__' ? '' : v); setPage(1); }}>
+              <SelectTrigger className="w-[160px] h-9">
+                <Filter className="h-3.5 w-3.5 mr-1 text-muted-foreground" />
+                <SelectValue placeholder="Semua Kota" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="__all__">Semua Kota</SelectItem>
+                {zones.map(z => (
+                  <SelectItem key={z.id} value={z.id}>{z.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </CardContent>
       </Card>

@@ -170,20 +170,20 @@ export function DriverOrders() {
   }
 
   return (
-    <div className="space-y-4 max-w-3xl mx-auto">
+    <div className="space-y-3 sm:space-y-4 max-w-3xl mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShoppingBag className="w-5 h-5 text-blue-600" />
-          <h1 className="text-xl font-bold text-gray-900">Pesanan Masuk</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-gray-900">Pesanan Masuk</h1>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 text-sm text-green-600">
-            <Wifi className="w-4 h-4" />
-            <span className="font-medium">Online</span>
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-green-600">
+            <Wifi className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span className="font-medium hidden sm:inline">Online</span>
           </div>
-          <Badge variant="secondary" className="bg-blue-100 text-blue-700">
-            {orders.length} pesanan
+          <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-xs">
+            {orders.length}
           </Badge>
         </div>
       </div>
@@ -227,21 +227,21 @@ export function DriverOrders() {
             const estimatedEarning = Math.round(order.deliveryFee * 0.8); // driver gets 80% of delivery fee
 
             return (
-              <Card key={order.id} className="overflow-hidden border hover:shadow-md transition-shadow">
+              <Card key={order.id} className="overflow-hidden border hover:shadow-md transition-shadow active:shadow-sm">
                 {/* Order Header */}
-                <div className="bg-gradient-to-r from-blue-50 to-white px-4 py-3 border-b">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-blue-700 text-sm">{order.orderNumber}</span>
-                      <Badge className={statusInfo.color}>{statusInfo.label}</Badge>
+                <div className="bg-gradient-to-r from-blue-50 to-white px-3 sm:px-4 py-2.5 sm:py-3 border-b">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                      <span className="font-bold text-blue-700 text-xs sm:text-sm">{order.orderNumber}</span>
+                      <Badge className={`${statusInfo.color} text-[10px] sm:text-xs`}>{statusInfo.label}</Badge>
                     </div>
-                    <span className="text-sm font-bold text-green-600">
+                    <span className="text-xs sm:text-sm font-bold text-green-600 shrink-0">
                       ~{formatCurrency(estimatedEarning)}
                     </span>
                   </div>
                 </div>
 
-                <CardContent className="p-4 space-y-3">
+                <CardContent className="p-3 sm:p-4 space-y-2.5 sm:space-y-3">
                   {/* Pickup */}
                   <div className="flex gap-3">
                     <div className="mt-0.5">
@@ -337,29 +337,29 @@ export function DriverOrders() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex gap-3 pt-1">
+                  <div className="flex gap-2 sm:gap-3 pt-1">
                     <Button
                       variant="destructive"
-                      className="flex-1"
+                      className="flex-1 min-h-[44px] sm:min-h-0 text-sm sm:text-base"
                       onClick={() => handleReject(order.id)}
                       disabled={rejecting === order.id || accepting === order.id}
                     >
                       {rejecting === order.id ? (
-                        <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                        <RefreshCw className="w-4 h-4 mr-1.5 sm:mr-2 animate-spin" />
                       ) : (
-                        <XCircle className="w-4 h-4 mr-2" />
+                        <XCircle className="w-4 h-4 mr-1.5 sm:mr-2" />
                       )}
                       Tolak
                     </Button>
                     <Button
-                      className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                      className="flex-1 min-h-[44px] sm:min-h-0 bg-green-600 hover:bg-green-700 text-white text-sm sm:text-base"
                       onClick={() => handleAccept(order.id)}
                       disabled={accepting === order.id || rejecting === order.id || hasActiveOrder}
                     >
                       {accepting === order.id ? (
-                        <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                        <RefreshCw className="w-4 h-4 mr-1.5 sm:mr-2 animate-spin" />
                       ) : (
-                        <CheckCircle className="w-4 h-4 mr-2" />
+                        <CheckCircle className="w-4 h-4 mr-1.5 sm:mr-2" />
                       )}
                       {hasActiveOrder ? 'Pesanan Aktif' : order.status === 'READY' ? 'Ambil Pesanan' : 'Terima'}
                     </Button>

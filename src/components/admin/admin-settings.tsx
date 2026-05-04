@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Settings, Save, RefreshCw, Eye, Smartphone, Building2, Image as ImageIcon, MessageCircle, Globe } from 'lucide-react';
+import { Settings, Save, RefreshCw, Eye, Smartphone, Building2, Image as ImageIcon, MessageCircle, Globe, Upload, X, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface SettingsMap {
@@ -29,6 +29,47 @@ export function AdminSettings() {
   const [companyName, setCompanyName] = useState('');
   const [logo, setLogo] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
+  const [logoUploading, setLogoUploading] = useState(false);
+
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { toast.error('File harus berupa gambar'); return; }
+    if (file.size > 500 * 1024) { toast.error('Ukuran file maks 500KB'); return; }
+
+    setLogoUploading(true);
+    try {
+      const compressed = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX = 200;
+            let w = img.width, h = img.height;
+            if (w > MAX || h > MAX) {
+              if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+              else { w = Math.round(w * MAX / h); h = MAX; }
+            }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d')!.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.onerror = reject;
+          img.src = reader.result as string;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      setLogo(compressed);
+      toast.success('Logo berhasil diupload');
+    } catch {
+      toast.error('Gagal mengupload logo');
+    } finally {
+      setLogoUploading(false);
+      e.target.value = '';
+    }
+  };
 
   const fetchSettings = useCallback(async () => {
     try {
@@ -187,18 +228,33 @@ export function AdminSettings() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="logo-url">URL Logo</Label>
-                <div className="relative mt-1">
-                  <ImageIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="logo-url"
-                    placeholder="https://example.com/logo.png"
-                    value={logo}
-                    onChange={e => setLogo(e.target.value)}
-                    className="pl-9"
-                  />
+                <Label>Upload Logo</Label>
+                <div className="mt-2 flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden bg-gray-50 flex-shrink-0">
+                    {logo ? (
+                      <img src={logo} alt="Logo" className="w-full h-full object-contain p-1" />
+                    ) : (
+                      <ImageIcon className="h-6 w-6 text-gray-300" />
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="cursor-pointer">
+                      <input type="file" accept="image/*" className="hidden" onChange={handleLogoUpload} disabled={logoUploading} />
+                      <Button type="button" variant="outline" size="sm" asChild>
+                        <span>
+                          {logoUploading ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : <Upload className="h-3.5 w-3.5 mr-1.5" />}
+                          {logo ? 'Ganti Logo' : 'Upload Logo'}
+                        </span>
+                      </Button>
+                    </label>
+                    {logo && (
+                      <Button type="button" variant="ghost" size="sm" className="text-red-500 h-7 text-xs" onClick={() => setLogo('')}>
+                        <X className="h-3 w-3 mr-1" /> Hapus
+                      </Button>
+                    )}
+                  </div>
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">URL gambar logo yang digunakan di header dan halaman login</p>
+                <p className="text-xs text-muted-foreground mt-2">Logo akan di-resize otomatis (max 200px, JPEG). Maks 500KB.</p>
               </div>
             </CardContent>
           </Card>
