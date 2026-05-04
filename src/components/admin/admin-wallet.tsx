@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { api } from '@/lib/api';
-import { formatCurrency, formatDate } from '@/lib/utils';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { formatCurrency, formatDate, formatDateShort } from '@/lib/utils';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -56,6 +56,11 @@ import {
   Car,
   History,
   Filter,
+  BarChart3,
+  Calendar,
+  CreditCard,
+  Layers,
+  Trophy,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -232,9 +237,59 @@ function WalletRow({ wallet, onAdjust, onViewTransactions }: {
   );
 }
 
+interface WalletReportData {
+  overview: {
+    totalMerchantBalance: number;
+    totalDriverBalance: number;
+    totalAllBalance: number;
+    totalWallets: number;
+    merchantWallets: number;
+    driverWallets: number;
+  };
+  periodStats: {
+    totalIncome: number;
+    totalExpense: number;
+    netFlow: number;
+    totalTransactions: number;
+    adminActions: number;
+  };
+  dailyFlow: { date: string; income: number; expense: number; net: number }[];
+  typeBreakdown: { type: string; count: number; totalAmount: number }[];
+  topWallets: {
+    walletId: string;
+    userId: string;
+    name: string;
+    role: string;
+    balance: number;
+    merchantName: string | null;
+    vehicleType: string | null;
+    vehiclePlate: string | null;
+  }[];
+}
+
+const REPORT_TYPE_LABELS: Record<string, string> = {
+  DELIVERY_FEE: 'Ongkir',
+  DRIVER_FEE: 'Fee Platform (Driver)',
+  ORDER_PAYMENT: 'Pembayaran Pesanan',
+  MERCHANT_FEE: 'Fee Platform (Merchant)',
+  ADMIN_TOPUP: 'Top Up Admin',
+  ADMIN_DEDUCT: 'Potongan Admin',
+  TOPUP: 'Top Up',
+  PAYMENT: 'Pembayaran',
+  REFUND: 'Refund',
+  WITHDRAWAL: 'Tarik Dana',
+  COMMISSION: 'Komisi',
+};
+
+const TYPE_COLORS = [
+  'bg-emerald-500', 'bg-purple-500', 'bg-amber-500', 'bg-rose-500',
+  'bg-sky-500', 'bg-indigo-500', 'bg-teal-500', 'bg-orange-500',
+  'bg-pink-500', 'bg-lime-500', 'bg-cyan-500',
+];
+
 export function AdminWallets() {
   // Main section
-  const [mainSection, setMainSection] = useState<'dompet' | 'riwayat'>('dompet');
+  const [mainSection, setMainSection] = useState<'dompet' | 'riwayat' | 'laporan'>('dompet');
 
   // === DOMPET SECTION STATE ===
   const [activeTab, setActiveTab] = useState('merchant');
@@ -285,6 +340,23 @@ export function AdminWallets() {
   const [rSearchInput, setRSearchInput] = useState('');
   const [rSearch, setRSearch] = useState('');
   const [rTypeFilter, setRTypeFilter] = useState('');
+
+  // === LAPORAN SECTION STATE ===
+  const [reportData, setReportData] = useState<WalletReportData | null>(null);
+  const [reportLoading, setReportLoading] = useState(true);
+  const [reportPeriod, setReportPeriod] = useState(7);
+
+  const fetchReport = useCallback(async () => {
+    setReportLoading(true);
+    try {
+      const res = await api.get<WalletReportData>(`/admin/wallets/report?period=${reportPeriod}`);
+      setReportData(res);
+    } catch {
+      toast.error('Gagal memuat laporan wallet');
+    } finally {
+      setReportLoading(false);
+    }
+  }, [reportPeriod]);
 
   // === FETCH WALLETS ===
   const fetchWallets = useCallback(async (role: string, page: number, searchStr: string) => {
@@ -350,6 +422,12 @@ export function AdminWallets() {
   useEffect(() => {
     fetchRiwayat();
   }, [fetchRiwayat]);
+
+  useEffect(() => {
+    if (mainSection === 'laporan') {
+      fetchReport();
+    }
+  }, [fetchReport, mainSection]);
 
   const handleRiwayatSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -439,24 +517,41 @@ export function AdminWallets() {
             Kelola saldo dompet merchant dan driver
           </p>
         </div>
-        <Button
-          variant={mainSection === 'riwayat' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => {
-            setMainSection(mainSection === 'dompet' ? 'riwayat' : 'dompet');
-            if (mainSection === 'dompet') {
-              fetchRiwayat();
-            } else {
+        <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
+          <Button
+            variant={mainSection === 'dompet' ? 'default' : 'ghost'}
+            size="sm"
+            className="text-xs h-8"
+            onClick={() => {
+              setMainSection('dompet');
               fetchAll();
-            }
-          }}
-        >
-          {mainSection === 'dompet' ? (
-            <><History className="h-4 w-4 mr-1" /> Riwayat Dompet</>
-          ) : (
-            <><Wallet className="h-4 w-4 mr-1" /> Kelola Saldo</>
-          )}
-        </Button>
+            }}
+          >
+            <Wallet className="h-3 w-3 mr-1" /> Kelola Saldo
+          </Button>
+          <Button
+            variant={mainSection === 'riwayat' ? 'default' : 'ghost'}
+            size="sm"
+            className="text-xs h-8"
+            onClick={() => {
+              setMainSection('riwayat');
+              fetchRiwayat();
+            }}
+          >
+            <History className="h-3 w-3 mr-1" /> Riwayat
+          </Button>
+          <Button
+            variant={mainSection === 'laporan' ? 'default' : 'ghost'}
+            size="sm"
+            className="text-xs h-8"
+            onClick={() => {
+              setMainSection('laporan');
+              fetchReport();
+            }}
+          >
+            <BarChart3 className="h-3 w-3 mr-1" /> Laporan
+          </Button>
+        </div>
       </div>
 
       {/* ==================== DOMPET SECTION ==================== */}
@@ -825,6 +920,302 @@ export function AdminWallets() {
               )}
             </TabsContent>
           </Tabs>
+        </>
+      )}
+
+      {/* ==================== LAPORAN SECTION ==================== */}
+      {mainSection === 'laporan' && (
+        <>
+          {/* Period selector */}
+          <div className="flex items-center justify-between flex-wrap gap-3">
+            <h2 className="text-lg font-semibold flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-blue-600" />
+              Laporan Dompet
+            </h2>
+            <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">
+              {([['1', 'Hari Ini'], ['7', '7 Hari'], ['30', '30 Hari']] as const).map(([val, label]) => (
+                <Button
+                  key={val}
+                  variant={reportPeriod === parseInt(val) ? 'default' : 'ghost'}
+                  size="sm"
+                  className="text-xs h-8"
+                  onClick={() => setReportPeriod(parseInt(val))}
+                >
+                  <Calendar className="h-3 w-3 mr-1" />
+                  {label}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          {reportLoading ? (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <Card key={i}><CardContent className="p-4"><Skeleton className="h-4 w-24 mb-2" /><Skeleton className="h-6 w-20" /></CardContent></Card>
+                ))}
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card><CardContent className="p-6"><Skeleton className="h-52 w-full" /></CardContent></Card>
+                <Card><CardContent className="p-6"><Skeleton className="h-52 w-full" /></CardContent></Card>
+              </div>
+            </div>
+          ) : reportData ? (
+            <>
+              {/* Overview Summary Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Card className="border-l-4 border-l-purple-500">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Saldo Merchant</p>
+                        <p className="text-lg font-bold text-purple-700">{formatCurrency(reportData.overview.totalMerchantBalance)}</p>
+                        <p className="text-[10px] text-muted-foreground mt-0.5">{reportData.overview.merchantWallets} dompet</p>
+                      </div>
+                      <div className="bg-purple-100 p-2.5 rounded-xl"><Store className="h-5 w-5 text-purple-600" /></div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="border-l-4 border-l-emerald-500">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Saldo Driver</p>
+                        <p className="text-lg font-bold text-emerald-700">{formatCurrency(reportData.overview.totalDriverBalance)}</p>
+                        <p className="text-[10px] text-muted-foreground mt-0.5">{reportData.overview.driverWallets} dompet</p>
+                      </div>
+                      <div className="bg-emerald-100 p-2.5 rounded-xl"><Bike className="h-5 w-5 text-emerald-600" /></div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="border-l-4 border-l-green-500">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Pemasukan ({reportPeriod} hari)</p>
+                        <p className="text-lg font-bold text-green-700">{formatCurrency(reportData.periodStats.totalIncome)}</p>
+                      </div>
+                      <div className="bg-green-100 p-2.5 rounded-xl"><TrendingUp className="h-5 w-5 text-green-600" /></div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="border-l-4 border-l-red-500">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Pengeluaran ({reportPeriod} hari)</p>
+                        <p className="text-lg font-bold text-red-700">{formatCurrency(reportData.periodStats.totalExpense)}</p>
+                      </div>
+                      <div className="bg-red-100 p-2.5 rounded-xl"><TrendingDown className="h-5 w-5 text-red-600" /></div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Period Stats Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Card className="border-l-4 border-l-blue-500">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <Wallet className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Total Saldo Keseluruhan</p>
+                        <p className="text-lg font-bold text-blue-700">{formatCurrency(reportData.overview.totalAllBalance)}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="border-l-4 border-l-amber-500">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+                        <CreditCard className="w-5 h-5 text-amber-600" />
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Transaksi ({reportPeriod} hari)</p>
+                        <p className="text-lg font-bold text-amber-700">{reportData.periodStats.totalTransactions}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="border-l-4 border-l-sky-500">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center">
+                        <Layers className="w-5 h-5 text-sky-600" />
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Aksi Admin ({reportPeriod} hari)</p>
+                        <p className="text-lg font-bold text-sky-700">{reportData.periodStats.adminActions}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Charts Row */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Daily Flow Chart */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Arus Kas Harian</CardTitle>
+                    <CardDescription>Pemasukan & pengeluaran {reportPeriod} hari terakhir</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-end gap-1 h-56">
+                      {reportData.dailyFlow.map((day) => {
+                        const maxVal = Math.max(
+                          ...reportData.dailyFlow.map((d) => Math.max(d.income, d.expense)),
+                          1
+                        );
+                        const incomeHeight = Math.max((day.income / maxVal) * 100, 2);
+                        const expenseHeight = Math.max((day.expense / maxVal) * 100, 2);
+                        return (
+                          <div key={day.date} className="flex-1 flex flex-col items-center gap-0.5">
+                            <span className="text-[9px] font-medium text-green-600">
+                              {day.income > 0 ? `${(day.income / 1000).toFixed(0)}k` : ''}
+                            </span>
+                            <div
+                              className="w-[45%] bg-green-400 rounded-t-sm transition-all duration-500 min-h-[2px] hover:bg-green-500 cursor-default"
+                              style={{ height: `${incomeHeight}%` }}
+                              title={`${formatDateShort(day.date)} Pemasukan: ${formatCurrency(day.income)}`}
+                            />
+                            <div
+                              className="w-[45%] bg-red-400 rounded-t-sm transition-all duration-500 min-h-[2px] hover:bg-red-500 cursor-default"
+                              style={{ height: `${expenseHeight}%` }}
+                              title={`${formatDateShort(day.date)} Pengeluaran: ${formatCurrency(day.expense)}`}
+                            />
+                            <span className="text-[9px] text-muted-foreground">{formatDateShort(day.date)}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="flex items-center gap-4 mt-3 justify-center">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-3 h-3 rounded-sm bg-green-400" />
+                        <span className="text-xs text-muted-foreground">Pemasukan</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-3 h-3 rounded-sm bg-red-400" />
+                        <span className="text-xs text-muted-foreground">Pengeluaran</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Type Breakdown */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Distribusi Tipe Transaksi</CardTitle>
+                    <CardDescription>Total nominal per tipe transaksi</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {reportData.typeBreakdown.length === 0 ? (
+                      <div className="text-center py-12">
+                        <Layers className="h-10 w-10 mx-auto text-muted-foreground/30 mb-2" />
+                        <p className="text-muted-foreground text-sm">Belum ada data</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {reportData.typeBreakdown.map((item, i) => {
+                          const maxAmount = Math.max(...reportData.typeBreakdown.map((t) => t.totalAmount), 1);
+                          return (
+                            <div key={item.type} className="space-y-1">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="flex items-center gap-2">
+                                  <div className={`w-2.5 h-2.5 rounded-sm ${TYPE_COLORS[i % TYPE_COLORS.length]}`} />
+                                  {REPORT_TYPE_LABELS[item.type] || item.type}
+                                </span>
+                                <span className="font-semibold text-xs">{formatCurrency(item.totalAmount)}</span>
+                              </div>
+                              <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                                <div
+                                  className={`h-full ${TYPE_COLORS[i % TYPE_COLORS.length]} rounded-full transition-all duration-500`}
+                                  style={{ width: `${(item.totalAmount / maxAmount) * 100}%` }}
+                                />
+                              </div>
+                              <p className="text-[10px] text-muted-foreground">{item.count} transaksi</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Top Wallets Table */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Trophy className="h-5 w-5 text-amber-500" />
+                    Top 10 Saldo Tertinggi
+                  </CardTitle>
+                  <CardDescription>Wallet dengan saldo terbesar</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {reportData.topWallets.length === 0 ? (
+                    <div className="text-center py-8">
+                      <Wallet className="h-10 w-10 mx-auto text-muted-foreground/30 mb-2" />
+                      <p className="text-muted-foreground text-sm">Belum ada data wallet</p>
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead className="w-8">#</TableHead>
+                            <TableHead>Nama</TableHead>
+                            <TableHead>Tipe</TableHead>
+                            <TableHead className="hidden md:table-cell">Detail</TableHead>
+                            <TableHead className="text-right">Saldo</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {reportData.topWallets.map((w, i) => (
+                            <TableRow key={w.walletId} className="hover:bg-gray-50">
+                              <TableCell>
+                                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                                  i === 0 ? 'bg-amber-100 text-amber-600' :
+                                  i === 1 ? 'bg-gray-200 text-gray-600' :
+                                  i === 2 ? 'bg-orange-100 text-orange-600' :
+                                  'bg-gray-100 text-gray-500'
+                                }`}>
+                                  {i + 1}
+                                </div>
+                              </TableCell>
+                              <TableCell className="text-sm font-medium">{w.name}</TableCell>
+                              <TableCell>
+                                <Badge variant={w.role === 'MERCHANT' ? 'default' : 'secondary'} className="text-[10px]">
+                                  {w.role === 'MERCHANT' ? 'Merchant' : 'Driver'}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="hidden md:table-cell text-xs text-muted-foreground">
+                                {w.merchantName || `${w.vehicleType || ''} ${w.vehiclePlate || ''}`.trim() || '-'}
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <span className={`font-bold text-sm ${w.balance >= 0 ? 'text-gray-900' : 'text-red-600'}`}>
+                                  {formatCurrency(w.balance)}
+                                </span>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </>
+          ) : (
+            <Card className="border-red-200 bg-red-50">
+              <CardContent className="p-6 text-center">
+                <p className="text-red-600">Gagal memuat data laporan</p>
+              </CardContent>
+            </Card>
+          )}
         </>
       )}
 
