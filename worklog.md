@@ -86,3 +86,24 @@ Stage Summary:
 - Merchant can pick pickup point visually on map
 - Both support: click map, drag marker, search address, GPS locate, auto reverse-geocode
 - Clean lint (0 errors)
+
+---
+Task ID: 5
+Agent: Main Orchestrator
+Task: Fix map not rendering/visible in MapPicker dialog
+
+Work Log:
+- Root cause: Leaflet inside shadcn Dialog had multiple issues: timing (dialog DOM not ready), z-index conflicts (overlay > tiles), flex-based sizing not resolving to pixels
+- Rewrote MapPicker to use a fullscreen fixed overlay (`z-[9999]`) instead of Dialog — eliminates all z-index and sizing conflicts
+- Map container now uses `absolute inset-0` inside a `flex-1 relative` parent with proper flex column layout
+- Added 100ms initialization delay to ensure DOM is painted before Leaflet reads container dimensions
+- Added loading state with spinner while map initializes
+- Custom blue SVG marker icon with proper iconAnchor for accurate pin placement
+- Search results as dropdown below search bar (not inside ScrollArea)
+- Improved GPS "Locate Me" with toast feedback and high-accuracy mode
+
+Stage Summary:
+- Map now renders fullscreen overlay — no dialog z-index conflicts
+- Map tiles, markers, and zoom controls all properly visible
+- Draggable markers work correctly
+- Clean lint (0 errors)
