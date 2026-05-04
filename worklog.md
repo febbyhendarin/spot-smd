@@ -265,3 +265,22 @@ Stage Summary:
 - Messages show sender name + role badge + colored avatar
 - Expandable participants panel with phone numbers
 - Clean lint (0 errors)
+
+---
+Task ID: 12
+Agent: Main Orchestrator
+Task: Limit driver to only accept 1 order at a time
+
+Work Log:
+- Added server-side validation in POST /api/driver/orders: checks for existing active order (status not DELIVERED/CANCELLED) with same driverId before accepting new order
+- Returns 400 error with Indonesian message: "Anda sedang mengantar pesanan lain. Selesaikan pesanan saat ini terlebih dahulu sebelum menerima pesanan baru."
+- Updated driver-orders.tsx UI: fetches driver's active orders via /orders?limit=100 to detect hasActiveOrder state
+- Added amber warning banner with AlertTriangle icon when driver has an active order, explaining the 1-order limit
+- Disabled accept button (shows "Pesanan Aktif" label) when hasActiveOrder is true
+- Reject button remains functional so driver can reject available orders even while busy
+
+Stage Summary:
+- Driver can only accept 1 order at a time (enforced server-side + UI)
+- Warning banner shown when driver already has an active delivery
+- Accept button disabled with "Pesanan Aktif" label when busy
+- Clean lint (0 errors)

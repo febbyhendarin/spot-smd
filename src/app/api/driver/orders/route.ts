@@ -114,6 +114,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Check if driver already has an active order (max 1 order at a time)
+    const activeOrder = await db.order.findFirst({
+      where: {
+        driverId: driver.id,
+        status: { notIn: ['DELIVERED', 'CANCELLED'] },
+      },
+    });
+    if (activeOrder) {
+      return NextResponse.json(
+        { error: 'Anda sedang mengantar pesanan lain. Selesaikan pesanan saat ini terlebih dahulu sebelum menerima pesanan baru.' },
+        { status: 400 }
+      );
+    }
+
     if (!['ACCEPTED_MERCHANT', 'PREPARING', 'READY'].includes(order.status)) {
       return NextResponse.json(
         { error: `Pesanan belum bisa diterima driver (status: ${order.status})` },

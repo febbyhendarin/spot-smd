@@ -22,6 +22,7 @@ import {
   Wifi,
   WifiOff,
   RefreshCw,
+  AlertTriangle,
 } from 'lucide-react';
 
 const formatCurrency = (amount: number) =>
@@ -64,6 +65,7 @@ export function DriverOrders() {
   const [loading, setLoading] = useState(true);
   const [accepting, setAccepting] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState<string | null>(null);
+  const [hasActiveOrder, setHasActiveOrder] = useState(false);
 
   const fetchProfile = useCallback(async () => {
     try {
@@ -80,8 +82,16 @@ export function DriverOrders() {
       return;
     }
     try {
-      const data = await api.get<DriverOrdersResponse>('/driver/orders');
-      setOrders(data.orders);
+      const [ordersRes, activeRes] = await Promise.all([
+        api.get<DriverOrdersResponse>('/driver/orders'),
+        api.get<{ orders: Order[] }>('/orders?limit=100'),
+      ]);
+      setOrders(ordersRes.orders);
+      // Check if driver already has an active assigned order
+      const myActiveOrders = (activeRes.orders || []).filter(
+        (o) => o.status !== 'DELIVERED' && o.status !== 'CANCELLED'
+      );
+      setHasActiveOrder(myActiveOrders.length > 0);
     } catch {
       // ignore - will retry on interval
     } finally {
@@ -182,6 +192,23 @@ export function DriverOrders() {
         <RefreshCw className="w-3 h-3 animate-spin" />
         <span>Auto-refresh setiap 3 detik</span>
       </div>
+
+      {/* Active Order Warning */}
+      {hasActiveOrder && (
+        <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <div className="h-10 w-10 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+            <AlertTriangle className="h-5 w-5 text-amber-600" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-amber-800">
+              Sedang Mengantar Pesanan
+            </p>
+            <p className="text-xs text-amber-600 mt-0.5">
+              Anda hanya bisa menerima 1 pesanan pada satu waktu. Selesaikan pesanan saat ini terlebih dahulu.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Orders List */}
       {orders.length === 0 ? (
@@ -308,14 +335,14 @@ export function DriverOrders() {
                     <Button
                       className="flex-1 bg-green-600 hover:bg-green-700 text-white"
                       onClick={() => handleAccept(order.id)}
-                      disabled={accepting === order.id || rejecting === order.id}
+                      disabled={accepting === order.id || rejecting === order.id || hasActiveOrder}
                     >
                       {accepting === order.id ? (
                         <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
                       ) : (
                         <CheckCircle className="w-4 h-4 mr-2" />
                       )}
-                      {order.status === 'READY' ? 'Ambil Pesanan' : 'Terima'}
+                      {hasActiveOrder ? 'Pesanan Aktif' : order.status === 'READY' ? 'Ambil Pesanan' : 'Terima'}
                     </Button>
                   </div>
                 </CardContent>
