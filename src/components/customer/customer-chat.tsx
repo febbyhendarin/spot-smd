@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
+import { formatCurrency } from '@/lib/utils';
 import type { Order, ChatMessage } from '@/lib/types';
 import { ORDER_STATUSES } from '@/lib/constants';
 import {
