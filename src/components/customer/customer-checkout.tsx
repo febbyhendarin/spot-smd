@@ -8,13 +8,13 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
+import { MapPicker } from '@/components/shared/map-picker';
 import { useAppStore } from '@/store/app-store';
 import { useCartStore } from '@/store/cart-store';
 import { api } from '@/lib/api';
 import type { PaymentMethod, Promo, Wallet } from '@/lib/types';
-import { ArrowLeft, MapPin, CreditCard, Banknote, Tag, Loader2, CheckCircle } from 'lucide-react';
+import { ArrowLeft, MapPin, CreditCard, Banknote, Tag, Loader2, CheckCircle, Home, Navigation } from 'lucide-react';
 import { toast } from 'sonner';
 
 function formatCurrency(amount: number): string {
@@ -35,10 +35,14 @@ export function CustomerCheckout() {
   const [destAddress, setDestAddress] = useState('');
   const [destLat, setDestLat] = useState<number | null>(null);
   const [destLng, setDestLng] = useState<number | null>(null);
-  const [mapDialogOpen, setMapDialogOpen] = useState(false);
-  const [mapSearchQuery, setMapSearchQuery] = useState('');
-  const [mapSearchResults, setMapSearchResults] = useState<Array<{ display_name: string; lat: string; lon: string }>>([]);
-  const [mapSearching, setMapSearching] = useState(false);
+
+  // Customer's default address (from profile)
+  const [defaultAddress, setDefaultAddress] = useState('');
+  const [defaultLat, setDefaultLat] = useState<number | null>(null);
+  const [defaultLng, setDefaultLng] = useState<number | null>(null);
+
+  // Map picker
+  const [mapPickerOpen, setMapPickerOpen] = useState(false);
 
   // Fees
   const [deliveryFee, setDeliveryFee] = useState(0);
@@ -65,6 +69,9 @@ export function CustomerCheckout() {
 
   const subtotal = getSubtotal();
 
+  // Check if current destination is the customer's default address
+  const isUsingDefaultAddress = defaultAddress && destAddress === defaultAddress && destLat === defaultLat && destLng === defaultLng;
+
   // Load initial data
   useEffect(() => {
     if (items.length === 0) {
@@ -87,9 +94,19 @@ export function CustomerCheckout() {
         // Fetch user profile for default address
         const profileData = await api.get<{ profile: any }>('/auth/me');
         const p = profileData.profile;
-        if (p?.address) setDestAddress(p.address);
-        if (p?.latitude) setDestLat(p.latitude);
-        if (p?.longitude) setDestLng(p.longitude);
+
+        // Store default address for comparison
+        const savedAddress = p?.address || '';
+        const savedLat = p?.latitude || null;
+        const savedLng = p?.longitude || null;
+        setDefaultAddress(savedAddress);
+        setDefaultLat(savedLat);
+        setDefaultLng(savedLng);
+
+        // Set destination to customer's default address
+        if (savedAddress) setDestAddress(savedAddress);
+        if (savedLat) setDestLat(savedLat);
+        if (savedLng) setDestLng(savedLng);
 
         // Fetch wallet
         try {
@@ -149,28 +166,18 @@ export function CustomerCheckout() {
     }
   }, [pickupLat, pickupLng, destLat, destLng]);
 
-  // Nominatim address search
-  const searchAddress = useCallback(async (query: string) => {
-    if (!query.trim()) return;
-    setMapSearching(true);
-    try {
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=id&limit=5`);
-      const data = await res.json();
-      setMapSearchResults(data);
-    } catch {
-      toast.error('Gagal mencari alamat');
-    } finally {
-      setMapSearching(false);
-    }
-  }, []);
+  // Use customer's default address
+  const useDefaultAddress = () => {
+    if (defaultAddress) setDestAddress(defaultAddress);
+    if (defaultLat) setDestLat(defaultLat);
+    if (defaultLng) setDestLng(defaultLng);
+  };
 
-  const selectAddress = (result: { display_name: string; lat: string; lon: string }) => {
-    setDestAddress(result.display_name);
-    setDestLat(parseFloat(result.lat));
-    setDestLng(parseFloat(result.lon));
-    setMapDialogOpen(false);
-    setMapSearchQuery('');
-    setMapSearchResults([]);
+  // Map picker selection handler
+  const handleMapSelect = (data: { address: string; lat: number; lng: number }) => {
+    setDestAddress(data.address);
+    setDestLat(data.lat);
+    setDestLng(data.lng);
   };
 
   // Apply promo
@@ -277,6 +284,11 @@ export function CustomerCheckout() {
     );
   }
 
+  const hasDefaultAddress = !!(defaultAddress);
+  const hasDefaultCoords = !!(defaultLat && defaultLng);
+  const hasDestCoords = !!(destLat && destLng);
+  const isDefaultComplete = hasDefaultAddress && hasDefaultCoords;
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-4 pb-32">
       {/* Header */}
@@ -308,87 +320,100 @@ export function CustomerCheckout() {
             {/* Destination */}
             <div>
               <Label className="text-xs text-gray-500 uppercase">Alamat Pengiriman</Label>
-              <div className="mt-1 flex gap-2">
-                <Input
-                  placeholder="Masukkan alamat pengiriman..."
-                  value={destAddress}
-                  onChange={(e) => setDestAddress(e.target.value)}
-                  className="flex-1"
-                />
-                <Dialog open={mapDialogOpen} onOpenChange={setMapDialogOpen}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" className="gap-1 flex-shrink-0">
-                      <MapPin className="h-4 w-4" />
-                      Pilih
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-md">
-                    <DialogHeader>
-                      <DialogTitle>Pilih Alamat dari Peta</DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-3">
-                      <div className="flex gap-2">
-                        <Input
-                          placeholder="Cari alamat (cth: Jl. Sudirman)..."
-                          value={mapSearchQuery}
-                          onChange={(e) => setMapSearchQuery(e.target.value)}
-                          onKeyDown={(e) => e.key === 'Enter' && searchAddress(mapSearchQuery)}
-                        />
-                        <Button onClick={() => searchAddress(mapSearchQuery)} disabled={mapSearching} size="sm">
-                          {mapSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Cari'}
-                        </Button>
+
+              {/* "Alamat Saya" quick-use button */}
+              {hasDefaultAddress && !isUsingDefaultAddress && (
+                <button
+                  onClick={useDefaultAddress}
+                  className="mt-2 w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-blue-200 bg-blue-50 hover:bg-blue-100 hover:border-blue-300 transition-colors"
+                >
+                  <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
+                    <Home className="h-4 w-4 text-white" />
+                  </div>
+                  <div className="flex-1 text-left min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-sm font-semibold text-blue-700">Gunakan Alamat Saya</p>
+                      <Badge variant="outline" className="text-[10px] bg-blue-100 border-blue-200 text-blue-600 h-4 px-1.5">
+                        Default
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-blue-600 truncate">{defaultAddress}</p>
+                  </div>
+                </button>
+              )}
+
+              {/* Current destination address display */}
+              <div className="mt-2 space-y-2">
+                {isUsingDefaultAddress ? (
+                  <div className="p-3 rounded-lg border-2 border-blue-300 bg-blue-50">
+                    <div className="flex items-start gap-2">
+                      <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Home className="h-4 w-4 text-white" />
                       </div>
-                      {mapSearchResults.length > 0 && (
-                        <ScrollArea className="max-h-60">
-                          <div className="space-y-2">
-                            {mapSearchResults.map((result, idx) => (
-                              <button
-                                key={idx}
-                                className="w-full text-left p-3 rounded-lg border hover:bg-blue-50 hover:border-blue-200 transition-colors"
-                                onClick={() => selectAddress(result)}
-                              >
-                                <p className="text-sm font-medium text-gray-900 line-clamp-2">{result.display_name}</p>
-                              </button>
-                            ))}
-                          </div>
-                        </ScrollArea>
-                      )}
-                      {destLat && destLng && (
-                        <div className="p-3 bg-green-50 rounded-lg border border-green-200">
-                          <p className="text-sm text-green-700 font-medium">📍 Alamat dipilih</p>
-                          <p className="text-xs text-green-600 mt-1">Lat: {destLat.toFixed(6)}, Lng: {destLng.toFixed(6)}</p>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-sm font-semibold text-blue-700">Alamat Saya</p>
+                          <Badge variant="outline" className="text-[10px] bg-blue-100 border-blue-200 text-blue-600 h-4 px-1.5">
+                            Default
+                          </Badge>
                         </div>
-                      )}
-                      {/* Manual coordinate input */}
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <Label className="text-xs">Latitude</Label>
-                          <Input
-                            type="number"
-                            step="any"
-                            placeholder="-0.4948"
-                            value={destLat ?? ''}
-                            onChange={(e) => setDestLat(e.target.value ? parseFloat(e.target.value) : null)}
-                          />
-                        </div>
-                        <div>
-                          <Label className="text-xs">Longitude</Label>
-                          <Input
-                            type="number"
-                            step="any"
-                            placeholder="117.1436"
-                            value={destLng ?? ''}
-                            onChange={(e) => setDestLng(e.target.value ? parseFloat(e.target.value) : null)}
-                          />
-                        </div>
+                        <p className="text-sm text-gray-700 mt-0.5 line-clamp-2">{destAddress}</p>
+                        {hasDestCoords && (
+                          <p className="text-xs text-gray-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
+                        )}
                       </div>
                     </div>
-                  </DialogContent>
-                </Dialog>
+                  </div>
+                ) : destAddress ? (
+                  <div className="p-3 rounded-lg border border-gray-200 bg-white">
+                    <div className="flex items-start gap-2">
+                      <Navigation className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm text-gray-700 line-clamp-2">{destAddress}</p>
+                        {hasDestCoords && (
+                          <p className="text-xs text-gray-400 mt-1 font-mono">{destLat!.toFixed(6)}, {destLng!.toFixed(6)}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-4 rounded-lg border border-dashed border-gray-300 bg-gray-50 text-center">
+                    <MapPin className="h-6 w-6 text-gray-300 mx-auto mb-1" />
+                    <p className="text-sm text-gray-400">Belum ada alamat tujuan</p>
+                    <p className="text-xs text-gray-400">Pilih dari peta atau gunakan alamat Anda</p>
+                  </div>
+                )}
               </div>
-              {destLat && destLng && (
-                <p className="text-xs text-gray-400 mt-1">📍 {destLat.toFixed(6)}, {destLng.toFixed(6)}</p>
+
+              {/* No coordinates warning */}
+              {destAddress && !hasDestCoords && (
+                <div className="mt-2 p-3 bg-amber-50 rounded-lg border border-amber-200">
+                  <p className="text-xs text-amber-700">
+                    <span className="font-semibold">Perlu koordinat:</span> Alamat tujuan belum memiliki titik lokasi. Gunakan &quot;Pilih dari Peta&quot; untuk menentukan lokasi pengiriman.
+                  </p>
+                </div>
               )}
+
+              {/* No default address hint */}
+              {!hasDefaultAddress && (
+                <div className="mt-2 p-3 bg-amber-50 rounded-lg border border-amber-200">
+                  <p className="text-xs text-amber-700">
+                    <span className="font-semibold">Belum ada alamat default.</span> Atur alamat di halaman Profil agar otomatis terisi saat checkout.
+                  </p>
+                </div>
+              )}
+
+              {/* Action buttons */}
+              <div className="mt-3 flex gap-2">
+                <Button
+                  variant="outline"
+                  className="flex-1 gap-2 h-10 text-sm"
+                  onClick={() => setMapPickerOpen(true)}
+                >
+                  <MapPin className="h-4 w-4 text-blue-600" />
+                  Pilih dari Peta
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -405,13 +430,16 @@ export function CustomerCheckout() {
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Ongkos Kirim</span>
-              <span>{formatCurrency(deliveryFee)}</span>
+              <span>{hasDestCoords ? formatCurrency(deliveryFee) : '—'}</span>
             </div>
             {routeInfo && routeInfo.distanceKm > 0 && (
               <div className="flex justify-between text-xs text-gray-400">
                 <span>Estimasi jarak & waktu</span>
                 <span>{routeInfo.distanceKm.toFixed(1)} km • ~{Math.round(routeInfo.durationMinutes)} menit</span>
               </div>
+            )}
+            {!hasDestCoords && (
+              <p className="text-xs text-amber-500">Pilih alamat pengiriman untuk menghitung ongkos kirim</p>
             )}
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Pajak ({(taxRate * 100).toFixed(0)}%)</span>
@@ -551,7 +579,7 @@ export function CustomerCheckout() {
           <Button
             className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-base gap-2"
             onClick={handleSubmit}
-            disabled={submitting || (paymentMethod === 'WALLET' && !canPayWithWallet)}
+            disabled={submitting || !hasDestCoords || (paymentMethod === 'WALLET' && !canPayWithWallet)}
           >
             {submitting ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -560,6 +588,9 @@ export function CustomerCheckout() {
             )}
             Bayar Sekarang — {formatCurrency(Math.max(0, total))}
           </Button>
+          {!hasDestCoords && (
+            <p className="text-xs text-center text-amber-500 mt-1">Pilih alamat pengiriman terlebih dahulu</p>
+          )}
           {paymentMethod === 'WALLET' && canPayWithWallet && (
             <p className="text-xs text-center text-gray-400 mt-1">
               Sisa saldo: {formatCurrency((wallet?.balance || 0) - total)}
@@ -567,6 +598,18 @@ export function CustomerCheckout() {
           )}
         </div>
       </div>
+
+      {/* Map Picker */}
+      <MapPicker
+        open={mapPickerOpen}
+        onOpenChange={setMapPickerOpen}
+        onSelect={handleMapSelect}
+        initialLat={destLat}
+        initialLng={destLng}
+        initialAddress={destAddress}
+        title="Pilih Alamat Pengiriman"
+        subtitle="Klik pada peta atau cari alamat untuk memilih titik tujuan"
+      />
     </div>
   );
 }

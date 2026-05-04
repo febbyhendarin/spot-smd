@@ -133,6 +133,34 @@ Stage Summary:
 - Clean lint (0 errors)
 
 ---
+Task ID: 8
+Agent: Main Orchestrator
+Task: Fix checkout default destination address = customer address
+
+Work Log:
+- Diagnosed: Checkout already fetched customer profile address from `/auth/me` but UX was basic — just pre-filled an Input field
+- Customer default address was indistinguishable from a manually typed address
+- No visual indicator showing that the address came from customer profile
+- Map picker was a basic Dialog with Nominatim search + manual coordinate input (not the full MapPicker component)
+- Rewrote destination address section with:
+  - "Alamat Saya" (My Address) visual badge with blue border when using customer's default
+  - "Gunakan Alamat Saya" (Use My Address) quick-action button to revert to default
+  - Replaced basic Dialog with full MapPicker component (interactive map + search + GPS)
+  - Clear state distinction: using default vs custom address vs no address
+  - Warning message when customer has address text but no coordinates
+  - Hint to set address in Profile when no default exists
+  - Delivery fee shown as "—" when no coordinates (instead of 0)
+  - Submit button disabled when no destination coordinates
+  - Smart comparison to detect if current address matches saved default
+
+Stage Summary:
+- Checkout destination defaults to customer's saved address with "Alamat Saya" badge
+- Customer can easily revert to their default address with one tap
+- Full MapPicker integration replaces basic search dialog
+- Clear UX warnings for missing coordinates or default address
+- Clean lint (0 errors)
+
+---
 Task ID: 7
 Agent: Main Orchestrator
 Task: Fix driver accept/reject orders + fix delivery fee route calculation
