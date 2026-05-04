@@ -47,3 +47,22 @@ Stage Summary:
 - Fixed 3 bugs: profile zones dropdown empty, merchant detail menu not showing, checkout merchant data
 - All API format mismatches between frontend and backend resolved
 - Clean lint (0 errors)
+
+---
+Task ID: 3
+Agent: Main Orchestrator
+Task: Fix POST /api/orders 400 Bad Request on checkout
+
+Work Log:
+- Diagnosed: Kopi Gerobak Barista had `latitude: null, longitude: null` → API rejected with "Merchant location not available"
+- Fixed database: Updated Kopi Gerobak Barista with Samarinda coordinates (lat: -0.5022, lng: 117.1536) and address
+- Improved API robustness: Added zone city coordinate fallback when merchant has no lat/lng
+- Added destination coordinate validation early (before DB queries) with clear error message
+- Used pre-parsed coordinates throughout to avoid NaN issues
+- Used `String()` wrapper on `parseFloat()` to handle null/undefined gracefully
+
+Stage Summary:
+- Fixed checkout 400 error caused by merchant missing coordinates
+- All 4 merchants now have valid lat/lng
+- API gracefully falls back to zone city coords if merchant has none
+- Clean lint (0 errors)

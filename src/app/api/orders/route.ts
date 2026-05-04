@@ -122,6 +122,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Validate destination coordinates
+    const destLatParsed = parseFloat(String(destinationLat));
+    const destLngParsed = parseFloat(String(destinationLng));
+    if (isNaN(destLatParsed) || isNaN(destLngParsed)) {
+      return NextResponse.json(
+        { error: 'Valid destination coordinates are required' },
+        { status: 400 }
+      );
+    }
+
     // Get customer profile
     const customer = await db.customer.findUnique({
       where: { userId: authUser.userId },
@@ -142,7 +152,17 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Merchant is currently closed' }, { status: 400 });
     }
 
-    if (merchant.latitude === null || merchant.longitude === null) {
+    // Use zone city coordinates as fallback if merchant has no lat/lng
+    let merchantLat = merchant.latitude;
+    let merchantLng = merchant.longitude;
+    if (merchantLat === null || merchantLng === null) {
+      const zoneCity = await db.zoneCity.findUnique({ where: { id: merchant.zoneCityId || '' } });
+      if (zoneCity) {
+        merchantLat = zoneCity.latitude;
+        merchantLng = zoneCity.longitude;
+      }
+    }
+    if (!merchantLat || !merchantLng) {
       return NextResponse.json(
         { error: 'Merchant location not available' },
         { status: 400 }
@@ -210,10 +230,10 @@ export async function POST(request: NextRequest) {
     let estimatedTime: number | null = null;
 
     try {
-      const pickupLat = merchant.latitude;
-      const pickupLng = merchant.longitude;
-      const destLat = parseFloat(destinationLat);
-      const destLng = parseFloat(destinationLng);
+      const pickupLat = merchantLat;
+      const pickupLng = merchantLng;
+      const destLat = destLatParsed;
+      const destLng = destLngParsed;
 
       const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${pickupLng},${pickupLat};${destLng},${destLat}?overview=full&geometries=polyline`;
       const osrmResponse = await fetch(osrmUrl);
@@ -267,12 +287,12 @@ export async function POST(request: NextRequest) {
           total,
           paymentMethod,
           paymentStatus: paymentMethod === 'WALLET' ? 'PAID' : 'PENDING',
-          pickupAddress: merchant.address || 'Merchant Location',
-          pickupLat: merchant.latitude,
-          pickupLng: merchant.longitude,
+          pickupAddress: merchant.address || `${merchant.name}`,
+          pickupLat: merchantLat,
+          pickupLng: merchantLng,
           destinationAddress,
-          destinationLat: parseFloat(destinationLat),
-          destinationLng: parseFloat(destinationLng),
+          destinationLat: destLatParsed,
+          destinationLng: destLngParsed,
           routePolyline,
           estimatedDistance,
           estimatedTime,
