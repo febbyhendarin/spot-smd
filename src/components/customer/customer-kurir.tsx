@@ -9,13 +9,23 @@ import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { MapPicker } from '@/components/shared/map-picker';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { Order } from '@/lib/types';
 import { ORDER_STATUSES } from '@/lib/constants';
 import { getWhatsAppUrl } from '@/lib/utils';
-import { ArrowLeft, MapPin, Truck, Navigation, Loader2, Home, CheckCircle, Package, Clock, Phone, RefreshCw } from 'lucide-react';
+import { ArrowLeft, MapPin, Truck, Navigation, Loader2, Home, CheckCircle, Package, Clock, Phone, RefreshCw, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 
 function formatCurrency(amount: number): string {
@@ -65,16 +75,27 @@ export function CustomerKurir() {
   const [itemWeight, setItemWeight] = useState('');
   const [notes, setNotes] = useState('');
 
+  // Dana Talangan
+  const [danaTalangan, setDanaTalangan] = useState('');
+
   // Fee calculation
   const [deliveryFee, setDeliveryFee] = useState(0);
+  const [tax, setTax] = useState(0);
   const [serviceFee, setServiceFee] = useState(0);
   const [total, setTotal] = useState(0);
   const [routeInfo, setRouteInfo] = useState<{ distanceKm: number; durationMinutes: number } | null>(null);
   const [calculatingFee, setCalculatingFee] = useState(false);
 
+  // Settings (tax rate, service fee rate)
+  const [taxRate, setTaxRate] = useState(10);
+  const [serviceFeeRate, setServiceFeeRate] = useState(5);
+
   // Submit
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+
+  // Checkout confirmation dialog
+  const [checkoutDialogOpen, setCheckoutDialogOpen] = useState(false);
 
   // Track if pickup is using the customer's default address
   const isPickupDefault = defaultAddress && pickupAddress === defaultAddress && pickupLat === defaultLat && pickupLng === defaultLng;
@@ -90,7 +111,6 @@ export function CustomerKurir() {
     try {
       const data = await api.get<{ orders: Order[] }>('/orders?role=customer&limit=50');
       const allOrders = data.orders || [];
-      // Filter: courier orders (orderNumber starts with SPOT-KR-) + active statuses
       const active = allOrders.filter(o =>
         (o.orderNumber.startsWith('SPOT-KR-') || (o.notes && o.notes.startsWith('[KURIR]'))) &&
         ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY', 'PICKED_UP'].includes(o.status)
@@ -114,6 +134,28 @@ export function CustomerKurir() {
         if (p?.latitude) { setDefaultLat(p.latitude); setPickupLat(p.latitude); }
         if (p?.longitude) { setDefaultLng(p.longitude); setPickupLng(p.longitude); }
       } catch { /* ignore */ }
+
+      // Fetch settings for tax rate and service fee rate
+      try {
+        const settingsData = await api.get<any>('/admin/settings');
+        const settingsMap: Record<string, string> = {};
+        const settingsArr = settingsData.settings || settingsData;
+        if (Array.isArray(settingsArr)) {
+          for (const s of settingsArr) {
+            settingsMap[s.key] = s.value;
+          }
+        } else if (settingsData && typeof settingsData === 'object') {
+          for (const [key, value] of Object.entries(settingsData)) {
+            settingsMap[key] = String(value);
+          }
+        }
+        const tr = parseFloat(settingsMap['taxRate'] || settingsMap['tax_rate'] || '10');
+        const sr = parseFloat(settingsMap['service_fee_rate'] || '5');
+        setTaxRate(tr);
+        setServiceFeeRate(sr);
+      } catch {
+        // Use defaults
+      }
 
       await fetchCourierOrders();
       setOrdersLoading(false);
@@ -155,12 +197,15 @@ export function CustomerKurir() {
     }
   }, [pickupLat, pickupLng, destLat, destLng]);
 
-  // Calculate service fee and total
+  // Calculate tax, service fee and total
   useEffect(() => {
-    const sf = Math.round(deliveryFee * 0.05);
+    const t = Math.round(deliveryFee * (taxRate / 100));
+    const sf = Math.round(deliveryFee * (serviceFeeRate / 100));
+    const dt = Math.max(0, parseInt(danaTalangan) || 0);
+    setTax(t);
     setServiceFee(sf);
-    setTotal(deliveryFee + sf);
-  }, [deliveryFee]);
+    setTotal(deliveryFee + t + sf + dt);
+  }, [deliveryFee, taxRate, serviceFeeRate, danaTalangan]);
 
   const isUsingDefaultAddress = defaultAddress && destAddress === defaultAddress && destLat === defaultLat && destLng === defaultLng;
 
@@ -187,7 +232,7 @@ export function CustomerKurir() {
     setMapPickerOpen(true);
   };
 
-  const handleSubmit = async () => {
+  const openCheckout = () => {
     if (!pickupLat || !pickupLng) {
       toast.error('Pilih alamat pengambilan di peta');
       return;
@@ -200,31 +245,28 @@ export function CustomerKurir() {
       toast.error('Masukkan nama barang');
       return;
     }
+    setCheckoutDialogOpen(true);
+  };
 
+  const handleConfirmCheckout = async () => {
+    setCheckoutDialogOpen(false);
     setSubmitting(true);
     try {
+      const dt = Math.max(0, parseInt(danaTalangan) || 0);
       const orderData = {
-        merchantId: '',
-        items: [{
-          menuItemId: 'courier-service',
-          quantity: 1,
-          price: total,
-          notes: `Kurir: ${itemName}${itemWeight ? ` (${itemWeight} kg)` : ''}${notes ? ` - ${notes}` : ''}`,
-        }],
-        paymentMethod: 'CASH',
         pickupAddress,
         pickupLat,
         pickupLng,
         destinationAddress: destAddress,
         destinationLat: destLat,
         destinationLng: destLng,
-        danaTalangan: 0,
         notes: `[KURIR] ${itemName}${itemWeight ? ` - ${itemWeight}kg` : ''}${notes ? ` - ${notes}` : ''}`,
-        isCourier: true,
+        paymentMethod: 'CASH',
+        danaTalangan: dt,
       };
 
       await api.post('/orders/courier', orderData);
-      await fetchCourierOrders(); // refresh list
+      await fetchCourierOrders();
       setSuccess(true);
       toast.success('Permintaan kurir berhasil dibuat!');
     } catch (err: any) {
@@ -266,6 +308,7 @@ export function CustomerKurir() {
 
   const hasPickupCoords = !!(pickupLat && pickupLng);
   const hasDestCoords = !!(destLat && destLng);
+  const dtValue = Math.max(0, parseInt(danaTalangan) || 0);
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 pb-32">
@@ -355,6 +398,17 @@ export function CustomerKurir() {
                   </div>
                 )}
 
+                {/* Cost summary */}
+                <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-3 text-gray-500">
+                    <span>Ongkir {formatCurrency(order.deliveryFee)}</span>
+                    {order.tax > 0 && <span>Pajak {formatCurrency(order.tax)}</span>}
+                    {order.serviceFee > 0 && <span>Layanan {formatCurrency(order.serviceFee)}</span>}
+                    {order.danaTalangan > 0 && <span className="text-amber-600">Talangan {formatCurrency(order.danaTalangan)}</span>}
+                  </div>
+                  <span className="font-bold text-blue-600">{formatCurrency(order.total)}</span>
+                </div>
+
                 {/* Driver info + WhatsApp */}
                 {order.driver ? (
                   <div className="flex items-center gap-3 p-2.5 bg-emerald-50 rounded-lg border border-emerald-200">
@@ -404,7 +458,6 @@ export function CustomerKurir() {
 
                 {/* Footer */}
                 <div className="flex items-center justify-between pt-1">
-                  <p className="text-sm font-bold text-blue-600">{formatCurrency(order.total)}</p>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -601,7 +654,7 @@ export function CustomerKurir() {
         {/* Fee Summary */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Biaya</CardTitle>
+            <CardTitle className="text-base">Rincian Biaya</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {calculatingFee && (
@@ -621,13 +674,41 @@ export function CustomerKurir() {
               </div>
             )}
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Biaya Layanan</span>
+              <span className="text-gray-600">Pajak ({taxRate}%)</span>
+              <span>{deliveryFee > 0 ? formatCurrency(tax) : '—'}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-gray-600">Biaya Layanan ({serviceFeeRate}%)</span>
               <span>{deliveryFee > 0 ? formatCurrency(serviceFee) : '—'}</span>
+            </div>
+            <Separator />
+            <div>
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <Wallet className="h-4 w-4 text-amber-600" />
+                <Label className="text-sm font-medium text-amber-700">Dana Talangan</Label>
+                <span className="text-xs text-gray-400">(opsional)</span>
+              </div>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400">Rp</span>
+                <Input
+                  type="number"
+                  placeholder="0"
+                  className="pl-10"
+                  value={danaTalangan}
+                  onChange={(e) => setDanaTalangan(e.target.value)}
+                  min={0}
+                />
+              </div>
+              <p className="text-xs text-gray-400 mt-1">Dana talangan untuk biaya pengambilan barang</p>
             </div>
             <Separator />
             <div className="flex justify-between font-bold text-lg">
               <span>Total</span>
               <span className="text-blue-600">{deliveryFee > 0 ? formatCurrency(total) : '—'}</span>
+            </div>
+            <div className="flex justify-between text-sm mt-1">
+              <span className="text-gray-500">Metode Pembayaran</span>
+              <Badge variant="outline" className="text-xs">💵 Tunai</Badge>
             </div>
           </CardContent>
         </Card>
@@ -638,21 +719,110 @@ export function CustomerKurir() {
         <div className="max-w-4xl mx-auto">
           <Button
             className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-base gap-2"
-            onClick={handleSubmit}
-            disabled={submitting || !hasPickupCoords || !hasDestCoords || !itemName.trim()}
+            onClick={openCheckout}
+            disabled={submitting || !hasPickupCoords || !hasDestCoords || !itemName.trim() || deliveryFee === 0}
           >
             {submitting ? (
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <Truck className="h-5 w-5" />
             )}
-            Pesan Kurir{deliveryFee > 0 ? ` — ${formatCurrency(total)}` : ''}
+            Checkout{deliveryFee > 0 ? ` — ${formatCurrency(total)}` : ''}
           </Button>
           {(!hasPickupCoords || !hasDestCoords) && (
             <p className="text-xs text-center text-amber-500 mt-1">Pilih alamat pengambilan dan tujuan terlebih dahulu</p>
           )}
+          {hasPickupCoords && hasDestCoords && !itemName.trim() && (
+            <p className="text-xs text-center text-amber-500 mt-1">Masukkan nama barang terlebih dahulu</p>
+          )}
         </div>
       </div>
+
+      {/* Checkout Confirmation Dialog */}
+      <AlertDialog open={checkoutDialogOpen} onOpenChange={setCheckoutDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <Truck className="h-5 w-5 text-blue-600" />
+              Konfirmasi Pesanan Kurir
+            </AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-3 text-sm">
+                <div className="space-y-2 pt-2">
+                  <div className="flex items-start gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-600 mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="font-medium text-gray-700">Pengambilan</p>
+                      <p className="text-gray-500 text-xs">{pickupAddress}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-600 mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="font-medium text-gray-700">Tujuan</p>
+                      <p className="text-gray-500 text-xs">{destAddress}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-gray-500">
+                  <Package className="h-3.5 w-3.5" />
+                  <span>{itemName}{itemWeight ? ` (${itemWeight} kg)` : ''}</span>
+                </div>
+                <Separator />
+                <div className="space-y-1.5">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Ongkos Kirim</span>
+                    <span>{formatCurrency(deliveryFee)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Pajak ({taxRate}%)</span>
+                    <span>{formatCurrency(tax)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Biaya Layanan ({serviceFeeRate}%)</span>
+                    <span>{formatCurrency(serviceFee)}</span>
+                  </div>
+                  {dtValue > 0 && (
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Dana Talangan</span>
+                      <span>{formatCurrency(dtValue)}</span>
+                    </div>
+                  )}
+                  <Separator />
+                  <div className="flex justify-between font-bold text-base">
+                    <span>Total</span>
+                    <span className="text-blue-600">{formatCurrency(total)}</span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-500">Pembayaran</span>
+                    <span>💵 Tunai</span>
+                  </div>
+                </div>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="flex-col sm:flex-row gap-2">
+            <AlertDialogCancel disabled={submitting} className="mt-0 sm:mt-0">Batal</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleConfirmCheckout}
+              disabled={submitting}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-1" />
+                  Memproses...
+                </>
+              ) : (
+                <>
+                  <Truck className="h-4 w-4 mr-1" />
+                  Konfirmasi Pesanan
+                </>
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Map Picker */}
       <MapPicker

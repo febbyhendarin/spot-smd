@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
       destinationLng,
       notes,
       paymentMethod = 'CASH',
+      danaTalangan: danaTalanganInput = 0,
     } = body;
 
     // Validate
@@ -36,6 +37,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Validate pickup coordinates
+    const pickupLatParsed = parseFloat(String(pickupLat));
+    const pickupLngParsed = parseFloat(String(pickupLng));
+    if (isNaN(pickupLatParsed) || isNaN(pickupLngParsed)) {
+      return NextResponse.json(
+        { error: 'Valid pickup coordinates are required' },
+        { status: 400 }
+      );
+    }
+
+    // Validate destination coordinates
     const destLatParsed = parseFloat(String(destinationLat));
     const destLngParsed = parseFloat(String(destinationLng));
     if (isNaN(destLatParsed) || isNaN(destLngParsed)) {
@@ -53,10 +65,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Customer profile not found' }, { status: 404 });
     }
 
-    // Calculate delivery fee using OSRM with Haversine fallback
-    const pickupLatParsed = parseFloat(String(pickupLat));
-    const pickupLngParsed = parseFloat(String(pickupLng));
-
+    // Haversine formula for straight-line distance
     const R = 6371000;
     const dLat = ((destLatParsed - pickupLatParsed) * Math.PI) / 180;
     const dLng = ((destLngParsed - pickupLngParsed) * Math.PI) / 180;
@@ -77,12 +86,14 @@ export async function POST(request: NextRequest) {
     const perKmRate = parseFloat(settingsMap['delivery_fee_per_km'] || '2000');
     const maxDeliveryFee = parseFloat(settingsMap['max_delivery_fee'] || '50000');
     const serviceFeeRate = parseFloat(settingsMap['service_fee_rate'] || '5');
+    const taxRate = parseFloat(settingsMap['taxRate'] || settingsMap['tax_rate'] || '10');
 
     let deliveryFee = baseDeliveryFee;
     let estimatedDistance: number | null = null;
     let estimatedTime: number | null = null;
     let routePolyline: string | null = null;
 
+    // Calculate delivery fee using OSRM with Haversine fallback
     try {
       const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${pickupLngParsed},${pickupLatParsed};${destLngParsed},${destLatParsed}?overview=full&geometries=polyline`;
       const osrmResponse = await fetch(osrmUrl, { signal: AbortSignal.timeout(8000) });
@@ -118,8 +129,24 @@ export async function POST(request: NextRequest) {
       deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
     }
 
+    // Round delivery fee
+    deliveryFee = Math.round(deliveryFee);
+
+    // Calculate tax on delivery fee (for courier, subtotal=0, so tax is on deliveryFee)
+    const tax = Math.round(deliveryFee * (taxRate / 100));
+
+    // Calculate service fee (percentage of delivery fee)
     const serviceFee = Math.round(deliveryFee * (serviceFeeRate / 100));
-    const total = deliveryFee + serviceFee;
+
+    // Handle dana talangan
+    let danaTalanganFee = 0;
+    if (typeof danaTalanganInput === 'number' && danaTalanganInput > 0) {
+      danaTalanganFee = Math.round(danaTalanganInput);
+    } else if (danaTalanganInput === true) {
+      danaTalanganFee = Math.round((deliveryFee + tax + serviceFee) * 0.05);
+    }
+
+    const total = deliveryFee + tax + serviceFee + danaTalanganFee;
 
     // Generate order number
     const orderNumber = `SPOT-KR-${Date.now()}`;
@@ -134,9 +161,9 @@ export async function POST(request: NextRequest) {
           status: 'PENDING',
           subtotal: 0,
           deliveryFee,
-          tax: 0,
+          tax,
           serviceFee,
-          danaTalangan: 0,
+          danaTalangan: danaTalanganFee,
           total,
           paymentMethod,
           paymentStatus: 'PENDING',
