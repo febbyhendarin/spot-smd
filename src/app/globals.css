@@ -195,6 +195,15 @@
   bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Hide scrollbar for horizontal scroll sections */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 /* Ensure full height on mobile browsers */
 html, body {
   height: -webkit-fill-available;
