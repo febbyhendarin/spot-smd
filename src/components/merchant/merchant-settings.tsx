@@ -10,9 +10,9 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { api } from '@/lib/api';
-import type { MerchantProfile } from '@/lib/types';
+import type { MerchantProfile, ZoneCity } from '@/lib/types';
 import { toast } from 'sonner';
-import { Save, Store, ImageIcon, Loader2 } from 'lucide-react';
+import { Save, Store, ImageIcon, Loader2, MapPin } from 'lucide-react';
 
 interface MeResponse {
   user: { id: string; name: string; role: string };
@@ -31,6 +31,8 @@ export function MerchantSettings() {
   const [logo, setLogo] = useState('');
   const [banner, setBanner] = useState('');
   const [isOpen, setIsOpen] = useState(true);
+  const [zoneCityId, setZoneCityId] = useState('');
+  const [zones, setZones] = useState<ZoneCity[]>([]);
 
   const fetchMe = useCallback(async () => {
     try {
@@ -43,6 +45,13 @@ export function MerchantSettings() {
       setLogo(p.logo || '');
       setBanner(p.banner || '');
       setIsOpen(p.isOpen ?? true);
+      setZoneCityId(p.zoneCityId || '');
+
+      // Fetch available zones
+      try {
+        const zonesData = await api.get<ZoneCity[]>('/zones');
+        setZones((zonesData || []).filter(z => z.isActive));
+      } catch { /* ignore */ }
     } catch {
       toast.error('Gagal memuat pengaturan');
     } finally {
@@ -66,6 +75,7 @@ export function MerchantSettings() {
         logo: logo.trim() || null,
         banner: banner.trim() || null,
         isOpen,
+        zoneCityId: zoneCityId || null,
       });
       toast.success('Pengaturan berhasil disimpan');
       // Re-fetch to update
@@ -87,7 +97,8 @@ export function MerchantSettings() {
       address.trim() !== (p.address || '') ||
       logo.trim() !== (p.logo || '') ||
       banner.trim() !== (p.banner || '') ||
-      isOpen !== (p.isOpen ?? true)
+      isOpen !== (p.isOpen ?? true) ||
+      zoneCityId !== (p.zoneCityId || '')
     );
   };
 
@@ -172,6 +183,37 @@ export function MerchantSettings() {
               onChange={(e) => setAddress(e.target.value)}
               rows={2}
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="store-zone" className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-blue-600" />
+              Zona / Kota
+            </Label>
+            <select
+              id="store-zone"
+              value={zoneCityId}
+              onChange={(e) => setZoneCityId(e.target.value)}
+              className="w-full h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none cursor-pointer transition-colors hover:border-blue-300"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
+                backgroundPosition: 'right 0.75rem center',
+                backgroundRepeat: 'no-repeat',
+                backgroundSize: '1.25rem 1.25rem',
+                paddingRight: '2.5rem',
+              }}
+            >
+              <option value="">-- Pilih Zona / Kota --</option>
+              {zones.map(zone => (
+                <option key={zone.id} value={zone.id}>
+                  {zone.name}
+                </option>
+              ))}
+            </select>
+            <p className="text-xs text-muted-foreground flex items-center gap-1">
+              <MapPin className="h-3 w-3" />
+              Tentukan kota agar customer di kota tersebut dapat menemukan toko Anda
+            </p>
           </div>
 
           <Separator />
