@@ -211,5 +211,5 @@ export interface AppSettings {
   driverCommission: number;
   merchantCommission: number;
   taxRate: number;
-  serviceFee: number;
+  serviceFeeRate: number;
 }

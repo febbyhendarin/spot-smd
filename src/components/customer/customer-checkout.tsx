@@ -49,7 +49,7 @@ export function CustomerCheckout() {
   const [tax, setTax] = useState(0);
   const [serviceFee, setServiceFee] = useState(0);
   const [taxRate, setTaxRate] = useState(0.1);
-  const [fixedServiceFee, setFixedServiceFee] = useState(0);
+  const [serviceFeeRate, setServiceFeeRate] = useState(5);
 
   // Payment
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('CASH');
@@ -118,7 +118,7 @@ export function CustomerCheckout() {
         const settings = appSettings;
         if (settings) {
           setTaxRate(settings.taxRate / 100);
-          setFixedServiceFee(settings.serviceFee);
+          setServiceFeeRate(settings.serviceFeeRate);
         } else {
           // Fetch settings directly — GET /api/settings returns flat map
           try {
@@ -126,7 +126,7 @@ export function CustomerCheckout() {
             const s = settingsData;
             if (s) {
               setTaxRate(parseFloat(s.taxRate || s.tax_rate || '10') / 100);
-              setFixedServiceFee(parseFloat(s.serviceFee || s.service_fee_rate || '5000'));
+              setServiceFeeRate(parseFloat(s.service_fee_rate || '5'));
             }
           } catch { /* use defaults */ }
         }
@@ -142,8 +142,8 @@ export function CustomerCheckout() {
   // Calculate fees when subtotal or settings change
   useEffect(() => {
     setTax(Math.round(subtotal * taxRate));
-    setServiceFee(fixedServiceFee);
-  }, [subtotal, taxRate, fixedServiceFee]);
+    setServiceFee(Math.round(subtotal * (serviceFeeRate / 100)));
+  }, [subtotal, taxRate, serviceFeeRate]);
 
   // Distance info from OSRM
   const [routeInfo, setRouteInfo] = useState<{ distanceKm: number; durationMinutes: number; routeFound: boolean } | null>(null);
@@ -447,7 +447,7 @@ export function CustomerCheckout() {
               <span>{formatCurrency(tax)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Biaya Layanan</span>
+              <span className="text-gray-600">Biaya Layanan ({serviceFeeRate}%)</span>
               <span>{formatCurrency(serviceFee)}</span>
             </div>
             {promoDiscount > 0 && (

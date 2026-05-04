@@ -30,7 +30,7 @@ export default function HomePage() {
             driverCommission: parseFloat(s.driverCommission || s.driver_commission || '20'),
             merchantCommission: parseFloat(s.merchantCommission || s.merchant_commission || '15'),
             taxRate: parseFloat(s.taxRate || s.tax_rate || '10'),
-            serviceFee: parseFloat(s.serviceFee || s.service_fee_rate || '5000'),
+            serviceFeeRate: parseFloat(s.service_fee_rate || '5'),
           });
         }
       })

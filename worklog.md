@@ -459,3 +459,27 @@ Stage Summary:
 - Merchant can upload logo (50x50px, 100KB) and banner (800px wide, 300KB) with auto-compression
 - Driver polling runs continuously while online
 - Clean lint (0 errors)
+
+---
+Task ID: 16
+Agent: Main
+Task: Fix biaya layanan not syncing between customer and admin
+
+Work Log:
+- Investigated root cause: dual key mismatch — seed used `serviceFee` = "5000" (flat IDR), admin UI used `service_fee_rate` = "5" (percentage)
+- Order API read `serviceFee` first → always got flat 5000 IDR, ignoring admin's percentage setting
+- Customer checkout also read `serviceFee` first → showed flat 5000 IDR
+- Unified to percentage-based calculation everywhere using single key `service_fee_rate`
+- Updated AppSettings type: `serviceFee: number` → `serviceFeeRate: number`
+- Updated seed.ts: removed `serviceFee: "5000"`, added `service_fee_rate: "5"`
+- Updated page.tsx: reads `service_fee_rate` → stores `serviceFeeRate`
+- Updated order API: `serviceFee = Math.round(subtotal * (service_fee_rate / 100))`
+- Updated customer checkout: calculates as percentage, shows "(5%)" label
+- Deleted old `serviceFee` key from DB, ensured `service_fee_rate = 5` exists
+
+Stage Summary:
+- Biaya layanan now syncs correctly: admin sets % in Komisi & Biaya → customer sees same % at checkout
+- Single source of truth: `service_fee_rate` key in AppSetting table
+- Files modified: types.ts, seed.ts, page.tsx, orders/route.ts, customer-checkout.tsx
+- DB data fixed: old `serviceFee` deleted, `service_fee_rate` = 5 confirmed
+- Clean lint (0 errors)

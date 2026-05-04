@@ -26,7 +26,7 @@ async function main() {
     { key: "driverCommission", value: "20" },
     { key: "merchantCommission", value: "15" },
     { key: "taxRate", value: "10" },
-    { key: "serviceFee", value: "5000" },
+    { key: "service_fee_rate", value: "5" },
   ];
 
   for (const setting of appSettings) {
