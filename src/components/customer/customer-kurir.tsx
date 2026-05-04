@@ -720,14 +720,16 @@ export function CustomerKurir() {
           <Button
             className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-base gap-2"
             onClick={openCheckout}
-            disabled={submitting || !hasPickupCoords || !hasDestCoords || !itemName.trim() || deliveryFee === 0}
+            disabled={submitting || !hasPickupCoords || !hasDestCoords || !itemName.trim()}
           >
             {submitting ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : calculatingFee ? (
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <Truck className="h-5 w-5" />
             )}
-            Checkout{deliveryFee > 0 ? ` — ${formatCurrency(total)}` : ''}
+            {submitting ? 'Memproses...' : calculatingFee ? 'Menghitung Biaya...' : `Pesan Kurir${deliveryFee > 0 ? ` — ${formatCurrency(total)}` : ''}`}
           </Button>
           {(!hasPickupCoords || !hasDestCoords) && (
             <p className="text-xs text-center text-amber-500 mt-1">Pilih alamat pengambilan dan tujuan terlebih dahulu</p>

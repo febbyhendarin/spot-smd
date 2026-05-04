@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Textarea } from '@/components/ui/textarea';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,6 +17,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { Order } from '@/lib/types';
@@ -24,7 +33,7 @@ import { getWhatsAppUrl } from '@/lib/utils';
 import {
   ArrowLeft, MapPin, Clock, Phone,
   Check, Circle, Truck, Package, ChefHat,
-  XCircle, Loader2,
+  XCircle, Loader2, Star, Send,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -42,8 +51,37 @@ const STATUS_ICONS: Record<string, React.ReactNode> = {
   CANCELLED: <Circle className="h-4 w-4" />,
 };
 
-// Customer can cancel in these statuses
 const CANCELLABLE_STATUSES = ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY'];
+
+// Star Rating Component
+function StarRating({ value, onChange, size = 'md' }: { value: number; onChange?: (v: number) => void; size?: 'sm' | 'md' | 'lg' }) {
+  const [hover, setHover] = useState(0);
+  const starSize = size === 'lg' ? 'h-10 w-10' : size === 'sm' ? 'h-5 w-5' : 'h-7 w-7';
+
+  return (
+    <div className="flex gap-1">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <button
+          key={star}
+          type="button"
+          className="transition-transform hover:scale-110 active:scale-95"
+          onMouseEnter={() => onChange && setHover(star)}
+          onMouseLeave={() => onChange && setHover(0)}
+          onClick={() => onChange?.(star)}
+          disabled={!onChange}
+        >
+          <Star
+            className={`${starSize} ${
+              star <= (hover || value)
+                ? 'fill-yellow-400 text-yellow-400'
+                : 'fill-gray-200 text-gray-200'
+            } transition-colors`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function CustomerOrderTracking() {
   const { selectedOrderId, navigate } = useAppStore();
@@ -51,6 +89,14 @@ export function CustomerOrderTracking() {
   const [loading, setLoading] = useState(true);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+
+  // Rating state
+  const [ratingDialogOpen, setRatingDialogOpen] = useState(false);
+  const [merchantRating, setMerchantRating] = useState(0);
+  const [driverRating, setDriverRating] = useState(0);
+  const [merchantReview, setMerchantReview] = useState('');
+  const [driverReview, setDriverReview] = useState('');
+  const [submittingRating, setSubmittingRating] = useState(false);
 
   useEffect(() => {
     if (!selectedOrderId) {
@@ -71,7 +117,6 @@ export function CustomerOrderTracking() {
     }
     fetchOrder();
 
-    // Poll every 10 seconds
     const interval = setInterval(async () => {
       try {
         const data = await api.get<{ order: Order }>(`/orders/${selectedOrderId}`);
@@ -97,6 +142,41 @@ export function CustomerOrderTracking() {
     }
   };
 
+  const openRatingDialog = () => {
+    setMerchantRating(0);
+    setDriverRating(0);
+    setMerchantReview('');
+    setDriverReview('');
+    setRatingDialogOpen(true);
+  };
+
+  const handleSubmitRating = async () => {
+    if (!order) return;
+    const isCourier = order.orderNumber.startsWith('SPOT-KR-') || !order.merchantId;
+    const needsMerchantRating = !isCourier && merchantRating === 0;
+    const needsDriverRating = driverRating === 0;
+
+    if (needsMerchantRating && needsDriverRating) {
+      toast.error('Berikan rating minimal untuk merchant atau driver');
+      return;
+    }
+
+    setSubmittingRating(true);
+    try {
+      await api.post(`/orders/${order.id}/rate`, {
+        merchantRating: isCourier ? undefined : merchantRating || undefined,
+        driverRating: driverRating || undefined,
+      });
+      setOrder({ ...order, ratedByCustomer: true });
+      setRatingDialogOpen(false);
+      toast.success('Terima kasih! Rating Anda berhasil disimpan');
+    } catch (err: any) {
+      toast.error(err.message || 'Gagal mengirim rating');
+    } finally {
+      setSubmittingRating(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-4 space-y-4">
@@ -112,12 +192,13 @@ export function CustomerOrderTracking() {
 
   if (!order) return null;
 
-  // Detect courier order
   const isCourier = order.orderNumber.startsWith('SPOT-KR-') || !order.merchantId;
-
+  const isDelivered = order.status === 'DELIVERED';
+  const canRate = isDelivered && !order.ratedByCustomer;
   const currentStatusIdx = ORDER_STATUSES.findIndex(s => s.value === order.status);
   const isCancelled = order.status === 'CANCELLED';
   const canCancel = CANCELLABLE_STATUSES.includes(order.status);
+
   const getETA = () => {
     if (order.estimatedTime) {
       const mins = Math.round(order.estimatedTime / 60);
@@ -179,7 +260,7 @@ export function CustomerOrderTracking() {
       </div>
 
       {/* ETA */}
-      {!isCancelled && (
+      {!isCancelled && !isDelivered && (
         <Card className="mb-4 bg-blue-50 border-blue-200">
           <CardContent className="p-3 sm:p-4 flex items-center gap-3">
             <Clock className="h-8 w-8 text-blue-600" />
@@ -189,6 +270,34 @@ export function CustomerOrderTracking() {
               </p>
               <p className="text-sm text-blue-700">{getETA()}</p>
             </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Delivered Success Banner */}
+      {isDelivered && (
+        <Card className="mb-4 bg-green-50 border-green-200">
+          <CardContent className="p-4 text-center space-y-2">
+            <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto">
+              <Check className="h-7 w-7 text-green-600" />
+            </div>
+            <p className="font-bold text-green-800 text-lg">Pesanan Selesai!</p>
+            <p className="text-sm text-green-600">Pesanan #{order.orderNumber} telah berhasil diselesaikan</p>
+            {canRate && (
+              <Button
+                className="mt-2 bg-yellow-500 hover:bg-yellow-600 text-white gap-2"
+                onClick={openRatingDialog}
+              >
+                <Star className="h-4 w-4 fill-current" />
+                Beri Rating
+              </Button>
+            )}
+            {order.ratedByCustomer && (
+              <p className="text-sm text-green-600 flex items-center justify-center gap-1">
+                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                Terima kasih atas rating Anda
+              </p>
+            )}
           </CardContent>
         </Card>
       )}
@@ -213,7 +322,6 @@ export function CustomerOrderTracking() {
             <div className="overflow-x-auto -mx-2 px-2 pb-1">
               <div className="flex items-start min-w-max gap-0">
                 {ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').map((status, idx) => {
-                  // For courier orders, skip merchant-specific statuses
                   const isCompleted = idx <= currentStatusIdx && currentStatusIdx >= 0;
                   const isCurrent = idx === currentStatusIdx;
                   const isLast = idx === ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').length - 1;
@@ -268,7 +376,7 @@ export function CustomerOrderTracking() {
         </CardContent>
       </Card>
 
-      {/* Courier Item Info (for courier orders) */}
+      {/* Courier Item Info */}
       {isCourier && order.notes && (
         <Card className="mb-4">
           <CardContent className="p-4">
@@ -321,8 +429,18 @@ export function CustomerOrderTracking() {
         <Card className="mb-4">
           <CardContent className="p-4">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-2xl">
-                🏍️
+              <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-2xl overflow-hidden flex-shrink-0">
+                {order.driver.user?.avatar ? (
+                  <img
+                    src={order.driver.user.avatar}
+                    alt={order.driver.user?.name || 'Driver'}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <>
+                    <span className="text-lg">🏍️</span>
+                  </>
+                )}
               </div>
               <div className="flex-1">
                 <h3 className="font-semibold">{order.driver.user?.name || 'Driver'}</h3>
@@ -367,7 +485,6 @@ export function CustomerOrderTracking() {
           <CardTitle className="text-base sm:text-lg">Detail Pesanan</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
-          {/* Order Items (only for food orders) */}
           {!isCourier && order.items && order.items.length > 0 && (
             <>
               {order.items.map((item) => (
@@ -382,7 +499,6 @@ export function CustomerOrderTracking() {
             </>
           )}
 
-          {/* Courier item info in cost breakdown */}
           {isCourier && order.notes && (
             <>
               <div className="flex justify-between text-sm">
@@ -429,6 +545,18 @@ export function CustomerOrderTracking() {
         </CardContent>
       </Card>
 
+      {/* Rating Floating Button for Delivered Orders */}
+      {canRate && (
+        <div className="fixed bottom-20 right-4 z-40">
+          <Button
+            className="bg-yellow-500 hover:bg-yellow-600 text-white rounded-full h-14 w-14 shadow-lg shadow-yellow-500/30 flex items-center justify-center p-0"
+            onClick={openRatingDialog}
+          >
+            <Star className="h-6 w-6 fill-current" />
+          </Button>
+        </div>
+      )}
+
       {/* Cancel Order Dialog */}
       <AlertDialog open={cancelDialogOpen} onOpenChange={setCancelDialogOpen}>
         <AlertDialogContent>
@@ -463,6 +591,117 @@ export function CustomerOrderTracking() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Rating Dialog */}
+      <Dialog open={ratingDialogOpen} onOpenChange={setRatingDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+              Beri Rating Pesanan
+            </DialogTitle>
+            <DialogDescription>
+              Bagikan pengalaman Anda untuk pesanan #{order.orderNumber}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6 py-2">
+            {/* Merchant Rating (food orders only) */}
+            {!isCourier && order.merchant && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    {order.merchant.logo ? (
+                      <img src={order.merchant.logo} alt={order.merchant.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <span>🏪</span>
+                    )}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm">{order.merchant.name}</p>
+                    <p className="text-xs text-gray-500">Merchant</p>
+                  </div>
+                </div>
+                <div className="pl-1">
+                  <p className="text-xs text-gray-500 mb-1.5">Rating Merchant</p>
+                  <StarRating value={merchantRating} onChange={setMerchantRating} />
+                </div>
+                {merchantRating > 0 && (
+                  <Textarea
+                    placeholder="Tulis review untuk merchant (opsional)..."
+                    className="text-sm resize-none"
+                    rows={2}
+                    value={merchantReview}
+                    onChange={(e) => setMerchantReview(e.target.value)}
+                  />
+                )}
+              </div>
+            )}
+
+            {/* Driver Rating */}
+            {order.driver && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    {order.driver.user?.avatar ? (
+                      <img src={order.driver.user.avatar} alt={order.driver.user?.name || 'Driver'} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-sm">🏍️</span>
+                    )}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm">{order.driver.user?.name || 'Driver'}</p>
+                    <p className="text-xs text-gray-500">
+                      {order.driver.vehicleType} {order.driver.vehiclePlate ? `• ${order.driver.vehiclePlate}` : ''}
+                    </p>
+                  </div>
+                </div>
+                <div className="pl-1">
+                  <p className="text-xs text-gray-500 mb-1.5">Rating Driver</p>
+                  <StarRating value={driverRating} onChange={setDriverRating} />
+                </div>
+                {driverRating > 0 && (
+                  <Textarea
+                    placeholder="Tulis review untuk driver (opsional)..."
+                    className="text-sm resize-none"
+                    rows={2}
+                    value={driverReview}
+                    onChange={(e) => setDriverReview(e.target.value)}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+
+          <DialogFooter className="flex-col sm:flex-row gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setRatingDialogOpen(false)}
+              disabled={submittingRating}
+              className="mt-0"
+            >
+              Nanti Saja
+            </Button>
+            <Button
+              onClick={handleSubmitRating}
+              disabled={submittingRating}
+              className="bg-yellow-500 hover:bg-yellow-600 text-white gap-2"
+            >
+              {submittingRating ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Mengirim...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4" />
+                  Kirim Rating
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

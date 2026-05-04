@@ -161,6 +161,8 @@ export interface Order {
   estimatedDistance?: number;
   estimatedTime?: number;
   notes?: string;
+  ratedByCustomer?: boolean;
+  ratedByDriver?: boolean;
   createdAt: string;
   customer?: CustomerProfile;
   merchant?: MerchantProfile;

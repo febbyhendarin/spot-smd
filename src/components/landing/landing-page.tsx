@@ -283,7 +283,7 @@ export function LandingPage() {
 
           <p className="mt-6 text-base sm:text-lg md:text-xl text-blue-100/90 max-w-3xl mx-auto leading-relaxed animate-fade-in-delay-1">
             Pesan makanan favorit, kirim paket, dan nikmati layanan kurir terpercaya di{' '}
-            <strong className="text-white">Samarinda</strong>, <strong className="text-white">Balikpapan</strong>,{' '}
+            <strong className="text-white">Balikpapan</strong>,{' '}
             <strong className="text-white">Tenggarong</strong>, dan <strong className="text-white">Bandung</strong>.
           </p>
 
@@ -444,9 +444,8 @@ export function LandingPage() {
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
-              { name: 'Samarinda', subtitle: 'Ibu kota Kalimantan Timur', color: 'from-blue-500 to-blue-600' },
               { name: 'Balikpapan', subtitle: 'Kota minyak & gateway Borneo', color: 'from-emerald-500 to-emerald-600' },
               { name: 'Tenggarong', subtitle: 'Kota raja & wisata sejarah Kutai', color: 'from-amber-500 to-amber-600' },
               { name: 'Bandung', subtitle: 'Paris van Java & kota kreatif', color: 'from-purple-500 to-purple-600' },
