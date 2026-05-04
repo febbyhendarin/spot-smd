@@ -105,25 +105,25 @@ export async function POST(request: NextRequest) {
         const maxReasonableDistance = straightLineMeters * 3;
         if (osrmDistance <= maxReasonableDistance) {
           routePolyline = route.geometry;
-          estimatedDistance = osrmDistance;
-          estimatedTime = route.duration;
+          estimatedDistance = Math.round(osrmDistance);
+          estimatedTime = Math.round(route.duration);
         } else {
-          estimatedDistance = straightLineMeters * 1.3;
-          estimatedTime = (estimatedDistance / 1000) / 25 * 3600;
+          estimatedDistance = Math.round(straightLineMeters * 1.3);
+          estimatedTime = Math.round((estimatedDistance / 1000) / 25 * 3600);
         }
         const distanceKm = estimatedDistance / 1000;
         deliveryFee = baseDeliveryFee + (distanceKm * perKmRate);
         deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
       } else {
-        estimatedDistance = straightLineMeters * 1.3;
-        estimatedTime = (estimatedDistance / 1000) / 25 * 3600;
+        estimatedDistance = Math.round(straightLineMeters * 1.3);
+        estimatedTime = Math.round((estimatedDistance / 1000) / 25 * 3600);
         const distanceKm = estimatedDistance / 1000;
         deliveryFee = baseDeliveryFee + (distanceKm * perKmRate);
         deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
       }
     } catch {
-      estimatedDistance = straightLineMeters * 1.3;
-      estimatedTime = (estimatedDistance / 1000) / 25 * 3600;
+      estimatedDistance = Math.round(straightLineMeters * 1.3);
+      estimatedTime = Math.round((estimatedDistance / 1000) / 25 * 3600);
       const distanceKm = estimatedDistance / 1000;
       deliveryFee = baseDeliveryFee + (distanceKm * perKmRate);
       deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
