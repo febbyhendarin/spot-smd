@@ -146,3 +146,29 @@
   z-index: 1;
   border-radius: 0.5rem;
 }
+
+/* CSS animations for landing page (replaces framer-motion) */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); opacity: 0.15; }
+  50% { transform: translateY(-12px); opacity: 0.35; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.7s ease-out both;
+}
+.animate-fade-in-delay-1 {
+  animation: fade-in 0.7s ease-out 0.15s both;
+}
+.animate-fade-in-delay-2 {
+  animation: fade-in 0.7s ease-out 0.3s both;
+}
+.animate-fade-in-delay-3 {
+  animation: fade-in 0.7s ease-out 0.5s both;
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
