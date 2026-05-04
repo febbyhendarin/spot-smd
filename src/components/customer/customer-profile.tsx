@@ -20,7 +20,7 @@ import {
 import { toast } from 'sonner';
 
 export function CustomerProfile() {
-  const { user, navigate, logout } = useAppStore();
+  const { user, navigate, logout, setCustomerZone } = useAppStore();
   const [profile, setProfile] = useState<CustomerProfile | null>(null);
   const [zones, setZones] = useState<ZoneCity[]>([]);
   const [loading, setLoading] = useState(true);
@@ -50,6 +50,10 @@ export function CustomerProfile() {
         ]);
         setProfile(profileData.profile);
         setZones((zonesData.zones || []).filter(z => z.isActive));
+        // Sync zone to global store
+        if (profileData.profile?.zoneCityId && profileData.profile?.zoneCity?.name) {
+          setCustomerZone(profileData.profile.zoneCityId, profileData.profile.zoneCity.name);
+        }
       } catch {
         toast.error('Gagal memuat profil');
       } finally {
@@ -120,6 +124,10 @@ export function CustomerProfile() {
       await api.put('/auth/me', { zoneCityId });
       const data = await api.get<{ profile: CustomerProfile }>('/auth/me');
       setProfile(data.profile);
+      // Update global store so Home/Search/Navbar reflect the new city immediately
+      if (data.profile?.zoneCityId && data.profile?.zoneCity?.name) {
+        setCustomerZone(data.profile.zoneCityId, data.profile.zoneCity.name);
+      }
       toast.success('Kota berhasil diubah');
     } catch {
       toast.error('Gagal mengubah kota');

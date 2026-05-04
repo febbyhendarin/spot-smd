@@ -9,7 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { MerchantProfile } from '@/lib/types';
-import { Search, ArrowLeft, Star, Clock, ChevronRight, SlidersHorizontal } from 'lucide-react';
+import { Search, ArrowLeft, Star, Clock, ChevronRight, SlidersHorizontal, MapPin } from 'lucide-react';
 
 const SORT_OPTIONS = [
   { value: 'nearest', label: 'Terdekat' },
@@ -18,7 +18,7 @@ const SORT_OPTIONS = [
 ];
 
 export function CustomerSearch() {
-  const { navigate, setSelectedMerchantId } = useAppStore();
+  const { navigate, setSelectedMerchantId, customerZoneCityId, customerZoneCityName, setCustomerZone } = useAppStore();
   const [query, setQuery] = useState(() => sessionStorage.getItem('spot-search-query') || '');
   const [merchants, setMerchants] = useState<MerchantProfile[]>([]);
   const [loading, setLoading] = useState(false);
@@ -26,21 +26,42 @@ export function CustomerSearch() {
   const [sortBy, setSortBy] = useState('nearest');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [zoneCityId, setZoneCityId] = useState<string>('');
+  const [zoneCityName, setZoneCityName] = useState<string>('');
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Clear stored search query on mount
+  // Initialize: get stored search + fetch user zone
   useEffect(() => {
     const stored = sessionStorage.getItem('spot-search-query');
     if (stored) {
       setQuery(stored);
       sessionStorage.removeItem('spot-search-query');
     }
-    inputRef.current?.focus();
-    // Fetch user zone
-    api.get<{ profile: any }>('/auth/me').then(data => {
-      if (data.profile?.zoneCityId) setZoneCityId(data.profile.zoneCityId);
-    }).catch(() => {});
+
+    // Get zone from store or API
+    const initZone = async () => {
+      let zid = customerZoneCityId;
+      let zname = customerZoneCityName;
+
+      if (!zid) {
+        try {
+          const data = await api.get<{ profile: any }>('/auth/me');
+          if (data.profile?.zoneCityId) {
+            zid = data.profile.zoneCityId;
+            zname = data.profile.zoneCity?.name;
+            setCustomerZone(zid, zname);
+          }
+        } catch {}
+      }
+
+      if (zid) {
+        setZoneCityId(zid);
+        setZoneCityName(zname || '');
+      }
+      inputRef.current?.focus();
+    };
+
+    initZone();
   }, []);
 
   const searchMerchants = useCallback(async (searchQuery: string) => {
@@ -52,8 +73,12 @@ export function CustomerSearch() {
     setLoading(true);
     setHasSearched(true);
     try {
+      // Always filter by customer's active city
+      const zid = zoneCityId || customerZoneCityId || '';
       let url = `/merchants?search=${encodeURIComponent(searchQuery)}`;
-      if (zoneCityId) url += `&zoneCityId=${zoneCityId}`;
+      if (zid) url += `&zoneCityId=${zid}`;
+      url += '&limit=50';
+
       const data = await api.get<{ merchants: MerchantProfile[] }>(url);
       let results = data.merchants || [];
 
@@ -70,7 +95,7 @@ export function CustomerSearch() {
     } finally {
       setLoading(false);
     }
-  }, [zoneCityId, sortBy]);
+  }, [zoneCityId, customerZoneCityId, sortBy]);
 
   // Debounced search
   useEffect(() => {
@@ -83,6 +108,13 @@ export function CustomerSearch() {
     };
   }, [query, searchMerchants]);
 
+  // Re-search when sort changes
+  useEffect(() => {
+    if (hasSearched && query) {
+      searchMerchants(query);
+    }
+  }, [sortBy]);
+
   const handleMerchantClick = (merchant: MerchantProfile) => {
     setSelectedMerchantId(merchant.id);
     navigate('customer-merchant-detail');
@@ -91,18 +123,14 @@ export function CustomerSearch() {
   const handleCategoryFilter = (category: string) => {
     if (activeCategory === category) {
       setActiveCategory(null);
-      searchMerchants(query);
+      setQuery('');
     } else {
       setActiveCategory(category);
-      const newQuery = category;
-      setQuery(newQuery);
-      searchMerchants(newQuery);
+      setQuery(category);
     }
   };
 
-  const handleSort = (value: string) => {
-    setSortBy(value);
-  };
+  const displayCity = zoneCityName || customerZoneCityName;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-4 space-y-4">
@@ -123,6 +151,16 @@ export function CustomerSearch() {
         </div>
       </div>
 
+      {/* Zone indicator */}
+      {displayCity && (
+        <div className="flex items-center gap-2">
+          <Badge variant="outline" className="bg-blue-50 border-blue-200 text-blue-700 gap-1 py-0.5 text-xs">
+            <MapPin className="h-3 w-3" />
+            {displayCity}
+          </Badge>
+        </div>
+      )}
+
       {/* Filters */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4">
         {['Sembreak', 'Nasi Goreng', 'Bakso', 'Ayam', 'Mie', 'Minuman'].map(cat => (
@@ -141,7 +179,7 @@ export function CustomerSearch() {
             <SlidersHorizontal className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-500 pointer-events-none" />
             <select
               value={sortBy}
-              onChange={(e) => handleSort(e.target.value)}
+              onChange={(e) => setSortBy(e.target.value)}
               className="text-sm border rounded-md pl-8 pr-3 py-1.5 bg-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {SORT_OPTIONS.map(opt => (
@@ -164,7 +202,8 @@ export function CustomerSearch() {
           <div className="text-5xl mb-4">🔍</div>
           <h3 className="text-lg font-semibold text-gray-700">Tidak ada hasil</h3>
           <p className="text-gray-500 mt-1 text-sm">
-            Coba cari dengan kata kunci lain atau ubah filter
+            Coba cari dengan kata kunci lain
+            {displayCity && ` di ${displayCity}`}
           </p>
         </div>
       ) : !hasSearched ? (
@@ -173,6 +212,7 @@ export function CustomerSearch() {
           <h3 className="text-lg font-semibold text-gray-700">Temukan Makanan Favorit</h3>
           <p className="text-gray-500 mt-1 text-sm">
             Ketik nama makanan atau restoran untuk mulai mencari
+            {displayCity && ` di ${displayCity}`}
           </p>
         </div>
       ) : (

@@ -1,30 +1,22 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { useAppStore } from '@/store/app-store';
 import { useCartStore } from '@/store/cart-store';
-import { api } from '@/lib/api';
 import {
   Search, ShoppingCart, Clock, User, MapPin, Menu, X, Home, LogOut
 } from 'lucide-react';
 
 export function CustomerNavbar() {
-  const { navigate, logout } = useAppStore();
+  const { navigate, logout, customerZoneCityName } = useAppStore();
   const { getItemCount } = useCartStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [profile, setProfile] = useState<any>(null);
-
-  useEffect(() => {
-    api.get<{ profile: any }>('/auth/me').then((data) => {
-      setProfile(data.profile);
-    }).catch(() => {});
-  }, []);
 
   const itemCount = getItemCount();
-  const cityName = profile?.zoneCity?.name || 'Pilih Kota';
+  const cityName = customerZoneCityName || 'Pilih Kota';
 
   const handleLogout = () => {
     logout();

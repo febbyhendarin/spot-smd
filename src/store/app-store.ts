@@ -24,6 +24,11 @@ interface AppState {
   appSettings: AppSettings | null;
   setAppSettings: (settings: AppSettings) => void;
 
+  // Customer zone
+  customerZoneCityId: string | null;
+  customerZoneCityName: string | null;
+  setCustomerZone: (id: string | null, name: string | null) => void;
+
   // Selected items for navigation
   selectedMerchantId: string | null;
   setSelectedMerchantId: (id: string | null) => void;
@@ -54,6 +59,10 @@ export const useAppStore = create<AppState>()(
       appSettings: null,
       setAppSettings: (settings) => set({ appSettings: settings }),
 
+      customerZoneCityId: null,
+      customerZoneCityName: null,
+      setCustomerZone: (id, name) => set({ customerZoneCityId: id, customerZoneCityName: name }),
+
       selectedMerchantId: null,
       setSelectedMerchantId: (id) => set({ selectedMerchantId: id }),
       selectedOrderId: null,
@@ -66,6 +75,8 @@ export const useAppStore = create<AppState>()(
         user: state.user,
         isAuthenticated: state.isAuthenticated,
         currentPage: state.currentPage,
+        customerZoneCityId: state.customerZoneCityId,
+        customerZoneCityName: state.customerZoneCityName,
       }),
     }
   )

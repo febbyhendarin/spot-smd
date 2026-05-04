@@ -10,7 +10,7 @@ import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
 import type { MerchantProfile, Promo } from '@/lib/types';
 import {
-  Search, Star, Clock, ChevronRight, Gift, Utensils,
+  Search, Star, Clock, ChevronRight, Gift, Utensils, MapPin,
 } from 'lucide-react';
 
 const CATEGORIES = [
@@ -27,7 +27,7 @@ function formatCurrency(amount: number): string {
 }
 
 export function CustomerHome() {
-  const { user, navigate, setSelectedMerchantId } = useAppStore();
+  const { user, navigate, setSelectedMerchantId, customerZoneCityId, customerZoneCityName, setCustomerZone } = useAppStore();
   const [promos, setPromos] = useState<Promo[]>([]);
   const [merchants, setMerchants] = useState<MerchantProfile[]>([]);
   const [profile, setProfile] = useState<any>(null);
@@ -36,21 +36,29 @@ export function CustomerHome() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const [profileData, promosData, merchantsData] = await Promise.all([
-          api.get<{ profile: any }>('/auth/me').catch(() => ({ profile: null })),
-          api.get<{ promos: Promo[] }>('/promos').catch(() => ({ promos: [] })),
-          api.get<{ merchants: MerchantProfile[] }>('/merchants?zoneCityId=' + (profile?.zoneCityId || '')).catch(() => ({ merchants: [] })),
-        ]);
-        if (profileData.profile) setProfile(profileData.profile);
-        const activePromos = promosData.promos?.filter(p => p.isActive !== false).slice(0, 3) || [];
-        setPromos(activePromos);
-        // If we now have zoneCityId and merchants are empty, refetch
-        if (!merchantsData.merchants?.length && profileData.profile?.zoneCityId) {
-          const mRes = await api.get<{ merchants: MerchantProfile[] }>(`/merchants?zoneCityId=${profileData.profile.zoneCityId}`);
-          setMerchants(mRes.merchants || []);
-        } else {
-          setMerchants(merchantsData.merchants || []);
+        // 1) Fetch profile first to get zoneCityId
+        const profileData = await api.get<{ profile: any }>('/auth/me').catch(() => ({ profile: null }));
+        if (profileData.profile) {
+          setProfile(profileData.profile);
+          if (profileData.profile.zoneCityId && profileData.profile.zoneCity?.name) {
+            setCustomerZone(profileData.profile.zoneCityId, profileData.profile.zoneCity.name);
+          }
         }
+
+        // 2) Determine the zoneCityId to use for filtering
+        const zoneId = profileData.profile?.zoneCityId || customerZoneCityId || '';
+
+        // 3) Fetch promos and merchants in parallel
+        const [promosData, merchantsData] = await Promise.all([
+          api.get<Promo[]>('/promos').catch(() => []),
+          api.get<{ merchants: MerchantProfile[] }>(`/merchants?zoneCityId=${zoneId}&limit=50`).catch(() => ({ merchants: [] })),
+        ]);
+
+        const activePromos = (promosData || [])
+          .filter((p: Promo) => p.isActive !== false)
+          .slice(0, 3);
+        setPromos(activePromos);
+        setMerchants(merchantsData.merchants || []);
       } catch {
         // silent
       } finally {
@@ -62,7 +70,6 @@ export function CustomerHome() {
 
   const handleCategoryClick = (categoryName: string) => {
     useAppStore.getState().navigate('customer-search');
-    // Store the search query in a temporary location - use sessionStorage
     sessionStorage.setItem('spot-search-query', categoryName);
   };
 
@@ -71,24 +78,49 @@ export function CustomerHome() {
     navigate('customer-merchant-detail');
   };
 
+  const displayCity = customerZoneCityName || profile?.zoneCity?.name;
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-500 rounded-2xl p-6 text-white">
-        <h1 className="text-2xl font-bold">Selamat Datang, {user?.name?.split(' ')[0] || 'User'}! 👋</h1>
-        <p className="text-blue-100 mt-1">
-          <span className="flex items-center gap-1">
-            📍 {profile?.zoneCity?.name || user?.name || 'Pilih kota Anda'}
-          </span>
-        </p>
-        <Button
-          className="mt-4 bg-white text-blue-600 hover:bg-blue-50 gap-2"
-          onClick={() => navigate('customer-search')}
-        >
-          <Search className="h-4 w-4" />
-          Cari makanan atau restoran...
-        </Button>
+      <div className="bg-gradient-to-r from-blue-600 to-blue-500 rounded-2xl p-6 text-white relative overflow-hidden">
+        {/* Decorative circles */}
+        <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-white/10 blur-xl" />
+        <div className="absolute bottom-2 right-16 w-20 h-20 rounded-full bg-blue-400/20 blur-lg" />
+
+        <div className="relative z-10">
+          <h1 className="text-2xl font-bold">Selamat Datang, {user?.name?.split(' ')[0] || 'User'}! 👋</h1>
+          {displayCity ? (
+            <button
+              className="mt-2 flex items-center gap-1.5 text-blue-100 hover:text-white transition-colors"
+              onClick={() => navigate('customer-profile')}
+            >
+              <MapPin className="h-4 w-4" />
+              <span className="font-medium">{displayCity}</span>
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <p className="mt-2 text-blue-100">Pilih kota Anda untuk melihat restoran terdekat</p>
+          )}
+          <Button
+            className="mt-4 bg-white text-blue-600 hover:bg-blue-50 gap-2 shadow-md"
+            onClick={() => navigate('customer-search')}
+          >
+            <Search className="h-4 w-4" />
+            Cari makanan atau restoran...
+          </Button>
+        </div>
       </div>
+
+      {/* City Filter Indicator */}
+      {displayCity && (
+        <div className="flex items-center gap-2 px-1">
+          <Badge variant="outline" className="bg-blue-50 border-blue-200 text-blue-700 gap-1.5 py-1">
+            <MapPin className="h-3 w-3" />
+            Menampilkan merchant di <strong>{displayCity}</strong>
+          </Badge>
+        </div>
+      )}
 
       {/* Promo Cards */}
       {!loading && promos.length > 0 && (
@@ -155,7 +187,16 @@ export function CustomerHome() {
 
       {/* Nearby Merchants */}
       <div>
-        <h2 className="text-lg font-bold mb-3">Restoran Terdekat</h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-bold">
+            {displayCity ? `Restoran di ${displayCity}` : 'Restoran Terdekat'}
+          </h2>
+          {!displayCity && (
+            <Button variant="ghost" size="sm" className="text-blue-600 text-sm" onClick={() => navigate('customer-profile')}>
+              Pilih Kota
+            </Button>
+          )}
+        </div>
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3, 4].map(i => (
@@ -165,9 +206,13 @@ export function CustomerHome() {
         ) : merchants.length === 0 ? (
           <Card className="p-8 text-center">
             <p className="text-4xl mb-2">🏪</p>
-            <p className="text-gray-500">Belum ada restoran di kota Anda</p>
+            <p className="text-gray-500">
+              {displayCity
+                ? 'Belum ada restoran di kota ini'
+                : 'Pilih kota terlebih dahulu untuk melihat restoran'}
+            </p>
             <Button variant="link" className="text-blue-600 mt-2" onClick={() => navigate('customer-profile')}>
-              Pilih kota lain
+              {displayCity ? 'Ganti Kota' : 'Pilih Kota'}
             </Button>
           </Card>
         ) : (
@@ -203,6 +248,9 @@ export function CustomerHome() {
                           <Clock className="h-3.5 w-3.5" />
                           15-30 min
                         </span>
+                        {merchant.zoneCity && (
+                          <span className="text-blue-500">{merchant.zoneCity.name}</span>
+                        )}
                       </div>
                     </div>
                     <ChevronRight className="h-5 w-5 text-gray-400 self-center flex-shrink-0" />
