@@ -1,0 +1,359 @@
+'use client';
+
+import { useEffect, useState, useCallback, useRef } from 'react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { api } from '@/lib/api';
+import { useAppStore } from '@/store/app-store';
+import { ORDER_STATUSES } from '@/lib/constants';
+import type { Order, OrderStatus } from '@/lib/types';
+import { toast } from 'sonner';
+import {
+  ShoppingBag,
+  CheckCircle,
+  XCircle,
+  ChefHat,
+  PackageCheck,
+  MessageCircle,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  MapPin,
+} from 'lucide-react';
+
+const formatRp = (n: number) =>
+  new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
+
+const formatTime = (iso: string) =>
+  new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+type ExtendedOrder = Order & {
+  customer?: { id: string; userId: string; user?: { id: string; name: string; phone?: string; avatar?: string } };
+  items?: {
+    id: string;
+    quantity: number;
+    price: number;
+    notes?: string;
+    menuItem?: { id: string; name: string; price: number };
+  }[];
+}
+
+const filterTabs = [
+  { value: 'all', label: 'Semua' },
+  { value: 'PENDING', label: 'Baru' },
+  { value: 'ACCEPTED_MERCHANT,PREPARING', label: 'Diproses' },
+  { value: 'READY', label: 'Siap' },
+  { value: 'DELIVERED', label: 'Selesai' },
+] as const;
+
+const getStatusBadge = (status: string) => {
+  const s = ORDER_STATUSES.find((o) => o.value === status);
+  return s ? s.color : 'bg-gray-100 text-gray-800';
+};
+
+const getStatusLabel = (status: string) => {
+  const s = ORDER_STATUSES.find((o) => o.value === status);
+  return s ? s.label : status;
+};
+
+export function MerchantOrders() {
+  const { navigate, setSelectedOrderId } = useAppStore();
+  const [orders, setOrders] = useState<ExtendedOrder[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  const fetchOrders = useCallback(async () => {
+    try {
+      const data = await api.get<{ orders: ExtendedOrder[] }>('/orders?limit=50');
+      setOrders(data.orders || []);
+    } catch {
+      // silently fail on auto-refresh
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchOrders();
+    // Auto-refresh every 5 seconds
+    intervalRef.current = setInterval(fetchOrders, 5000);
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [fetchOrders]);
+
+  const updateStatus = async (orderId: string, status: string) => {
+    setUpdatingId(orderId);
+    try {
+      await api.post(`/orders/${orderId}/status`, { status });
+      toast.success(`Status pesanan diperbarui ke ${getStatusLabel(status)}`);
+      await fetchOrders();
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Gagal memperbarui status';
+      toast.error(message);
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const openChat = (orderId: string) => {
+    setSelectedOrderId(orderId);
+    navigate('merchant-chat');
+  };
+
+  const filteredOrders = orders.filter((order) => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter.includes(',')) {
+      return activeFilter.split(',').includes(order.status);
+    }
+    return order.status === activeFilter;
+  });
+
+  // Counts per tab
+  const getCount = (filter: string) => {
+    if (filter === 'all') return orders.length;
+    if (filter.includes(',')) {
+      return orders.filter((o) => filter.split(',').includes(o.status)).length;
+    }
+    return orders.filter((o) => o.status === filter).length;
+  };
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <h1 className="text-2xl font-bold">Pesanan</h1>
+        <div className="flex gap-2">
+          {[...Array(5)].map((_, i) => (
+            <Skeleton key={i} className="h-9 w-20" />
+          ))}
+        </div>
+        {[...Array(3)].map((_, i) => (
+          <Skeleton key={i} className="h-32 rounded-xl" />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">Pesanan</h1>
+
+      {/* Filter Tabs */}
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {filterTabs.map((tab) => (
+          <Button
+            key={tab.value}
+            variant={activeFilter === tab.value ? 'default' : 'outline'}
+            size="sm"
+            className="shrink-0"
+            onClick={() => setActiveFilter(tab.value)}
+          >
+            {tab.label}
+            <Badge
+              variant={activeFilter === tab.value ? 'secondary' : 'outline'}
+              className="ml-1.5 text-[10px] h-5 min-w-5 px-1.5"
+            >
+              {getCount(tab.value)}
+            </Badge>
+          </Button>
+        ))}
+      </div>
+
+      {/* Orders List */}
+      {filteredOrders.length === 0 ? (
+        <Card>
+          <CardContent className="py-16 text-center">
+            <ShoppingBag className="h-12 w-12 mx-auto text-muted-foreground/40 mb-3" />
+            <p className="text-muted-foreground">Tidak ada pesanan</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-3">
+          {filteredOrders.map((order) => {
+            const isExpanded = expandedId === order.id;
+            const isUpdating = updatingId === order.id;
+            const isPending = order.status === 'PENDING';
+            const isAccepted = order.status === 'ACCEPTED_MERCHANT';
+            const isPreparing = order.status === 'PREPARING';
+            const isActive = !['DELIVERED', 'CANCELLED'].includes(order.status);
+
+            return (
+              <Card key={order.id} className={`overflow-hidden transition-all ${isPending ? 'border-yellow-300 bg-yellow-50/30' : ''}`}>
+                {/* Order Header */}
+                <div
+                  className="p-4 cursor-pointer hover:bg-gray-50/50 transition-colors"
+                  onClick={() => setExpandedId(isExpanded ? null : order.id)}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 ${isPending ? 'bg-yellow-100' : 'bg-blue-50'}`}>
+                        {isPending ? (
+                          <Clock className="h-5 w-5 text-yellow-600" />
+                        ) : (
+                          <ShoppingBag className="h-5 w-5 text-blue-600" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <p className="font-semibold text-sm">#{order.orderNumber.slice(-8)}</p>
+                          <Badge variant="secondary" className={`text-[10px] ${getStatusBadge(order.status)}`}>
+                            {getStatusLabel(order.status)}
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {order.customer?.user?.name || 'Customer'} · {formatTime(order.createdAt)} · {formatDate(order.createdAt)}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <p className="font-bold text-sm">{formatRp(order.total)}</p>
+                      <Button variant="ghost" size="icon" className="h-7 w-7">
+                        {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Expanded Details */}
+                {isExpanded && (
+                  <div className="border-t px-4 py-3 space-y-3 bg-gray-50/50">
+                    {/* Items */}
+                    <div>
+                      <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Item Pesanan</p>
+                      <div className="space-y-1.5">
+                        {order.items?.map((item) => (
+                          <div key={item.id} className="flex justify-between text-sm">
+                            <div className="min-w-0">
+                              <span className="font-medium">{item.menuItem?.name || 'Menu Item'}</span>
+                              <span className="text-muted-foreground"> x{item.quantity}</span>
+                              {item.notes && (
+                                <p className="text-xs text-muted-foreground italic truncate">Catatan: {item.notes}</p>
+                              )}
+                            </div>
+                            <span className="shrink-0 ml-2">{formatRp(item.price * item.quantity)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Price Breakdown */}
+                    <div className="border-t pt-2 space-y-1 text-sm">
+                      <div className="flex justify-between text-muted-foreground">
+                        <span>Subtotal</span>
+                        <span>{formatRp(order.subtotal)}</span>
+                      </div>
+                      <div className="flex justify-between text-muted-foreground">
+                        <span>Ongkos Kirim</span>
+                        <span>{formatRp(order.deliveryFee)}</span>
+                      </div>
+                      <div className="flex justify-between text-muted-foreground">
+                        <span>Pajak</span>
+                        <span>{formatRp(order.tax)}</span>
+                      </div>
+                      <div className="flex justify-between text-muted-foreground">
+                        <span>Biaya Layanan</span>
+                        <span>{formatRp(order.serviceFee)}</span>
+                      </div>
+                      {order.danaTalangan > 0 && (
+                        <div className="flex justify-between text-muted-foreground">
+                          <span>Dana Talangan</span>
+                          <span>{formatRp(order.danaTalangan)}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between font-bold border-t pt-1">
+                        <span>Total</span>
+                        <span>{formatRp(order.total)}</span>
+                      </div>
+                      <div className="flex justify-between text-muted-foreground text-xs">
+                        <span>Pembayaran</span>
+                        <span>{order.paymentMethod === 'WALLET' ? 'Wallet' : 'Cash'}</span>
+                      </div>
+                    </div>
+
+                    {/* Delivery Info */}
+                    <div className="border-t pt-2 text-xs text-muted-foreground space-y-1">
+                      <div className="flex items-start gap-1.5">
+                        <MapPin className="h-3 w-3 mt-0.5 shrink-0" />
+                        <span>{order.destinationAddress}</span>
+                      </div>
+                      {order.notes && (
+                        <div>
+                          <span className="font-medium">Catatan:</span> {order.notes}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Action Buttons */}
+                    {isActive && (
+                      <div className="border-t pt-3 flex flex-wrap gap-2">
+                        {isPending && (
+                          <>
+                            <Button
+                              size="sm"
+                              className="bg-green-600 hover:bg-green-700"
+                              onClick={() => updateStatus(order.id, 'ACCEPTED_MERCHANT')}
+                              disabled={isUpdating}
+                            >
+                              <CheckCircle className="h-4 w-4 mr-1" />
+                              {isUpdating ? 'Memproses...' : 'Terima Pesanan'}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="destructive"
+                              onClick={() => updateStatus(order.id, 'CANCELLED')}
+                              disabled={isUpdating}
+                            >
+                              <XCircle className="h-4 w-4 mr-1" />
+                              Tolak
+                            </Button>
+                          </>
+                        )}
+                        {isAccepted && (
+                          <Button
+                            size="sm"
+                            className="bg-blue-600 hover:bg-blue-700"
+                            onClick={() => updateStatus(order.id, 'PREPARING')}
+                            disabled={isUpdating}
+                          >
+                            <ChefHat className="h-4 w-4 mr-1" />
+                            {isUpdating ? 'Memproses...' : 'Mulai Persiapan'}
+                          </Button>
+                        )}
+                        {isPreparing && (
+                          <Button
+                            size="sm"
+                            className="bg-emerald-600 hover:bg-emerald-700"
+                            onClick={() => updateStatus(order.id, 'READY')}
+                            disabled={isUpdating}
+                          >
+                            <PackageCheck className="h-4 w-4 mr-1" />
+                            {isUpdating ? 'Memproses...' : 'Pesanan Siap'}
+                          </Button>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => openChat(order.id)}
+                        >
+                          <MessageCircle className="h-4 w-4 mr-1" />
+                          Chat
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

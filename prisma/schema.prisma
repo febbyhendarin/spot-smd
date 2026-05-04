@@ -1,0 +1,297 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============ CORE MODELS ============
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  phone     String?
+  avatar    String?
+  role      String   @default("CUSTOMER")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customer     Customer?
+  merchant     Merchant?
+  driver       Driver?
+  wallet       Wallet?
+  sentMessages ChatMessage[] @relation("ChatSender")
+}
+
+// ============ ZONE LOCATION ============
+
+model ZoneCity {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  latitude  Float
+  longitude Float
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  kecamatan      ZoneKecamatan[]
+  customers      Customer[]
+  merchants      Merchant[]
+  drivers        Driver[]
+}
+
+model ZoneKecamatan {
+  id        String   @id @default(cuid())
+  name      String
+  cityId    String
+  latitude  Float
+  longitude Float
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  city ZoneCity @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@unique([name, cityId])
+}
+
+// ============ CUSTOMER ============
+
+model Customer {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  zoneCityId String?
+  address    String?
+  latitude   Float?
+  longitude  Float?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  zoneCity ZoneCity? @relation(fields: [zoneCityId], references: [id])
+  orders   Order[]
+}
+
+// ============ MERCHANT ============
+
+model Merchant {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  zoneCityId  String?
+  name        String
+  description String?
+  address     String?
+  latitude    Float?
+  longitude   Float?
+  logo        String?
+  banner      String?
+  isOpen      Boolean  @default(true)
+  rating      Float    @default(0)
+  totalOrders Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  zoneCity      ZoneCity?       @relation(fields: [zoneCityId], references: [id])
+  menuCategories MenuCategory[]
+  menuItems     MenuItem[]
+  orders        Order[]
+}
+
+// ============ DRIVER ============
+
+model Driver {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  zoneCityId   String?
+  vehicleType  String   @default("motorcycle")
+  vehiclePlate String?
+  isOnline     Boolean  @default(false)
+  rating       Float    @default(0)
+  totalOrders  Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  zoneCity ZoneCity? @relation(fields: [zoneCityId], references: [id])
+  orders   Order[]
+}
+
+// ============ MENU & CATEGORIES ============
+
+model MenuCategory {
+  id         String     @id @default(cuid())
+  merchantId String
+  name       String
+  sortOrder  Int        @default(0)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  merchant Merchant  @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  items    MenuItem[]
+}
+
+model MenuItem {
+  id          String  @id @default(cuid())
+  merchantId  String
+  categoryId  String?
+  name        String
+  description String?
+  price       Float
+  image       String?
+  isAvailable Boolean @default(true)
+  totalSold   Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  merchant Merchant      @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  category MenuCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  orderItems OrderItem[]
+}
+
+// ============ ORDERS ============
+
+model Order {
+  id                 String   @id @default(cuid())
+  orderNumber        String   @unique
+  customerId         String
+  merchantId         String
+  driverId           String?
+  status             String   @default("PENDING")
+  subtotal           Float    @default(0)
+  deliveryFee        Float    @default(0)
+  tax                Float    @default(0)
+  serviceFee         Float    @default(0)
+  danaTalangan       Float    @default(0)
+  total              Float    @default(0)
+  paymentMethod      String   @default("WALLET")
+  paymentStatus      String   @default("PENDING")
+  pickupAddress      String
+  pickupLat          Float
+  pickupLng          Float
+  destinationAddress String
+  destinationLat     Float
+  destinationLng     Float
+  routePolyline      String?
+  estimatedDistance   Float?
+  estimatedTime      Int?
+  notes              String?
+  ratedByCustomer    Boolean  @default(false)
+  ratedByDriver      Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  customer     Customer      @relation(fields: [customerId], references: [id])
+  merchant     Merchant      @relation(fields: [merchantId], references: [id])
+  driver       Driver?       @relation(fields: [driverId], references: [id])
+  items        OrderItem[]
+  chatMessages ChatMessage[]
+  statusHistory OrderStatus[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  menuItemId String
+  quantity  Int
+  price     Float
+  notes     String?
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+}
+
+model OrderStatus {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String
+  note      String?
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+// ============ WALLET ============
+
+model Wallet {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  balance   Float    @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions WalletTransaction[]
+}
+
+model WalletTransaction {
+  id          String   @id @default(cuid())
+  walletId    String
+  type        String
+  amount      Float
+  description String?
+  referenceId String?
+  createdAt   DateTime @default(now())
+
+  wallet Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+}
+
+// ============ CHAT ============
+
+model ChatMessage {
+  id         String   @id @default(cuid())
+  orderId    String
+  senderId   String
+  senderRole String
+  message    String
+  createdAt  DateTime @default(now())
+
+  order  Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  sender User  @relation("ChatSender", fields: [senderId], references: [id])
+}
+
+// ============ PROMO ============
+
+model Promo {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  description   String?
+  discountType  String    @default("PERCENTAGE")
+  discountValue Float
+  minOrder      Float     @default(0)
+  maxDiscount   Float?
+  isActive      Boolean   @default(true)
+  validFrom     DateTime?
+  validTo       DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// ============ APP SETTINGS ============
+
+model AppSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============ ACTIVITY LOG ============
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  details   String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+}

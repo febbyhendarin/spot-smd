@@ -1,0 +1,338 @@
+'use client';
+
+import { useEffect, useState, useCallback } from 'react';
+import { api } from '@/lib/api';
+import { useAppStore } from '@/store/app-store';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Settings, Save, RefreshCw, Eye, Smartphone, Building2, Image as ImageIcon, MessageCircle, Globe } from 'lucide-react';
+import { toast } from 'sonner';
+
+interface SettingsMap {
+  [key: string]: string;
+}
+
+export function AdminSettings() {
+  const { setAppSettings } = useAppStore();
+
+  const [settings, setSettings] = useState<SettingsMap>({});
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  // Form values
+  const [appName, setAppName] = useState('');
+  const [slogan, setSlogan] = useState('');
+  const [companyName, setCompanyName] = useState('');
+  const [logo, setLogo] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
+
+  const fetchSettings = useCallback(async () => {
+    try {
+      setLoading(true);
+      const result = await api.get<SettingsMap>('/settings');
+      setSettings(result);
+      setAppName(result.app_name || 'SPOT');
+      setSlogan(result.slogan || '');
+      setCompanyName(result.company_name || '');
+      setLogo(result.logo || '');
+      setWhatsapp(result.whatsapp || '');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Gagal memuat pengaturan');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchSettings();
+  }, [fetchSettings]);
+
+  const handleSave = async () => {
+    if (!appName.trim()) { toast.error('Nama aplikasi wajib diisi'); return; }
+    if (!companyName.trim()) { toast.error('Nama perusahaan wajib diisi'); return; }
+
+    setSaving(true);
+    try {
+      const newSettings: SettingsMap = {
+        app_name: appName.trim(),
+        slogan: slogan.trim(),
+        company_name: companyName.trim(),
+        logo: logo.trim(),
+        whatsapp: whatsapp.trim(),
+      };
+
+      await api.put('/settings', { settings: newSettings });
+
+      // Update store
+      setAppSettings({
+        appName: newSettings.app_name,
+        slogan: newSettings.slogan,
+        companyName: newSettings.company_name,
+        logo: newSettings.logo,
+        whatsapp: newSettings.whatsapp,
+        driverCommission: parseFloat(settings.driver_commission || '0'),
+        merchantCommission: parseFloat(settings.merchant_commission || '0'),
+        taxRate: parseFloat(settings.tax_rate || '0'),
+        serviceFee: parseFloat(settings.service_fee_rate || '0'),
+      });
+
+      toast.success('Pengaturan berhasil disimpan');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Gagal menyimpan pengaturan');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <h1 className="text-2xl font-bold">Pengaturan Aplikasi</h1>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card><CardContent className="p-6 space-y-4">
+            {Array.from({ length: 5 }).map((_, i) => <div key={i}><Skeleton className="h-4 w-32 mb-2" /><Skeleton className="h-10 w-full" /></div>)}
+          </CardContent></Card>
+          <Card><CardContent className="p-6"><Skeleton className="h-48 w-full" /></CardContent></Card>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">Pengaturan Aplikasi</h1>
+          <p className="text-sm text-muted-foreground mt-1">Konfigurasi dasar aplikasi SPOT</p>
+        </div>
+        <Button variant="outline" size="sm" onClick={fetchSettings}>
+          <RefreshCw className="h-4 w-4 mr-1" /> Refresh
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Settings Form */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* App Info */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <div className="bg-blue-50 p-2 rounded-lg"><Globe className="h-5 w-5 text-blue-600" /></div>
+                Informasi Aplikasi
+              </CardTitle>
+              <CardDescription>Informasi dasar yang ditampilkan di aplikasi</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="app-name">Nama Aplikasi</Label>
+                <div className="relative mt-1">
+                  <Settings className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="app-name"
+                    placeholder="SPOT"
+                    value={appName}
+                    onChange={e => setAppName(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">Nama yang ditampilkan di header dan judul aplikasi</p>
+              </div>
+
+              <div>
+                <Label htmlFor="slogan">Slogan</Label>
+                <div className="relative mt-1">
+                  <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="slogan"
+                    placeholder="Semua Kebutuhan Kuliner & Kurir Dalam Satu Aplikasi"
+                    value={slogan}
+                    onChange={e => setSlogan(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">Slogan tagline yang ditampilkan di halaman utama</p>
+              </div>
+
+              <Separator />
+
+              <div>
+                <Label htmlFor="company-name">Nama Perusahaan</Label>
+                <div className="relative mt-1">
+                  <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="company-name"
+                    placeholder="SPOT Technology"
+                    value={companyName}
+                    onChange={e => setCompanyName(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">Nama perusahaan resmi yang ditampilkan di halaman legal</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Branding */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <div className="bg-purple-50 p-2 rounded-lg"><ImageIcon className="h-5 w-5 text-purple-600" /></div>
+                Branding
+              </CardTitle>
+              <CardDescription>Logo dan identitas visual aplikasi</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="logo-url">URL Logo</Label>
+                <div className="relative mt-1">
+                  <ImageIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="logo-url"
+                    placeholder="https://example.com/logo.png"
+                    value={logo}
+                    onChange={e => setLogo(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">URL gambar logo yang digunakan di header dan halaman login</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Contact */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <div className="bg-emerald-50 p-2 rounded-lg"><Smartphone className="h-5 w-5 text-emerald-600" /></div>
+                Kontak
+              </CardTitle>
+              <CardDescription>Informasi kontak untuk customer support</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="whatsapp">Nomor WhatsApp (opsional)</Label>
+                <div className="relative mt-1">
+                  <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="whatsapp"
+                    placeholder="6281234567890"
+                    value={whatsapp}
+                    onChange={e => setWhatsapp(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Nomor WhatsApp untuk customer support. Gunakan format internasional tanpa + (contoh: 6281234567890)
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Save Button */}
+          <Card>
+            <CardContent className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">Perubahan akan langsung berlaku di seluruh aplikasi.</p>
+              <Button onClick={handleSave} disabled={saving} className="w-full sm:w-auto">
+                {saving ? (
+                  <><RefreshCw className="h-4 w-4 mr-2 animate-spin" /> Menyimpan...</>
+                ) : (
+                  <><Save className="h-4 w-4 mr-2" /> Simpan Pengaturan</>
+                )}
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Preview */}
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Eye className="h-5 w-5" />
+                Preview
+              </CardTitle>
+              <CardDescription>Tampilan preview pengaturan saat ini</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* App Header Preview */}
+              <div>
+                <p className="text-xs text-muted-foreground mb-2">Header Aplikasi</p>
+                <div className="bg-white border rounded-xl p-4 shadow-sm">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                      {logo ? (
+                        <img src={logo} alt="Logo" className="w-6 h-6 rounded object-contain" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                      ) : (
+                        <span className="text-white font-bold text-sm">{appName.charAt(0) || 'S'}</span>
+                      )}
+                    </div>
+                    <div>
+                      <span className="font-bold text-lg text-blue-600">{appName || 'SPOT'}</span>
+                      <p className="text-xs text-muted-foreground line-clamp-1">{slogan || 'Belum ada slogan'}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Landing Page Preview */}
+              <div>
+                <p className="text-xs text-muted-foreground mb-2">Halaman Utama</p>
+                <div className="bg-gradient-to-b from-blue-600 to-blue-700 rounded-xl p-4 text-white">
+                  <div className="flex items-center gap-2 mb-2">
+                    {logo ? (
+                      <img src={logo} alt="Logo" className="w-6 h-6 rounded object-contain" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                    ) : (
+                      <div className="w-6 h-6 bg-white rounded-lg flex items-center justify-center">
+                        <span className="text-blue-600 font-bold text-xs">{appName.charAt(0) || 'S'}</span>
+                      </div>
+                    )}
+                    <span className="font-bold">{appName || 'SPOT'}</span>
+                  </div>
+                  <h2 className="text-xl font-bold mb-1">{appName || 'SPOT'}</h2>
+                  <p className="text-blue-100 text-sm">{slogan || 'Belum ada slogan'}</p>
+                </div>
+              </div>
+
+              {/* Info Summary */}
+              <div>
+                <p className="text-xs text-muted-foreground mb-2">Ringkasan</p>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                    <span className="text-muted-foreground">Nama</span>
+                    <span className="font-medium">{appName || '-'}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                    <span className="text-muted-foreground">Slogan</span>
+                    <span className="font-medium text-right max-w-[60%] truncate">{slogan || '-'}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                    <span className="text-muted-foreground">Perusahaan</span>
+                    <span className="font-medium">{companyName || '-'}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                    <span className="text-muted-foreground">WhatsApp</span>
+                    <span className="font-medium">{whatsapp || <span className="text-muted-foreground">Tidak diatur</span>}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded-lg">
+                    <span className="text-muted-foreground">Logo</span>
+                    <span className="font-medium">
+                      {logo ? (
+                        <span className="text-emerald-600">✓ Ada</span>
+                      ) : (
+                        <span className="text-muted-foreground">Tidak ada</span>
+                      )}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

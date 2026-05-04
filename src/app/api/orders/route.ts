@@ -1,0 +1,338 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { db } from '@/lib/db';
+import { getAuthUser } from '@/lib/auth';
+
+export async function GET(request: NextRequest) {
+  try {
+    const authUser = getAuthUser(request);
+    if (!authUser) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { searchParams } = new URL(request.url);
+    const status = searchParams.get('status');
+    const page = parseInt(searchParams.get('page') || '1');
+    const limit = parseInt(searchParams.get('limit') || '20');
+
+    const where: Record<string, unknown> = {};
+
+    // Role-based filtering
+    if (authUser.role === 'CUSTOMER') {
+      const customer = await db.customer.findUnique({ where: { userId: authUser.userId } });
+      if (!customer) {
+        return NextResponse.json({ error: 'Customer profile not found' }, { status: 404 });
+      }
+      where.customerId = customer.id;
+    } else if (authUser.role === 'MERCHANT') {
+      const merchant = await db.merchant.findUnique({ where: { userId: authUser.userId } });
+      if (!merchant) {
+        return NextResponse.json({ error: 'Merchant profile not found' }, { status: 404 });
+      }
+      where.merchantId = merchant.id;
+    } else if (authUser.role === 'DRIVER') {
+      const driver = await db.driver.findUnique({ where: { userId: authUser.userId } });
+      if (!driver) {
+        return NextResponse.json({ error: 'Driver profile not found' }, { status: 404 });
+      }
+      where.driverId = driver.id;
+    }
+    // ADMIN sees all orders - no additional filtering
+
+    if (status) {
+      where.status = status;
+    }
+
+    const skip = (page - 1) * limit;
+
+    const [orders, total] = await Promise.all([
+      db.order.findMany({
+        where,
+        include: {
+          customer: { include: { user: { select: { id: true, name: true, phone: true, avatar: true } } } },
+          merchant: {
+            include: {
+              user: { select: { id: true, name: true } },
+            },
+          },
+          driver: {
+            include: {
+              user: { select: { id: true, name: true, phone: true, avatar: true } },
+            },
+          },
+          items: {
+            include: {
+              menuItem: true,
+            },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+        skip,
+        take: limit,
+      }),
+      db.order.count({ where }),
+    ]);
+
+    return NextResponse.json({
+      orders,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    });
+  } catch (error: unknown) {
+    console.error('List orders error:', error);
+    const message = error instanceof Error ? error.message : 'Internal server error';
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const authUser = getAuthUser(request);
+    if (!authUser) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    if (authUser.role !== 'CUSTOMER') {
+      return NextResponse.json(
+        { error: 'Only customers can create orders' },
+        { status: 403 }
+      );
+    }
+
+    const body = await request.json();
+    const {
+      merchantId,
+      items,
+      destinationAddress,
+      destinationLat,
+      destinationLng,
+      notes,
+      paymentMethod = 'WALLET',
+      danaTalangan = false,
+    } = body;
+
+    // Validate
+    if (!merchantId || !items || !items.length || !destinationAddress) {
+      return NextResponse.json(
+        { error: 'merchantId, items, and destinationAddress are required' },
+        { status: 400 }
+      );
+    }
+
+    // Get customer profile
+    const customer = await db.customer.findUnique({
+      where: { userId: authUser.userId },
+    });
+    if (!customer) {
+      return NextResponse.json({ error: 'Customer profile not found' }, { status: 404 });
+    }
+
+    // Get merchant with location
+    const merchant = await db.merchant.findUnique({
+      where: { id: merchantId },
+    });
+    if (!merchant) {
+      return NextResponse.json({ error: 'Merchant not found' }, { status: 404 });
+    }
+
+    if (!merchant.isOpen) {
+      return NextResponse.json({ error: 'Merchant is currently closed' }, { status: 400 });
+    }
+
+    if (merchant.latitude === null || merchant.longitude === null) {
+      return NextResponse.json(
+        { error: 'Merchant location not available' },
+        { status: 400 }
+      );
+    }
+
+    // Validate menu items and calculate subtotal
+    let subtotal = 0;
+    const orderItemsData: {
+      menuItemId: string;
+      quantity: number;
+      price: number;
+      notes?: string;
+    }[] = [];
+
+    for (const item of items) {
+      const menuItem = await db.menuItem.findUnique({
+        where: { id: item.menuItemId },
+      });
+      if (!menuItem || menuItem.merchantId !== merchantId) {
+        return NextResponse.json(
+          { error: `Menu item ${item.menuItemId} not found` },
+          { status: 404 }
+        );
+      }
+      if (!menuItem.isAvailable) {
+        return NextResponse.json(
+          { error: `Menu item ${menuItem.name} is not available` },
+          { status: 400 }
+        );
+      }
+      if (!item.quantity || item.quantity < 1) {
+        return NextResponse.json(
+          { error: `Invalid quantity for ${menuItem.name}` },
+          { status: 400 }
+        );
+      }
+      subtotal += menuItem.price * item.quantity;
+      orderItemsData.push({
+        menuItemId: item.menuItemId,
+        quantity: item.quantity,
+        price: menuItem.price,
+        notes: item.notes || null,
+      });
+    }
+
+    // Get settings for tax and service fee
+    const settings = await db.appSetting.findMany();
+    const settingsMap: Record<string, string> = {};
+    for (const s of settings) {
+      settingsMap[s.key] = s.value;
+    }
+
+    const taxRate = parseFloat(settingsMap['tax_rate'] || '0');
+    const serviceFeeRate = parseFloat(settingsMap['service_fee_rate'] || '0');
+    const baseDeliveryFee = parseFloat(settingsMap['base_delivery_fee'] || '5000');
+
+    const tax = subtotal * (taxRate / 100);
+    const serviceFee = subtotal * (serviceFeeRate / 100);
+
+    // Calculate delivery fee using OSRM
+    let deliveryFee = baseDeliveryFee;
+    let routePolyline: string | null = null;
+    let estimatedDistance: number | null = null;
+    let estimatedTime: number | null = null;
+
+    try {
+      const pickupLat = merchant.latitude;
+      const pickupLng = merchant.longitude;
+      const destLat = parseFloat(destinationLat);
+      const destLng = parseFloat(destinationLng);
+
+      const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${pickupLng},${pickupLat};${destLng},${destLat}?overview=full&geometries=polyline`;
+      const osrmResponse = await fetch(osrmUrl);
+      const osrmData = await osrmResponse.json();
+
+      if (osrmData.code === 'Ok' && osrmData.routes?.length > 0) {
+        const route = osrmData.routes[0];
+        routePolyline = route.geometry;
+        estimatedDistance = route.distance; // meters
+        estimatedTime = route.duration; // seconds
+
+        // Delivery fee based on distance (base + per km)
+        const distanceKm = estimatedDistance / 1000;
+        deliveryFee = baseDeliveryFee + (distanceKm * parseFloat(settingsMap['delivery_fee_per_km'] || '2000'));
+      }
+    } catch (osrmError) {
+      console.warn('OSRM fetch failed, using base delivery fee:', osrmError);
+    }
+
+    const danaTalanganFee = danaTalangan ? (subtotal + deliveryFee + tax + serviceFee) * 0.05 : 0;
+    const total = subtotal + deliveryFee + tax + serviceFee + danaTalanganFee;
+
+    // Generate order number
+    const orderNumber = `SPOT-${Date.now()}`;
+
+    // Check wallet balance if paying with wallet
+    if (paymentMethod === 'WALLET') {
+      const wallet = await db.wallet.findUnique({ where: { userId: authUser.userId } });
+      if (!wallet || wallet.balance < total) {
+        return NextResponse.json(
+          { error: 'Insufficient wallet balance' },
+          { status: 400 }
+        );
+      }
+    }
+
+    // Create order in transaction
+    const order = await db.$transaction(async (tx) => {
+      // Create order
+      const newOrder = await tx.order.create({
+        data: {
+          orderNumber,
+          customerId: customer.id,
+          merchantId,
+          status: 'PENDING',
+          subtotal,
+          deliveryFee,
+          tax,
+          serviceFee,
+          danaTalangan: danaTalanganFee,
+          total,
+          paymentMethod,
+          paymentStatus: paymentMethod === 'WALLET' ? 'PAID' : 'PENDING',
+          pickupAddress: merchant.address || 'Merchant Location',
+          pickupLat: merchant.latitude,
+          pickupLng: merchant.longitude,
+          destinationAddress,
+          destinationLat: parseFloat(destinationLat),
+          destinationLng: parseFloat(destinationLng),
+          routePolyline,
+          estimatedDistance,
+          estimatedTime,
+          notes: notes || null,
+        },
+        include: {
+          customer: true,
+          merchant: true,
+          items: { include: { menuItem: true } },
+        },
+      });
+
+      // Create order items
+      for (const itemData of orderItemsData) {
+        await tx.orderItem.create({
+          data: {
+            orderId: newOrder.id,
+            ...itemData,
+          },
+        });
+      }
+
+      // Create initial status history
+      await tx.orderStatus.create({
+        data: {
+          orderId: newOrder.id,
+          status: 'PENDING',
+          note: 'Order created',
+        },
+      });
+
+      // Deduct from wallet if WALLET payment
+      if (paymentMethod === 'WALLET') {
+        await tx.wallet.update({
+          where: { userId: authUser.userId },
+          data: {
+            balance: {
+              decrement: total,
+            },
+          },
+        });
+
+        await tx.walletTransaction.create({
+          data: {
+            walletId: (await tx.wallet.findUnique({ where: { userId: authUser.userId } }))!.id,
+            type: 'PAYMENT',
+            amount: -total,
+            description: `Payment for order ${orderNumber}`,
+            referenceId: newOrder.id,
+          },
+        });
+      }
+
+      return newOrder;
+    });
+
+    return NextResponse.json({ order }, { status: 201 });
+  } catch (error: unknown) {
+    console.error('Create order error:', error);
+    const message = error instanceof Error ? error.message : 'Internal server error';
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
