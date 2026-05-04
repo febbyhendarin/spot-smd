@@ -127,7 +127,7 @@ export function AdminFraud() {
 
   const getFraudLevel = (cancelRate: number) => {
     if (cancelRate >= 0.7) return { label: 'Tinggi', color: 'bg-red-100 text-red-800 border-red-200' };
-    if (cancelRate >= 0.4) return { label: 'Sedang', color: 'bg-sky-100 text-sky-800 border-sky-200' };
+    if (cancelRate >= 0.4) return { label: 'Sedang', color: 'bg-sky-100 text-sky-600 border-sky-200' };
     return { label: 'Rendah', color: 'bg-yellow-100 text-yellow-800 border-yellow-200' };
   };
 
@@ -171,10 +171,10 @@ export function AdminFraud() {
         </Card>
         <Card className="border-sky-100">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="bg-sky-50 p-2 rounded-lg"><AlertTriangle className="h-5 w-5 text-sky-600" /></div>
+            <div className="bg-sky-100 p-2 rounded-lg"><AlertTriangle className="h-5 w-5 text-sky-400" /></div>
             <div>
               <p className="text-xs text-muted-foreground">User Sering Batalkan</p>
-              <p className="text-xl font-bold text-sky-600">{cancelledUsers.length}</p>
+              <p className="text-xl font-bold text-sky-400">{cancelledUsers.length}</p>
             </div>
           </CardContent>
         </Card>

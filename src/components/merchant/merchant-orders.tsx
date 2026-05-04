@@ -183,11 +183,11 @@ export function MerchantOrders() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 ${isPending ? 'bg-yellow-100' : 'bg-sky-50'}`}>
+                      <div className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 ${isPending ? 'bg-yellow-100' : 'bg-sky-100'}`}>
                         {isPending ? (
                           <Clock className="h-5 w-5 text-yellow-600" />
                         ) : (
-                          <ShoppingBag className="h-5 w-5 text-sky-600" />
+                          <ShoppingBag className="h-5 w-5 text-sky-400" />
                         )}
                       </div>
                       <div className="min-w-0">
@@ -206,7 +206,7 @@ export function MerchantOrders() {
                             {order.driver && order.driver.user ? (
                               <>
                                 <Bike className="h-3 w-3 text-sky-500" />
-                                <span className="text-[11px] text-sky-600 font-medium">{order.driver.user.name}</span>
+                                <span className="text-[11px] text-sky-400 font-medium">{order.driver.user.name}</span>
                               </>
                             ) : (
                               <>
@@ -287,18 +287,18 @@ export function MerchantOrders() {
                     {order.customer && (
                       <div className="border-t pt-2 space-y-1">
                         <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Info Customer</p>
-                        <div className="flex items-center gap-3 bg-sky-50 rounded-lg p-3">
+                        <div className="flex items-center gap-3 bg-sky-100 rounded-lg p-3">
                           <div className="h-9 w-9 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
-                            <UserIcon className="h-4 w-4 text-sky-600" />
+                            <UserIcon className="h-4 w-4 text-sky-400" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="font-semibold text-sm text-sky-900">
+                            <p className="font-semibold text-sm text-sky-500">
                               {order.customer.user?.name || 'Customer'}
                             </p>
                             {order.customer.user?.phone ? (
                               <a
                                 href={`tel:${order.customer.user.phone}`}
-                                className="inline-flex items-center gap-1 text-xs text-sky-600 hover:text-sky-800 mt-0.5 font-medium"
+                                className="inline-flex items-center gap-1 text-xs text-sky-400 hover:text-sky-600 mt-0.5 font-medium"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <Phone className="h-3 w-3" />
@@ -329,15 +329,15 @@ export function MerchantOrders() {
                     <div className="border-t pt-2 space-y-1">
                       <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Status Driver</p>
                       {order.driver && order.driver.user ? (
-                        <div className="flex items-center gap-3 bg-sky-50 rounded-lg p-3">
+                        <div className="flex items-center gap-3 bg-sky-100 rounded-lg p-3">
                           <div className="h-9 w-9 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
-                            <Bike className="h-4 w-4 text-sky-600" />
+                            <Bike className="h-4 w-4 text-sky-400" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="font-semibold text-sm text-sky-900">
+                            <p className="font-semibold text-sm text-sky-500">
                               {order.driver.user.name}
                             </p>
-                            <div className="flex items-center gap-3 mt-0.5 text-xs text-sky-700">
+                            <div className="flex items-center gap-3 mt-0.5 text-xs text-sky-500">
                               {order.driver.vehiclePlate && (
                                 <span className="flex items-center gap-1">
                                   <span className="font-medium">{order.driver.vehiclePlate}</span>
@@ -350,7 +350,7 @@ export function MerchantOrders() {
                             {order.driver.user.phone && (
                               <a
                                 href={`tel:${order.driver.user.phone}`}
-                                className="inline-flex items-center gap-1 text-xs text-sky-600 hover:text-sky-800 mt-1 font-medium"
+                                className="inline-flex items-center gap-1 text-xs text-sky-400 hover:text-sky-600 mt-1 font-medium"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <Phone className="h-3 w-3" />
@@ -374,19 +374,19 @@ export function MerchantOrders() {
 
                         </div>
                       ) : (
-                        <div className="flex items-center gap-3 bg-sky-50 rounded-lg p-3">
+                        <div className="flex items-center gap-3 bg-sky-100 rounded-lg p-3">
                           <div className="h-9 w-9 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
                             <Clock className="h-4 w-4 text-sky-500" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-medium text-sky-800">
+                            <p className="text-sm font-medium text-sky-600">
                               Menunggu Driver
                             </p>
-                            <p className="text-xs text-sky-600 mt-0.5">
+                            <p className="text-xs text-sky-400 mt-0.5">
                               Pesanan belum memiliki driver
                             </p>
                           </div>
-                          <Badge variant="secondary" className="bg-sky-100 text-sky-800 text-[10px] shrink-0">
+                          <Badge variant="secondary" className="bg-sky-100 text-sky-600 text-[10px] shrink-0">
                             Belum Ada Driver
                           </Badge>
                         </div>

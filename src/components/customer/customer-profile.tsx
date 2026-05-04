@@ -130,7 +130,7 @@ export function CustomerProfile() {
         </Button>
         <h1 className="text-lg sm:text-xl font-bold">Profil</h1>
         {!isEditing && (
-          <Button variant="ghost" size="sm" className="ml-auto gap-1 text-sky-600 min-h-9" onClick={handleEdit}>
+          <Button variant="ghost" size="sm" className="ml-auto gap-1 text-sky-400 min-h-9" onClick={handleEdit}>
             <Edit2 className="h-4 w-4" />
             Edit
           </Button>
@@ -142,7 +142,7 @@ export function CustomerProfile() {
         <Card>
           <CardContent className="p-4 sm:p-6">
             <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-sky-500 to-sky-400 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg">
                 {user?.name?.charAt(0)?.toUpperCase() || 'U'}
               </div>
               <div>
@@ -184,7 +184,7 @@ export function CustomerProfile() {
                 {/* Alamat Titik Tujuan with Map Picker */}
                 <div>
                   <Label className="text-sm font-medium flex items-center gap-1.5">
-                    <Navigation className="h-3.5 w-3.5 text-sky-600" />
+                    <Navigation className="h-3.5 w-3.5 text-sky-400" />
                     Alamat Titik Tujuan
                   </Label>
                   <div className="mt-1.5">
@@ -200,14 +200,14 @@ export function CustomerProfile() {
                         className="flex-1 gap-2 h-11 sm:h-10 text-sm"
                         onClick={() => setMapPickerOpen(true)}
                       >
-                        <MapPin className="h-4 w-4 text-sky-600" />
+                        <MapPin className="h-4 w-4 text-sky-400" />
                         Pilih dari Peta
                       </Button>
                     </div>
                     {hasLocation && (
-                      <div className="mt-2 p-3 bg-sky-50 rounded-lg border border-sky-100">
+                      <div className="mt-2 p-3 bg-sky-100 rounded-lg border border-sky-100">
                         <div className="flex items-start gap-2">
-                          <MapPin className="h-4 w-4 text-sky-600 mt-0.5 flex-shrink-0" />
+                          <MapPin className="h-4 w-4 text-sky-400 mt-0.5 flex-shrink-0" />
                           <div className="flex-1 min-w-0">
                             <p className="text-xs text-gray-500">Lokasi dipilih</p>
                             <p className="text-sm text-gray-700 font-medium line-clamp-2 mt-0.5">{editAddress || 'Alamat tersimpan'}</p>
@@ -224,7 +224,7 @@ export function CustomerProfile() {
                 {/* Zone / Kota Dropdown */}
                 <div>
                   <Label className="text-sm font-medium flex items-center gap-1.5">
-                    <Building2 className="h-3.5 w-3.5 text-sky-600" />
+                    <Building2 className="h-3.5 w-3.5 text-sky-400" />
                     Kota / Zona
                   </Label>
                   <select
@@ -308,7 +308,7 @@ export function CustomerProfile() {
                     {profile?.zoneCity?.name ? (
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <p className="text-sm font-medium">{profile.zoneCity.name}</p>
-                        <Badge variant="outline" className="text-[10px] bg-sky-50 border-sky-200 text-sky-700">
+                        <Badge variant="outline" className="text-[10px] bg-sky-100 border-sky-200 text-sky-500">
                           Aktif
                         </Badge>
                       </div>

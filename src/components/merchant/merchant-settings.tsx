@@ -292,7 +292,7 @@ export function MerchantSettings() {
           {/* Alamat with Map Picker for Pickup Point */}
           <div className="space-y-2">
             <Label htmlFor="store-address" className="flex items-center gap-1.5">
-              <Navigation className="h-3.5 w-3.5 text-sky-600" />
+              <Navigation className="h-3.5 w-3.5 text-sky-400" />
               Alamat Titik Pickup
             </Label>
             <Textarea
@@ -308,14 +308,14 @@ export function MerchantSettings() {
                 className="flex-1 gap-2 h-9 text-sm"
                 onClick={() => setMapPickerOpen(true)}
               >
-                <MapPin className="h-4 w-4 text-sky-600" />
+                <MapPin className="h-4 w-4 text-sky-400" />
                 Pilih dari Peta
               </Button>
             </div>
             {hasLocation && (
-              <div className="p-3 bg-sky-50 rounded-lg border border-sky-100">
+              <div className="p-3 bg-sky-100 rounded-lg border border-sky-100">
                 <div className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 text-sky-600 mt-0.5 flex-shrink-0" />
+                  <MapPin className="h-4 w-4 text-sky-400 mt-0.5 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-gray-500">Lokasi pickup tersimpan</p>
                     <p className="text-sm text-gray-700 font-medium line-clamp-2 mt-0.5">{address || 'Alamat tersimpan'}</p>
@@ -336,7 +336,7 @@ export function MerchantSettings() {
 
           <div className="space-y-2">
             <Label htmlFor="store-zone" className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-sky-600" />
+              <MapPin className="h-3.5 w-3.5 text-sky-400" />
               Zona / Kota
             </Label>
             <select

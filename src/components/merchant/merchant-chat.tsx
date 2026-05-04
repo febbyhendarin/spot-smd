@@ -53,12 +53,12 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
   CUSTOMER: {
     label: 'Customer',
     bg: 'bg-sky-100',
-    text: 'text-sky-700',
+    text: 'text-sky-500',
     avatarBg: 'bg-sky-500',
     avatarText: 'text-white',
-    bubble: 'bg-sky-50 border border-sky-200',
+    bubble: 'bg-sky-100 border border-sky-200',
     bubbleText: 'text-gray-900',
-    bubbleSelf: 'bg-sky-600',
+    bubbleSelf: 'bg-sky-400',
     bubbleSelfText: 'text-white',
   },
   MERCHANT: {
@@ -367,7 +367,7 @@ export function MerchantChat() {
                         <p className="text-[10px] text-muted-foreground">{cfg.label}</p>
                       </div>
                       {p.phone && p.role !== myRole && (
-                        <a href={`tel:${p.phone}`} className="text-[11px] text-sky-600 font-medium">
+                        <a href={`tel:${p.phone}`} className="text-[11px] text-sky-400 font-medium">
                           {p.phone}
                         </a>
                       )}

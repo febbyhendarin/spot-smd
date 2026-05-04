@@ -49,12 +49,12 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
   CUSTOMER: {
     label: 'Customer',
     bg: 'bg-sky-100',
-    text: 'text-sky-700',
+    text: 'text-sky-500',
     avatarBg: 'bg-sky-500',
     avatarText: 'text-white',
-    bubble: 'bg-sky-50 border border-sky-200',
+    bubble: 'bg-sky-100 border border-sky-200',
     bubbleText: 'text-gray-900',
-    bubbleSelf: 'bg-sky-600',
+    bubbleSelf: 'bg-sky-400',
     bubbleSelfText: 'text-white',
   },
   MERCHANT: {
@@ -107,8 +107,8 @@ const statusLabels: Record<string, string> = {
 
 const statusBadgeColors: Record<string, string> = {
   PENDING: 'bg-yellow-100 text-yellow-800',
-  ACCEPTED_MERCHANT: 'bg-sky-100 text-sky-800',
-  PREPARING: 'bg-sky-100 text-sky-800',
+  ACCEPTED_MERCHANT: 'bg-sky-100 text-sky-600',
+  PREPARING: 'bg-sky-100 text-sky-600',
   READY: 'bg-green-100 text-green-800',
   PICKED_UP: 'bg-indigo-100 text-indigo-800',
   DELIVERED: 'bg-emerald-100 text-emerald-800',
@@ -365,7 +365,7 @@ export function DriverChat() {
                         <p className="text-[10px] text-muted-foreground">{cfg.label}</p>
                       </div>
                       {p.phone && p.role !== myRole && (
-                        <a href={`tel:${p.phone}`} className="text-[11px] text-sky-600 font-medium">
+                        <a href={`tel:${p.phone}`} className="text-[11px] text-sky-400 font-medium">
                           {p.phone}
                         </a>
                       )}

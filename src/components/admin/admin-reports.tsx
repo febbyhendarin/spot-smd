@@ -217,7 +217,7 @@ export function AdminReports() {
                   <p className="text-sm text-muted-foreground">Total Pesanan ({periodLabel[period]})</p>
                   <p className="text-2xl font-bold mt-1">{overview.ordersInPeriod}</p>
                 </div>
-                <div className="bg-sky-50 p-3 rounded-xl"><ShoppingBag className="h-6 w-6 text-sky-600" /></div>
+                <div className="bg-sky-100 p-3 rounded-xl"><ShoppingBag className="h-6 w-6 text-sky-400" /></div>
               </div>
             </CardContent>
           </Card>
@@ -366,7 +366,7 @@ export function AdminReports() {
                       topMerchants.map((m, i) => (
                         <TableRow key={m.id}>
                           <TableCell>
-                            <div className="w-6 h-6 rounded-full bg-sky-100 flex items-center justify-center text-xs font-bold text-sky-600">{i + 1}</div>
+                            <div className="w-6 h-6 rounded-full bg-sky-100 flex items-center justify-center text-xs font-bold text-sky-400">{i + 1}</div>
                           </TableCell>
                           <TableCell className="text-sm font-medium">{m.name}</TableCell>
                           <TableCell className="text-center text-sm font-medium">{m.totalOrders}</TableCell>
@@ -515,11 +515,11 @@ export function AdminReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center">
-                  <Wallet className="w-5 h-5 text-sky-600" />
+                  <Wallet className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Total Saldo Keseluruhan</p>
-                  <p className="text-lg font-bold text-sky-700">{formatCurrency(walletData.overview.totalAllBalance)}</p>
+                  <p className="text-lg font-bold text-sky-500">{formatCurrency(walletData.overview.totalAllBalance)}</p>
                 </div>
               </div>
             </CardContent>
@@ -541,11 +541,11 @@ export function AdminReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center">
-                  <Layers className="w-5 h-5 text-sky-600" />
+                  <Layers className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Aksi Admin ({walletPeriod} hari)</p>
-                  <p className="text-lg font-bold text-sky-700">{walletData.periodStats.adminActions}</p>
+                  <p className="text-lg font-bold text-sky-500">{walletData.periodStats.adminActions}</p>
                 </div>
               </div>
             </CardContent>
@@ -677,7 +677,7 @@ export function AdminReports() {
                           <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                             i === 0 ? 'bg-amber-100 text-amber-600' :
                             i === 1 ? 'bg-gray-200 text-gray-600' :
-                            i === 2 ? 'bg-sky-100 text-sky-600' :
+                            i === 2 ? 'bg-sky-100 text-sky-400' :
                             'bg-gray-100 text-gray-500'
                           }`}>
                             {i + 1}
@@ -713,7 +713,7 @@ export function AdminReports() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <BarChart3 className="w-6 h-6 text-sky-600" />
+          <BarChart3 className="w-6 h-6 text-sky-400" />
           Laporan & Analitik
         </h1>
         <div className="flex gap-1 bg-gray-100 p-1 rounded-lg">

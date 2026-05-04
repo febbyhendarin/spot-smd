@@ -152,8 +152,8 @@ export function MerchantDashboard() {
                 <p className="text-[10px] lg:text-xs font-medium text-muted-foreground uppercase tracking-wide">Total Penjualan</p>
                 <p className="text-base lg:text-2xl font-bold mt-0.5 lg:mt-1">{formatRp(totalRevenue)}</p>
               </div>
-              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-sky-50 flex items-center justify-center">
-                <DollarSign className="h-5 w-5 text-sky-600" />
+              <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-lg bg-sky-100 flex items-center justify-center">
+                <DollarSign className="h-5 w-5 text-sky-400" />
               </div>
             </div>
           </CardContent>
@@ -210,7 +210,7 @@ export function MerchantDashboard() {
         <Card className="lg:col-span-2">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-sky-600" />
+              <TrendingUp className="h-4 w-4 text-sky-400" />
               Pendapatan 7 Hari Terakhir
             </CardTitle>
           </CardHeader>
@@ -267,10 +267,10 @@ export function MerchantDashboard() {
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between p-3 rounded-lg bg-sky-50">
+            <div className="flex items-center justify-between p-3 rounded-lg bg-sky-100">
               <div className="flex items-center gap-2">
                 <div className="h-8 w-8 rounded-full bg-sky-100 flex items-center justify-center">
-                  <TrendingUp className="h-4 w-4 text-sky-600" />
+                  <TrendingUp className="h-4 w-4 text-sky-400" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Diproses</p>
@@ -300,7 +300,7 @@ export function MerchantDashboard() {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4 text-sky-600" />
+              <ShoppingBag className="h-4 w-4 text-sky-400" />
               Pesanan Terbaru
             </CardTitle>
             <Button variant="ghost" size="sm" onClick={() => navigate('merchant-orders')}>
@@ -324,7 +324,7 @@ export function MerchantDashboard() {
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="h-9 w-9 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
-                      <ShoppingBag className="h-4 w-4 text-sky-600" />
+                      <ShoppingBag className="h-4 w-4 text-sky-400" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">

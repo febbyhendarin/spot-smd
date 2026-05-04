@@ -154,14 +154,14 @@ export function LandingPage() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2 shrink-0"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-sky-600 rounded-lg flex items-center justify-center shadow-md shadow-sky-500/20 overflow-hidden">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-sky-400 rounded-lg flex items-center justify-center shadow-md shadow-sky-500/20 overflow-hidden">
               {logo ? (
                 <img src={logo} alt={appName} className="w-full h-full object-contain p-0.5" />
               ) : (
                 <span className="text-white font-extrabold text-base sm:text-lg leading-none">{appName.charAt(0) || 'S'}</span>
               )}
             </div>
-            <span className="font-extrabold text-lg sm:text-[22px] tracking-tight text-sky-600 select-none">
+            <span className="font-extrabold text-lg sm:text-[22px] tracking-tight text-sky-400 select-none">
               {appName}
             </span>
           </button>
@@ -180,7 +180,7 @@ export function LandingPage() {
                 className="text-sm font-medium text-gray-600 hover:text-sky-600 transition-colors relative group"
               >
                 {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full rounded-full" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 transition-all group-hover:w-full rounded-full" />
               </button>
             ))}
           </nav>
@@ -189,7 +189,7 @@ export function LandingPage() {
           <div className="hidden md:flex items-center gap-3">
             <Button
               variant="outline"
-              className="border-sky-600 text-sky-600 hover:bg-sky-50 font-semibold"
+              className="border-sky-400 text-sky-400 hover:bg-sky-100 font-semibold"
               onClick={openLogin}
             >
               Login
@@ -226,7 +226,7 @@ export function LandingPage() {
               <button
                 key={item.target}
                 onClick={() => scrollTo(item.target)}
-                className="block w-full text-left px-3 py-2.5 rounded-lg text-gray-700 font-medium hover:bg-sky-50 hover:text-sky-600 transition text-sm"
+                className="block w-full text-left px-3 py-2.5 rounded-lg text-gray-700 font-medium hover:bg-sky-100 hover:text-sky-600 transition text-sm"
               >
                 {item.label}
               </button>
@@ -234,7 +234,7 @@ export function LandingPage() {
             <div className="pt-3 mt-2 border-t border-gray-100 flex flex-col gap-2">
               <Button
                 variant="outline"
-                className="w-full border-sky-600 text-sky-600 text-sm"
+                className="w-full border-sky-400 text-sky-400 text-sm"
                 onClick={() => { setMobileMenuOpen(false); openLogin(); }}
               >
                 Login
@@ -255,7 +255,7 @@ export function LandingPage() {
           ────────────────────────────────────────────────────── */}
       <section
         id="hero"
-        className="relative flex flex-col justify-center min-h-[85svh] sm:min-h-[100svh] bg-gradient-to-br from-sky-600 via-sky-700 to-sky-800 overflow-hidden"
+        className="relative flex flex-col justify-center min-h-[85svh] sm:min-h-[100svh] bg-gradient-to-br from-sky-400 via-sky-500 to-sky-600 overflow-hidden"
       >
         {/* Decorative elements */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -318,7 +318,7 @@ export function LandingPage() {
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto">
             <Button
               size="lg"
-              className="w-full sm:w-auto bg-sky-500 text-white hover:bg-sky-600 font-bold text-sm sm:text-base px-6 sm:px-8 py-5 sm:py-6 shadow-lg shadow-sky-500/20 rounded-xl"
+              className="w-full sm:w-auto bg-orange-500 text-white hover:bg-orange-600 font-bold text-sm sm:text-base px-6 sm:px-8 py-5 sm:py-6 shadow-lg shadow-orange-500/20 rounded-xl"
               onClick={openOrder}
             >
               Order Sekarang
@@ -383,11 +383,11 @@ export function LandingPage() {
       <section id="how-it-works" className="relative py-14 sm:py-20 md:py-28 bg-white">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-10 sm:mb-16">
-            <p className="text-xs sm:text-sm font-semibold text-sky-600 tracking-wider uppercase mb-2">
+            <p className="text-xs sm:text-sm font-semibold text-sky-400 tracking-wider uppercase mb-2">
               Cara Kerja
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Semudah <span className="text-sky-600">1-2-3</span>
+              Semudah <span className="text-sky-400">1-2-3</span>
             </h2>
             <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
               Pesan makanan favorit Anda hanya dalam tiga langkah sederhana
@@ -424,11 +424,11 @@ export function LandingPage() {
       <section id="features" className="relative py-14 sm:py-20 md:py-28 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-10 sm:mb-16">
-            <p className="text-xs sm:text-sm font-semibold text-sky-600 tracking-wider uppercase mb-2">
+            <p className="text-xs sm:text-sm font-semibold text-sky-400 tracking-wider uppercase mb-2">
               Fitur Unggulan
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Kenapa Pilih <span className="text-sky-600">{appName}</span>?
+              Kenapa Pilih <span className="text-sky-400">{appName}</span>?
             </h2>
             <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
               Dirancang untuk memberikan pengalaman terbaik bagi pelanggan, merchant, dan driver
@@ -444,7 +444,7 @@ export function LandingPage() {
             ].map((f, i) => (
               <FadeIn key={f.title} delay={i * 0.1}>
                 <div className="group relative bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:shadow-sky-100/50 hover:-translate-y-1 transition-all duration-300 h-full">
-                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-sky-50 group-hover:bg-sky-100 flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-sky-100 group-hover:bg-sky-100 flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
                     <f.icon className="h-5 w-5 sm:h-7 sm:w-7 text-sky-500" />
                   </div>
                   <h3 className="text-sm sm:text-lg font-bold text-gray-900 mb-1 sm:mb-2">{f.title}</h3>
@@ -462,11 +462,11 @@ export function LandingPage() {
       <section id="cities" className="py-14 sm:py-20 md:py-28 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-10 sm:mb-16">
-            <p className="text-xs sm:text-sm font-semibold text-sky-600 tracking-wider uppercase mb-2">
+            <p className="text-xs sm:text-sm font-semibold text-sky-400 tracking-wider uppercase mb-2">
               Wilayah Layanan
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Tersedia di <span className="text-sky-600">Kota-Kota</span>
+              Tersedia di <span className="text-sky-400">Kota-Kota</span>
             </h2>
             <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
               Kami hadir untuk melayani kebutuhan kuliner dan kurir Anda
@@ -501,7 +501,7 @@ export function LandingPage() {
       {/* ──────────────────────────────────────────────────────
           CTA BANNER – Mulai Sekarang
           ────────────────────────────────────────────────────── */}
-      <section className="relative py-14 sm:py-20 md:py-28 bg-gradient-to-br from-sky-500 via-sky-600 to-sky-800 overflow-hidden">
+      <section className="relative py-14 sm:py-20 md:py-28 bg-gradient-to-br from-sky-400 via-sky-500 to-sky-600 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-10 -right-10 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-sky-400/15 blur-3xl" />
           <div className="absolute -bottom-10 -left-10 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-sky-400/15 blur-3xl" />
@@ -520,7 +520,7 @@ export function LandingPage() {
           <div className="mt-8 sm:mt-10">
             <Button
               size="lg"
-              className="bg-white text-sky-700 hover:bg-sky-50 font-bold text-sm sm:text-base md:text-lg px-8 sm:px-10 py-5 sm:py-7 rounded-xl shadow-lg shadow-black/10 w-full sm:w-auto max-w-xs"
+              className="bg-white text-sky-500 hover:bg-sky-100 font-bold text-sm sm:text-base md:text-lg px-8 sm:px-10 py-5 sm:py-7 rounded-xl shadow-lg shadow-black/10 w-full sm:w-auto max-w-xs"
               onClick={openRegister}
             >
               Daftar Sekarang
@@ -539,7 +539,7 @@ export function LandingPage() {
             {/* Brand column */}
             <div className="col-span-2 sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-2 mb-3 sm:mb-4">
-                <div className="w-8 h-8 bg-sky-600 rounded-lg flex items-center justify-center overflow-hidden">
+                <div className="w-8 h-8 bg-sky-400 rounded-lg flex items-center justify-center overflow-hidden">
                   {logo ? (
                     <img src={logo} alt={appName} className="w-full h-full object-contain p-0.5" />
                   ) : (

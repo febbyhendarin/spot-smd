@@ -35,11 +35,11 @@ export function DriverLayout() {
       <Sidebar className="border-r">
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('driver-home')}>
-            <div className="w-8 h-8 bg-sky-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-sky-400 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">S</span>
             </div>
             <div>
-              <span className="font-bold text-lg text-sky-600">SPOT</span>
+              <span className="font-bold text-lg text-sky-400">SPOT</span>
               <p className="text-xs text-muted-foreground">Driver Panel</p>
             </div>
           </div>

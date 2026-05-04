@@ -326,7 +326,7 @@ export function DeliveryMap({
       {!mapLoaded && (
         <div className="absolute inset-0 z-[1001] bg-gray-100 flex items-center justify-center">
           <div className="flex flex-col items-center gap-2">
-            <Loader2 className="h-6 w-6 animate-spin text-sky-600" />
+            <Loader2 className="h-6 w-6 animate-spin text-sky-400" />
             <span className="text-xs text-gray-500">Memuat peta...</span>
           </div>
         </div>
@@ -351,7 +351,7 @@ export function DeliveryMap({
             onClick={handleFitRoute}
             title="Lihat Rute"
           >
-            <Navigation className="h-4 w-4 text-sky-600" />
+            <Navigation className="h-4 w-4 text-sky-400" />
           </Button>
         </div>
       )}

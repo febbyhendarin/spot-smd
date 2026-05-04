@@ -52,8 +52,8 @@ interface DriverOrdersResponse {
 
 const statusLabels: Record<string, { label: string; color: string }> = {
   PENDING: { label: 'Menunggu', color: 'bg-yellow-100 text-yellow-800' },
-  ACCEPTED_MERCHANT: { label: 'Diterima Merchant', color: 'bg-sky-100 text-sky-800' },
-  PREPARING: { label: 'Disiapkan', color: 'bg-sky-100 text-sky-800' },
+  ACCEPTED_MERCHANT: { label: 'Diterima Merchant', color: 'bg-sky-100 text-sky-600' },
+  PREPARING: { label: 'Disiapkan', color: 'bg-sky-100 text-sky-600' },
   READY: { label: 'Siap Diambil', color: 'bg-green-100 text-green-800' },
   PICKED_UP: { label: 'Dalam Pengiriman', color: 'bg-indigo-100 text-indigo-800' },
   DELIVERED: { label: 'Selesai', color: 'bg-emerald-100 text-emerald-800' },
@@ -62,7 +62,7 @@ const statusLabels: Record<string, { label: string; color: string }> = {
 
 const courierStatusLabels: Record<string, { label: string; color: string }> = {
   PENDING: { label: 'Menunggu', color: 'bg-yellow-100 text-yellow-800' },
-  ACCEPTED_MERCHANT: { label: 'Diterima Driver', color: 'bg-sky-100 text-sky-800' },
+  ACCEPTED_MERCHANT: { label: 'Diterima Driver', color: 'bg-sky-100 text-sky-600' },
   PICKED_UP: { label: 'Diambil', color: 'bg-indigo-100 text-indigo-800' },
   DELIVERED: { label: 'Selesai', color: 'bg-emerald-100 text-emerald-800' },
   CANCELLED: { label: 'Batal', color: 'bg-red-100 text-red-800' },
@@ -187,7 +187,7 @@ export function DriverOrders() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ShoppingBag className="w-5 h-5 text-sky-600" />
+          <ShoppingBag className="w-5 h-5 text-sky-400" />
           <h1 className="text-lg sm:text-xl font-bold text-gray-900">Pesanan Masuk</h1>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -195,7 +195,7 @@ export function DriverOrders() {
             <Wifi className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span className="font-medium hidden sm:inline">Online</span>
           </div>
-          <Badge variant="secondary" className="bg-sky-100 text-sky-700 text-xs">
+          <Badge variant="secondary" className="bg-sky-100 text-sky-500 text-xs">
             {orders.length}
           </Badge>
         </div>
@@ -223,7 +223,7 @@ export function DriverOrders() {
       ) : orders.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center">
-            <div className="w-20 h-20 mx-auto bg-sky-50 rounded-full flex items-center justify-center mb-4">
+            <div className="w-20 h-20 mx-auto bg-sky-100 rounded-full flex items-center justify-center mb-4">
               <Package className="w-10 h-10 text-sky-400" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-2">Tidak ada pesanan baru saat ini</h3>
@@ -245,10 +245,10 @@ export function DriverOrders() {
             return (
               <Card key={order.id} className="overflow-hidden border hover:shadow-md transition-shadow active:shadow-sm">
                 {/* Order Header */}
-                <div className="bg-gradient-to-r from-sky-50 to-white px-3 sm:px-4 py-2.5 sm:py-3 border-b">
+                <div className="bg-gradient-to-r from-sky-100 to-white px-3 sm:px-4 py-2.5 sm:py-3 border-b">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                      <span className="font-bold text-sky-700 text-xs sm:text-sm">{order.orderNumber}</span>
+                      <span className="font-bold text-sky-500 text-xs sm:text-sm">{order.orderNumber}</span>
                       <Badge className={`${statusInfo.color} text-[10px] sm:text-xs`}>{statusInfo.label}</Badge>
                     </div>
                     <span className="text-xs sm:text-sm font-bold text-green-600 shrink-0">
@@ -355,7 +355,7 @@ export function DriverOrders() {
                           </div>
                         ))}
                         {itemCount > 5 && (
-                          <p className="text-xs text-sky-600">+{itemCount - 5} item lainnya</p>
+                          <p className="text-xs text-sky-400">+{itemCount - 5} item lainnya</p>
                         )}
                         {itemCount === 0 && (
                           <p className="text-xs text-gray-400">Tidak ada item</p>

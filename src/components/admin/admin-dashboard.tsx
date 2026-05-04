@@ -118,7 +118,7 @@ export function AdminDashboard() {
   const maxDailyCount = Math.max(...dailyOrders.map(d => d.count), 1);
 
   const statsCards = [
-    { title: 'Total User', value: overview.totalUsers, sub: `${overview.newUsersInPeriod} baru (30 hari)`, icon: Users, color: 'text-sky-600', bg: 'bg-sky-50' },
+    { title: 'Total User', value: overview.totalUsers, sub: `${overview.newUsersInPeriod} baru (30 hari)`, icon: Users, color: 'text-sky-400', bg: 'bg-sky-100' },
     { title: 'Total Pesanan', value: overview.totalOrders, sub: `${overview.ordersInPeriod} pesanan (30 hari)`, icon: ShoppingCart, color: 'text-emerald-600', bg: 'bg-emerald-50' },
     { title: 'Total Pendapatan', value: formatCurrency(overview.totalRevenue), sub: `${formatCurrency(overview.revenueInPeriod)} (30 hari)`, icon: DollarSign, color: 'text-amber-600', bg: 'bg-amber-50' },
     { title: 'Merchant Aktif', value: overview.totalMerchants, sub: `${overview.activeCities} kota`, icon: Store, color: 'text-purple-600', bg: 'bg-purple-50' },
@@ -166,7 +166,7 @@ export function AdminDashboard() {
           <span className="text-red-600 font-semibold mr-1">{overview.cancelledOrders}</span> Dibatalkan
         </Badge>
         <Badge variant="outline" className="px-4 py-2">
-          <span className="text-sky-600 font-semibold mr-1">{overview.totalCustomers}</span> Customer
+          <span className="text-sky-400 font-semibold mr-1">{overview.totalCustomers}</span> Customer
         </Badge>
         <Badge variant="outline" className="px-4 py-2">
           <span className="text-purple-600 font-semibold mr-1">{overview.totalDrivers}</span> Driver
@@ -215,7 +215,7 @@ export function AdminDashboard() {
             ) : (
               topMerchants.map((merchant, idx) => (
                 <div key={merchant.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
-                  <div className="w-7 h-7 rounded-full bg-sky-100 flex items-center justify-center text-xs font-bold text-sky-600">
+                  <div className="w-7 h-7 rounded-full bg-sky-100 flex items-center justify-center text-xs font-bold text-sky-400">
                     {idx + 1}
                   </div>
                   <div className="flex-1 min-w-0">

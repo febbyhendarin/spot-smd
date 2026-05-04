@@ -104,7 +104,7 @@ export function AuthDialog({ open, onOpenChange, defaultTab = 'login', defaultRo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-sky-600">{appName}</DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-sky-400">{appName}</DialogTitle>
           <DialogDescription>
             {tab === 'login' ? 'Masuk ke akun Anda' : 'Buat akun baru'}
           </DialogDescription>

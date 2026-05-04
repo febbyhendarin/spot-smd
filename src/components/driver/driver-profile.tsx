@@ -147,7 +147,7 @@ export function DriverProfile() {
       <div className="flex items-center justify-between">
         <h1 className="text-lg sm:text-xl font-bold text-gray-900">Profil Driver</h1>
         {!isEditing && (
-          <Button variant="ghost" size="sm" className="gap-1 text-sky-600 min-h-[36px]" onClick={handleEdit}>
+          <Button variant="ghost" size="sm" className="gap-1 text-sky-400 min-h-[36px]" onClick={handleEdit}>
             <Edit2 className="h-4 w-4" />
             <span className="hidden sm:inline">Edit Profil</span>
             <span className="sm:hidden">Edit</span>
@@ -159,7 +159,7 @@ export function DriverProfile() {
       <Card>
         <CardContent className="p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg overflow-hidden shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-sky-500 to-sky-400 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg overflow-hidden shrink-0">
               {user?.avatar ? (
                 <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
               ) : (
@@ -285,7 +285,7 @@ export function DriverProfile() {
               </div>
               <div>
                 <Label className="text-sm font-medium flex items-center gap-1.5">
-                  <Navigation className="h-3.5 w-3.5 text-sky-600" />
+                  <Navigation className="h-3.5 w-3.5 text-sky-400" />
                   Zona / Kota
                 </Label>
                 <select

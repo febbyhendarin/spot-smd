@@ -48,12 +48,12 @@ const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; ava
   CUSTOMER: {
     label: 'Anda',
     bg: 'bg-sky-100',
-    text: 'text-sky-700',
+    text: 'text-sky-500',
     avatarBg: 'bg-sky-500',
     avatarText: 'text-white',
     bubble: 'bg-sky-500',
     bubbleText: 'text-white',
-    bubbleSelf: 'bg-sky-600',
+    bubbleSelf: 'bg-sky-400',
     bubbleSelfText: 'text-white',
   },
   MERCHANT: {
@@ -273,7 +273,7 @@ export function CustomerChat() {
                   {p.phone && p.role !== myRole && (
                     <a
                       href={`tel:${p.phone}`}
-                      className="text-[11px] text-sky-600 font-medium"
+                      className="text-[11px] text-sky-400 font-medium"
                       onClick={(e) => e.stopPropagation()}
                     >
                       {p.phone}
@@ -297,7 +297,7 @@ export function CustomerChat() {
             <div className="space-y-3">
               {messages.length === 0 && (
                 <div className="text-center py-12 text-gray-400">
-                  <div className="h-14 w-14 rounded-full bg-sky-50 flex items-center justify-center mb-3 mx-auto">
+                  <div className="h-14 w-14 rounded-full bg-sky-100 flex items-center justify-center mb-3 mx-auto">
                     <MessageSquare className="h-7 w-7 text-sky-300" />
                   </div>
                   <p className="text-sm font-medium text-muted-foreground">Belum ada pesan</p>
@@ -405,14 +405,14 @@ export function CustomerChat() {
         </div>
       ) : orders.length === 0 ? (
         <div className="text-center py-16">
-          <div className="h-14 w-14 rounded-full bg-sky-50 flex items-center justify-center mb-3 mx-auto">
+          <div className="h-14 w-14 rounded-full bg-sky-100 flex items-center justify-center mb-3 mx-auto">
             <MessageSquare className="h-7 w-7 text-sky-300" />
           </div>
           <h3 className="text-lg font-semibold text-gray-700">Tidak Ada Chat Aktif</h3>
           <p className="text-gray-500 mt-1 text-sm">
             Chat grup tersedia untuk pesanan yang sedang aktif
           </p>
-          <Button variant="link" className="text-sky-600 mt-2" onClick={() => navigate('customer-home')}>
+          <Button variant="link" className="text-sky-400 mt-2" onClick={() => navigate('customer-home')}>
             Pesan sekarang
           </Button>
         </div>
@@ -427,7 +427,7 @@ export function CustomerChat() {
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-sky-100 flex items-center justify-center flex-shrink-0">
-                    <Users className="w-5 h-5 text-sky-600" />
+                    <Users className="w-5 h-5 text-sky-400" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">

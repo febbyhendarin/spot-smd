@@ -67,8 +67,8 @@ const TX_TYPE_CONFIG: Record<string, { label: string; color: string; amountColor
   },
   TOPUP: {
     label: 'Top Up',
-    color: 'bg-sky-100 text-sky-800',
-    amountColor: 'text-sky-600',
+    color: 'bg-sky-100 text-sky-600',
+    amountColor: 'text-sky-400',
     icon: Plus,
   },
   PAYMENT: {
@@ -79,8 +79,8 @@ const TX_TYPE_CONFIG: Record<string, { label: string; color: string; amountColor
   },
   REFUND: {
     label: 'Refund',
-    color: 'bg-sky-100 text-sky-800',
-    amountColor: 'text-sky-600',
+    color: 'bg-sky-100 text-sky-600',
+    amountColor: 'text-sky-400',
     icon: TrendingUp,
   },
 };
@@ -146,7 +146,7 @@ export function MerchantWallet() {
       <h1 className="text-2xl font-bold">Wallet</h1>
 
       {/* Balance Card */}
-      <Card className="bg-gradient-to-br from-sky-600 to-sky-800 text-white overflow-hidden">
+      <Card className="bg-gradient-to-br from-sky-400 to-sky-600 text-white overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>

@@ -144,7 +144,7 @@ export function DriverDelivery() {
     <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-2">
-        <Truck className="w-5 h-5 text-sky-600" />
+        <Truck className="w-5 h-5 text-sky-400" />
         <h1 className="text-xl font-bold text-gray-900">Pengiriman Aktif</h1>
         {hasActive && (
           <Badge className="bg-green-100 text-green-700 ml-2">
@@ -157,7 +157,7 @@ export function DriverDelivery() {
       {!hasActive ? (
         <Card>
           <CardContent className="py-16 text-center">
-            <div className="w-20 h-20 mx-auto bg-sky-50 rounded-full flex items-center justify-center mb-4">
+            <div className="w-20 h-20 mx-auto bg-sky-100 rounded-full flex items-center justify-center mb-4">
               <Truck className="w-10 h-10 text-sky-400" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-2">Tidak ada pengiriman aktif</h3>
@@ -189,7 +189,7 @@ export function DriverDelivery() {
             return (
               <Card key={order.id} className="overflow-hidden border-2 border-sky-100">
                 {/* Order Header */}
-                <div className="bg-gradient-to-r from-sky-600 to-sky-500 px-3 sm:px-4 py-2.5 sm:py-3">
+                <div className="bg-gradient-to-r from-sky-400 to-sky-500 px-3 sm:px-4 py-2.5 sm:py-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                       <Package className="w-4 h-4 text-white shrink-0" />
@@ -241,20 +241,20 @@ export function DriverDelivery() {
                             <div
                               className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all ${
                                 isCompleted
-                                  ? 'bg-sky-600 text-white'
+                                  ? 'bg-sky-400 text-white'
                                   : 'bg-gray-100 text-gray-400'
                               } ${isCurrent ? 'ring-4 ring-sky-100' : ''}`}
                             >
                               <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                             </div>
-                            <span className={`text-[10px] sm:text-xs mt-1 text-center font-medium ${isCompleted ? 'text-sky-600' : 'text-gray-400'}`}>
+                            <span className={`text-[10px] sm:text-xs mt-1 text-center font-medium ${isCompleted ? 'text-sky-400' : 'text-gray-400'}`}>
                               {step.label}
                             </span>
                           </div>
                           {idx < activeSteps.length - 1 && (
                             <div
                               className={`flex-1 h-1 mx-0.5 sm:mx-1 rounded-full mt-[-16px] ${
-                                currentStepIdx > stepIdx ? 'bg-sky-600' : 'bg-gray-200'
+                                currentStepIdx > stepIdx ? 'bg-sky-400' : 'bg-gray-200'
                               }`}
                             />
                           )}
@@ -268,7 +268,7 @@ export function DriverDelivery() {
                   {/* Pickup */}
                   <div className="flex gap-3">
                     <div className="mt-0.5">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${order.status === 'READY' ? 'bg-green-100 animate-pulse' : 'bg-sky-50'}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${order.status === 'READY' ? 'bg-green-100 animate-pulse' : 'bg-sky-100'}`}>
                         {order.orderNumber.startsWith('SPOT-KR-') ? (
                           <MapPin className={`w-4 h-4 text-sky-500`} />
                         ) : (

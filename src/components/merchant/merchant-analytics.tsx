@@ -148,8 +148,8 @@ export function MerchantAnalytics() {
         <Card className="border-l-4 border-l-sky-500">
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-sky-50 flex items-center justify-center">
-                <DollarSign className="h-5 w-5 text-sky-600" />
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-sky-100 flex items-center justify-center">
+                <DollarSign className="h-5 w-5 text-sky-400" />
               </div>
               <div>
                 <p className="text-xs font-medium text-muted-foreground uppercase">Total Pendapatan</p>
@@ -199,7 +199,7 @@ export function MerchantAnalytics() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-sky-600" />
+              <BarChart3 className="h-4 w-4 text-sky-400" />
               Pendapatan 7 Hari Terakhir
             </CardTitle>
           </CardHeader>
@@ -211,7 +211,7 @@ export function MerchantAnalytics() {
                     <span className="text-muted-foreground">{day.date}</span>
                     <div className="flex items-center gap-2">
                       <span className="text-muted-foreground">{day.orders} order</span>
-                      {day.revenue > 0 && <span className="font-medium text-sky-600">{formatRp(day.revenue)}</span>}
+                      {day.revenue > 0 && <span className="font-medium text-sky-400">{formatRp(day.revenue)}</span>}
                     </div>
                   </div>
                   <div className="w-full bg-gray-100 rounded-full h-5">
@@ -233,7 +233,7 @@ export function MerchantAnalytics() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4 text-sky-600" />
+              <ShoppingBag className="h-4 w-4 text-sky-400" />
               Distribusi Status Pesanan
             </CardTitle>
           </CardHeader>
@@ -291,7 +291,7 @@ export function MerchantAnalytics() {
                       <p className="font-medium text-sm truncate">{item.name}</p>
                       <p className="text-xs text-muted-foreground">{formatRp(item.price)} × {item.totalSold}</p>
                     </div>
-                    <p className="font-semibold text-sm text-sky-600 shrink-0">{formatRp(item.price * item.totalSold)}</p>
+                    <p className="font-semibold text-sm text-sky-400 shrink-0">{formatRp(item.price * item.totalSold)}</p>
                   </div>
                 ))}
               </div>
@@ -322,7 +322,7 @@ export function MerchantAnalytics() {
                             {item.totalSold}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-right font-medium text-sky-600">
+                        <TableCell className="text-right font-medium text-sky-400">
                           {formatRp(item.price * item.totalSold)}
                         </TableCell>
                       </TableRow>
