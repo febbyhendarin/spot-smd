@@ -193,25 +193,20 @@ export function DriverOrders() {
         <span>Auto-refresh setiap 3 detik</span>
       </div>
 
-      {/* Active Order Warning */}
-      {hasActiveOrder && (
-        <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
-          <div className="h-10 w-10 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
-            <AlertTriangle className="h-5 w-5 text-amber-600" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-amber-800">
-              Sedang Mengantar Pesanan
+      {/* Active Order Warning - hide new orders */}
+      {hasActiveOrder ? (
+        <Card>
+          <CardContent className="py-16 text-center">
+            <div className="w-20 h-20 mx-auto bg-amber-50 rounded-full flex items-center justify-center mb-4">
+              <AlertTriangle className="w-10 h-10 text-amber-500" />
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 mb-2">Pesanan Baru Disembunyikan</h3>
+            <p className="text-gray-500 text-sm">
+              Anda sedang mengantar 1 pesanan. Selesaikan pesanan saat ini terlebih dahulu, baru pesanan baru akan muncul kembali.
             </p>
-            <p className="text-xs text-amber-600 mt-0.5">
-              Anda hanya bisa menerima 1 pesanan pada satu waktu. Selesaikan pesanan saat ini terlebih dahulu.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Orders List */}
-      {orders.length === 0 ? (
+          </CardContent>
+        </Card>
+      ) : orders.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center">
             <div className="w-20 h-20 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-4">
