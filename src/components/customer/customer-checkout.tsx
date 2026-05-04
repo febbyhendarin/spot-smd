@@ -120,12 +120,13 @@ export function CustomerCheckout() {
           setTaxRate(settings.taxRate / 100);
           setFixedServiceFee(settings.serviceFee);
         } else {
-          // Fetch settings directly
+          // Fetch settings directly — GET /api/settings returns flat map
           try {
-            const settingsData = await api.get<{ settings: any }>('/settings');
-            if (settingsData.settings) {
-              setTaxRate(settingsData.settings.taxRate / 100);
-              setFixedServiceFee(settingsData.settings.serviceFee);
+            const settingsData = await api.get<Record<string, string>>('/settings');
+            const s = settingsData;
+            if (s) {
+              setTaxRate(parseFloat(s.taxRate || s.tax_rate || '10') / 100);
+              setFixedServiceFee(parseFloat(s.serviceFee || s.service_fee_rate || '5000'));
             }
           } catch { /* use defaults */ }
         }

@@ -216,12 +216,13 @@ export async function POST(request: NextRequest) {
       settingsMap[s.key] = s.value;
     }
 
-    const taxRate = parseFloat(settingsMap['tax_rate'] || '0');
-    const serviceFeeRate = parseFloat(settingsMap['service_fee_rate'] || '0');
-    const baseDeliveryFee = parseFloat(settingsMap['base_delivery_fee'] || '5000');
+    const taxRate = parseFloat(settingsMap['taxRate'] || settingsMap['tax_rate'] || '10');
+    const serviceFeeValue = parseFloat(settingsMap['serviceFee'] || settingsMap['service_fee_rate'] || '5000');
+    const baseDeliveryFee = parseFloat(settingsMap['base_delivery_fee'] || settingsMap['baseDeliveryFee'] || '5000');
 
     const tax = subtotal * (taxRate / 100);
-    const serviceFee = subtotal * (serviceFeeRate / 100);
+    // serviceFee is a fixed IDR amount (e.g. 5000), not a percentage
+    const serviceFee = serviceFeeValue;
 
     // Calculate delivery fee using OSRM with Haversine fallback
     let deliveryFee = baseDeliveryFee;
