@@ -28,6 +28,13 @@ import {
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
   Wallet,
   Store,
   Bike,
@@ -47,6 +54,8 @@ import {
   Phone,
   Mail,
   Car,
+  History,
+  Filter,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -76,12 +85,35 @@ interface WalletTransaction {
   amount: number;
   description?: string;
   createdAt: string;
+  wallet: {
+    id: string;
+    user: WalletUser;
+  };
 }
 
 interface WalletsResponse {
   wallets: WalletRecord[];
   totalBalance: number;
   pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+interface TransactionsResponse {
+  transactions: WalletTransaction[];
+  summary: {
+    totalIncome: number;
+    totalExpense: number;
+    netFlow: number;
+    totalTransactions: number;
+  };
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+interface SimpleTx {
+  id: string;
+  type: string;
+  amount: number;
+  description?: string;
+  createdAt: string;
 }
 
 const TX_TYPE_CONFIG: Record<string, { label: string; color: string; icon: React.ElementType }> = {
@@ -97,6 +129,20 @@ const TX_TYPE_CONFIG: Record<string, { label: string; color: string; icon: React
   WITHDRAWAL: { label: 'Tarik Dana', color: 'bg-red-100 text-red-800', icon: ArrowDownRight },
   COMMISSION: { label: 'Komisi', color: 'bg-orange-100 text-orange-800', icon: ArrowDownRight },
 };
+
+const TX_TYPE_OPTIONS = [
+  { value: '', label: 'Semua Tipe' },
+  { value: 'ORDER_PAYMENT', label: 'Pembayaran Pesanan' },
+  { value: 'DELIVERY_FEE', label: 'Ongkir' },
+  { value: 'DRIVER_FEE', label: 'Fee Platform (Driver)' },
+  { value: 'MERCHANT_FEE', label: 'Fee Platform (Merchant)' },
+  { value: 'ADMIN_TOPUP', label: 'Top Up Admin' },
+  { value: 'ADMIN_DEDUCT', label: 'Potongan Admin' },
+  { value: 'TOPUP', label: 'Top Up' },
+  { value: 'PAYMENT', label: 'Pembayaran' },
+  { value: 'REFUND', label: 'Refund' },
+  { value: 'WITHDRAWAL', label: 'Tarik Dana' },
+];
 
 function WalletRow({ wallet, onAdjust, onViewTransactions }: {
   wallet: WalletRecord;
@@ -160,7 +206,7 @@ function WalletRow({ wallet, onAdjust, onViewTransactions }: {
             onClick={() => onViewTransactions(wallet)}
             title="Riwayat Transaksi"
           >
-            <Eye className="w-4 h-4 text-gray-500" />
+            <Eye className="w-4 w-4 text-gray-500" />
           </Button>
           <Button
             variant="ghost"
@@ -187,7 +233,10 @@ function WalletRow({ wallet, onAdjust, onViewTransactions }: {
 }
 
 export function AdminWallets() {
-  // Tab & list state
+  // Main section
+  const [mainSection, setMainSection] = useState<'dompet' | 'riwayat'>('dompet');
+
+  // === DOMPET SECTION STATE ===
   const [activeTab, setActiveTab] = useState('merchant');
   const [merchantWallets, setMerchantWallets] = useState<WalletRecord[]>([]);
   const [driverWallets, setDriverWallets] = useState<WalletRecord[]>([]);
@@ -195,17 +244,15 @@ export function AdminWallets() {
   const [driverTotal, setDriverTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  // Pagination
   const [mPage, setMPage] = useState(1);
   const [dPage, setDPage] = useState(1);
   const [mTotalPages, setMTotalPages] = useState(1);
   const [dTotalPages, setDTotalPages] = useState(1);
 
-  // Search
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
 
-  // Dialog state
+  // Adjust dialog
   const [adjustDialog, setAdjustDialog] = useState<{
     open: boolean;
     wallet: WalletRecord | null;
@@ -215,14 +262,31 @@ export function AdminWallets() {
   const [adjustDesc, setAdjustDesc] = useState('');
   const [adjusting, setAdjusting] = useState(false);
 
-  // Transaction history dialog
+  // Per-wallet transaction dialog
   const [txDialog, setTxDialog] = useState<{
     open: boolean;
     wallet: WalletRecord | null;
   }>({ open: false, wallet: null });
-  const [transactions, setTransactions] = useState<WalletTransaction[]>([]);
+  const [transactions, setTransactions] = useState<SimpleTx[]>([]);
   const [txLoading, setTxLoading] = useState(false);
 
+  // === RIWAYAT SECTION STATE ===
+  const [riwayatTab, setRiwayatTab] = useState('merchant');
+  const [riwayatTx, setRiwayatTx] = useState<WalletTransaction[]>([]);
+  const [riwayatLoading, setRiwayatLoading] = useState(true);
+  const [riwayatSummary, setRiwayatSummary] = useState({
+    totalIncome: 0,
+    totalExpense: 0,
+    netFlow: 0,
+    totalTransactions: 0,
+  });
+  const [rPage, setRPage] = useState(1);
+  const [rTotalPages, setRTotalPages] = useState(1);
+  const [rSearchInput, setRSearchInput] = useState('');
+  const [rSearch, setRSearch] = useState('');
+  const [rTypeFilter, setRTypeFilter] = useState('');
+
+  // === FETCH WALLETS ===
   const fetchWallets = useCallback(async (role: string, page: number, searchStr: string) => {
     try {
       let query = `/admin/wallets?role=${role}&page=${page}&limit=20`;
@@ -256,7 +320,6 @@ export function AdminWallets() {
     fetchAll();
   }, [fetchAll]);
 
-  // Reset page when search changes
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setSearch(searchInput);
@@ -265,6 +328,46 @@ export function AdminWallets() {
     setLoading(true);
   };
 
+  // === FETCH RIWAYAT TRANSACTIONS ===
+  const fetchRiwayat = useCallback(async () => {
+    setRiwayatLoading(true);
+    try {
+      let query = `/admin/wallets/transactions?role=${riwayatTab.toUpperCase()}&page=${rPage}&limit=20`;
+      if (rSearch) query += `&search=${encodeURIComponent(rSearch)}`;
+      if (rTypeFilter) query += `&type=${rTypeFilter}`;
+
+      const res = await api.get<TransactionsResponse>(query);
+      setRiwayatTx(res.transactions);
+      setRiwayatSummary(res.summary);
+      setRTotalPages(res.pagination.totalPages);
+    } catch {
+      toast.error('Gagal memuat riwayat transaksi');
+    } finally {
+      setRiwayatLoading(false);
+    }
+  }, [riwayatTab, rPage, rSearch, rTypeFilter]);
+
+  useEffect(() => {
+    fetchRiwayat();
+  }, [fetchRiwayat]);
+
+  const handleRiwayatSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setRSearch(rSearchInput);
+    setRPage(1);
+  };
+
+  const handleRiwayatTabChange = (val: string) => {
+    setRiwayatTab(val);
+    setRPage(1);
+  };
+
+  const handleRiwayatTypeChange = (val: string) => {
+    setRTypeFilter(val);
+    setRPage(1);
+  };
+
+  // === ADJUST WALLET ===
   const handleAdjust = async () => {
     if (!adjustDialog.wallet) return;
     const amount = parseFloat(adjustAmount);
@@ -299,11 +402,12 @@ export function AdminWallets() {
     }
   };
 
+  // === VIEW PER-WALLET TRANSACTIONS ===
   const handleViewTransactions = async (wallet: WalletRecord) => {
     setTxDialog({ open: true, wallet });
     setTxLoading(true);
     try {
-      const res = await api.get<{ balance: number; transactions: WalletTransaction[] }>(
+      const res = await api.get<{ balance: number; transactions: SimpleTx[] }>(
         `/wallet/${wallet.user.id}`
       );
       setTransactions(res.transactions || []);
@@ -314,12 +418,12 @@ export function AdminWallets() {
     }
   };
 
+  // === COMPUTED ===
   const currentWallets = activeTab === 'merchant' ? merchantWallets : driverWallets;
   const currentTotal = activeTab === 'merchant' ? merchantTotal : driverTotal;
   const currentPage = activeTab === 'merchant' ? mPage : dPage;
   const totalPages = activeTab === 'merchant' ? mTotalPages : dTotalPages;
   const setCurrentPage = activeTab === 'merchant' ? setMPage : setDPage;
-
   const totalAll = merchantTotal + driverTotal;
 
   return (
@@ -335,157 +439,396 @@ export function AdminWallets() {
             Kelola saldo dompet merchant dan driver
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={fetchAll}>
-          <RefreshCw className="h-4 w-4 mr-1" /> Refresh
+        <Button
+          variant={mainSection === 'riwayat' ? 'default' : 'outline'}
+          size="sm"
+          onClick={() => {
+            setMainSection(mainSection === 'dompet' ? 'riwayat' : 'dompet');
+            if (mainSection === 'dompet') {
+              fetchRiwayat();
+            } else {
+              fetchAll();
+            }
+          }}
+        >
+          {mainSection === 'dompet' ? (
+            <><History className="h-4 w-4 mr-1" /> Riwayat Dompet</>
+          ) : (
+            <><Wallet className="h-4 w-4 mr-1" /> Kelola Saldo</>
+          )}
         </Button>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="border-l-4 border-l-purple-500">
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
-                <Store className="w-5 h-5 text-purple-600" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Total Saldo Merchant</p>
-                <p className="text-lg font-bold text-purple-700">{formatCurrency(merchantTotal)}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-emerald-500">
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
-                <Bike className="w-5 h-5 text-emerald-600" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Total Saldo Driver</p>
-                <p className="text-lg font-bold text-emerald-700">{formatCurrency(driverTotal)}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-blue-500">
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-blue-600" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Total Keseluruhan</p>
-                <p className="text-lg font-bold text-blue-700">{formatCurrency(totalAll)}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Search */}
-      <form onSubmit={handleSearch}>
-        <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Cari nama, telepon, email..."
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            className="pl-9"
-          />
-        </div>
-      </form>
-
-      {/* Tabs & Table */}
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
-          <TabsTrigger value="merchant" className="gap-1.5">
-            <Store className="w-4 h-4" />
-            Merchant
-          </TabsTrigger>
-          <TabsTrigger value="driver" className="gap-1.5">
-            <Bike className="w-4 h-4" />
-            Driver
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value={activeTab}>
-          <Card>
-            <CardContent className="p-0">
-              {loading ? (
-                <div className="p-6 space-y-3">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Skeleton key={i} className="h-12 w-full" />
-                  ))}
+      {/* ==================== DOMPET SECTION ==================== */}
+      {mainSection === 'dompet' && (
+        <>
+          {/* Summary Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Card className="border-l-4 border-l-purple-500">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                    <Store className="w-5 h-5 text-purple-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Total Saldo Merchant</p>
+                    <p className="text-lg font-bold text-purple-700">{formatCurrency(merchantTotal)}</p>
+                  </div>
                 </div>
-              ) : currentWallets.length === 0 ? (
-                <div className="text-center py-16">
-                  <Wallet className="h-12 w-12 mx-auto text-muted-foreground/30 mb-3" />
-                  <p className="text-muted-foreground font-medium">Tidak ada dompet ditemukan</p>
+              </CardContent>
+            </Card>
+            <Card className="border-l-4 border-l-emerald-500">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                    <Bike className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Total Saldo Driver</p>
+                    <p className="text-lg font-bold text-emerald-700">{formatCurrency(driverTotal)}</p>
+                  </div>
                 </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead className="min-w-[200px]">Nama</TableHead>
-                        <TableHead>Telepon</TableHead>
-                        <TableHead className="hidden lg:table-cell">Email</TableHead>
-                        <TableHead className="hidden md:table-cell">Kendaraan</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead className="text-right">Saldo</TableHead>
-                        <TableHead className="text-right w-[120px]">Aksi</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {currentWallets.map((wallet) => (
-                        <WalletRow
-                          key={wallet.id}
-                          wallet={wallet}
-                          onAdjust={(w, type) => setAdjustDialog({ open: true, wallet: w, type })}
-                          onViewTransactions={handleViewTransactions}
-                        />
+              </CardContent>
+            </Card>
+            <Card className="border-l-4 border-l-blue-500">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Total Keseluruhan</p>
+                    <p className="text-lg font-bold text-blue-700">{formatCurrency(totalAll)}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Search */}
+          <form onSubmit={handleSearch}>
+            <div className="relative max-w-md">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Cari nama, telepon, email..."
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+          </form>
+
+          {/* Tabs & Table */}
+          <Tabs value={activeTab} onValueChange={setActiveTab}>
+            <TabsList>
+              <TabsTrigger value="merchant" className="gap-1.5">
+                <Store className="w-4 h-4" />
+                Merchant
+              </TabsTrigger>
+              <TabsTrigger value="driver" className="gap-1.5">
+                <Bike className="w-4 h-4" />
+                Driver
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value={activeTab}>
+              <Card>
+                <CardContent className="p-0">
+                  {loading ? (
+                    <div className="p-6 space-y-3">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Skeleton key={i} className="h-12 w-full" />
                       ))}
-                    </TableBody>
-                  </Table>
+                    </div>
+                  ) : currentWallets.length === 0 ? (
+                    <div className="text-center py-16">
+                      <Wallet className="h-12 w-12 mx-auto text-muted-foreground/30 mb-3" />
+                      <p className="text-muted-foreground font-medium">Tidak ada dompet ditemukan</p>
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead className="min-w-[200px]">Nama</TableHead>
+                            <TableHead>Telepon</TableHead>
+                            <TableHead className="hidden lg:table-cell">Email</TableHead>
+                            <TableHead className="hidden md:table-cell">Kendaraan</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead className="text-right">Saldo</TableHead>
+                            <TableHead className="text-right w-[120px]">Aksi</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {currentWallets.map((wallet) => (
+                            <WalletRow
+                              key={wallet.id}
+                              wallet={wallet}
+                              onAdjust={(w, type) => setAdjustDialog({ open: true, wallet: w, type })}
+                              onViewTransactions={handleViewTransactions}
+                            />
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Pagination */}
+              {!loading && totalPages > 1 && (
+                <div className="flex items-center justify-between mt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Total saldo halaman ini: <span className="font-semibold">{formatCurrency(currentTotal)}</span>
+                  </p>
+                  <div className="flex gap-1">
+                    <Button variant="outline" size="sm" disabled={currentPage <= 1} onClick={() => setCurrentPage((p) => p - 1)}>
+                      <ChevronLeft className="h-4 w-4" />
+                    </Button>
+                    {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+                      let p = i + 1;
+                      if (totalPages > 5) {
+                        if (currentPage <= 3) p = i + 1;
+                        else if (currentPage >= totalPages - 2) p = totalPages - 4 + i;
+                        else p = currentPage - 2 + i;
+                      }
+                      return (
+                        <Button key={p} variant={currentPage === p ? 'default' : 'outline'} size="sm" className="w-8 h-8 p-0" onClick={() => setCurrentPage(p)}>
+                          {p}
+                        </Button>
+                      );
+                    })}
+                    <Button variant="outline" size="sm" disabled={currentPage >= totalPages} onClick={() => setCurrentPage((p) => p + 1)}>
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
               )}
-            </CardContent>
-          </Card>
+            </TabsContent>
+          </Tabs>
+        </>
+      )}
 
-          {/* Pagination */}
-          {!loading && totalPages > 1 && (
-            <div className="flex items-center justify-between mt-4">
-              <p className="text-sm text-muted-foreground">
-                Total saldo halaman ini: <span className="font-semibold">{formatCurrency(currentTotal)}</span>
-              </p>
-              <div className="flex gap-1">
-                <Button variant="outline" size="sm" disabled={currentPage <= 1} onClick={() => setCurrentPage((p) => p - 1)}>
-                  <ChevronLeft className="h-4 w-4" />
-                </Button>
-                {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-                  let p = i + 1;
-                  if (totalPages > 5) {
-                    if (currentPage <= 3) p = i + 1;
-                    else if (currentPage >= totalPages - 2) p = totalPages - 4 + i;
-                    else p = currentPage - 2 + i;
-                  }
-                  return (
-                    <Button key={p} variant={currentPage === p ? 'default' : 'outline'} size="sm" className="w-8 h-8 p-0" onClick={() => setCurrentPage(p)}>
-                      {p}
-                    </Button>
-                  );
-                })}
-                <Button variant="outline" size="sm" disabled={currentPage >= totalPages} onClick={() => setCurrentPage((p) => p + 1)}>
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
+      {/* ==================== RIWAYAT SECTION ==================== */}
+      {mainSection === 'riwayat' && (
+        <>
+          {/* Summary Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Card className="border-l-4 border-l-green-500">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-green-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Total Pemasukan</p>
+                    <p className="text-lg font-bold text-green-700">{formatCurrency(riwayatSummary.totalIncome)}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="border-l-4 border-l-red-500">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
+                    <TrendingDown className="w-5 h-5 text-red-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Total Pengeluaran</p>
+                    <p className="text-lg font-bold text-red-700">{formatCurrency(riwayatSummary.totalExpense)}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="border-l-4 border-l-blue-500">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                    <History className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Arus Bersih</p>
+                    <p className={`text-lg font-bold ${riwayatSummary.netFlow >= 0 ? 'text-green-700' : 'text-red-700'}`}>
+                      {formatCurrency(riwayatSummary.netFlow)}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Search + Filter */}
+          <div className="flex flex-col sm:flex-row gap-3">
+            <form onSubmit={handleRiwayatSearch} className="flex-1 max-w-md">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Cari nama, telepon, email..."
+                  value={rSearchInput}
+                  onChange={(e) => setRSearchInput(e.target.value)}
+                  className="pl-9"
+                />
               </div>
+            </form>
+            <div className="flex items-center gap-2">
+              <Filter className="h-4 w-4 text-muted-foreground" />
+              <Select value={rTypeFilter} onValueChange={handleRiwayatTypeChange}>
+                <SelectTrigger className="w-[200px]">
+                  <SelectValue placeholder="Semua Tipe" />
+                </SelectTrigger>
+                <SelectContent>
+                  {TX_TYPE_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.value || 'all'} value={opt.value || 'all'}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
-          )}
-        </TabsContent>
-      </Tabs>
+          </div>
 
-      {/* Adjust Dialog */}
+          {/* Tabs & Table */}
+          <Tabs value={riwayatTab} onValueChange={handleRiwayatTabChange}>
+            <TabsList>
+              <TabsTrigger value="merchant" className="gap-1.5">
+                <Store className="w-4 h-4" />
+                Riwayat Merchant
+              </TabsTrigger>
+              <TabsTrigger value="driver" className="gap-1.5">
+                <Bike className="w-4 h-4" />
+                Riwayat Driver
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value={riwayatTab}>
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">
+                    {riwayatTab === 'merchant' ? 'Riwayat Dompet Merchant' : 'Riwayat Dompet Driver'}
+                    <span className="ml-2">({riwayatSummary.totalTransactions} transaksi)</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  {riwayatLoading ? (
+                    <div className="p-6 space-y-3">
+                      {Array.from({ length: 8 }).map((_, i) => (
+                        <Skeleton key={i} className="h-12 w-full" />
+                      ))}
+                    </div>
+                  ) : riwayatTx.length === 0 ? (
+                    <div className="text-center py-16">
+                      <History className="h-12 w-12 mx-auto text-muted-foreground/30 mb-3" />
+                      <p className="text-muted-foreground font-medium">Belum ada transaksi</p>
+                      <p className="text-xs text-muted-foreground mt-1">Transaksi akan muncul ketika ada pesanan yang selesai</p>
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead className="min-w-[130px]">Tanggal</TableHead>
+                            <TableHead className="min-w-[160px]">Nama</TableHead>
+                            <TableHead>Tipe</TableHead>
+                            <TableHead className="hidden md:table-cell">Deskripsi</TableHead>
+                            <TableHead className="text-right">Jumlah</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {riwayatTx.map((tx) => {
+                            const config = TX_TYPE_CONFIG[tx.type] || {
+                              label: tx.type,
+                              color: 'bg-gray-100 text-gray-800',
+                              icon: Wallet,
+                            };
+                            const IconComponent = config.icon;
+                            const isPositive = tx.amount > 0;
+                            const u = tx.wallet.user;
+                            const isMerchant = !!u.merchant;
+
+                            return (
+                              <TableRow key={tx.id} className="hover:bg-gray-50">
+                                <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                                  {formatDate(tx.createdAt)}
+                                </TableCell>
+                                <TableCell>
+                                  <div className="flex items-center gap-2">
+                                    <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isMerchant ? 'bg-purple-100' : 'bg-emerald-100'}`}>
+                                      {isMerchant
+                                        ? <Store className="w-3.5 h-3.5 text-purple-600" />
+                                        : <Bike className="w-3.5 h-3.5 text-emerald-600" />}
+                                    </div>
+                                    <div className="min-w-0">
+                                      <p className="text-sm font-medium text-gray-900 truncate">{u.name}</p>
+                                      {u.merchant?.name && (
+                                        <p className="text-[10px] text-muted-foreground truncate">{u.merchant.name}</p>
+                                      )}
+                                      {u.driver?.vehiclePlate && (
+                                        <p className="text-[10px] text-muted-foreground">{u.driver.vehiclePlate}</p>
+                                      )}
+                                    </div>
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="flex items-center gap-1.5">
+                                    <div className={`w-6 h-6 rounded-full flex items-center justify-center ${config.color}`}>
+                                      <IconComponent className="w-3 h-3" />
+                                    </div>
+                                    <span className="text-xs font-medium">{config.label}</span>
+                                  </div>
+                                </TableCell>
+                                <TableCell className="hidden md:table-cell text-xs text-muted-foreground max-w-[250px] truncate">
+                                  {tx.description || '-'}
+                                </TableCell>
+                                <TableCell className="text-right">
+                                  <span className={`font-semibold text-sm ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
+                                    {isPositive ? '+' : ''}{formatCurrency(tx.amount)}
+                                  </span>
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Pagination */}
+              {!riwayatLoading && rTotalPages > 1 && (
+                <div className="flex items-center justify-between mt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Halaman {rPage} dari {rTotalPages}
+                  </p>
+                  <div className="flex gap-1">
+                    <Button variant="outline" size="sm" disabled={rPage <= 1} onClick={() => setRPage((p) => p - 1)}>
+                      <ChevronLeft className="h-4 w-4" />
+                    </Button>
+                    {Array.from({ length: Math.min(rTotalPages, 5) }, (_, i) => {
+                      let p = i + 1;
+                      if (rTotalPages > 5) {
+                        if (rPage <= 3) p = i + 1;
+                        else if (rPage >= rTotalPages - 2) p = rTotalPages - 4 + i;
+                        else p = rPage - 2 + i;
+                      }
+                      return (
+                        <Button key={p} variant={rPage === p ? 'default' : 'outline'} size="sm" className="w-8 h-8 p-0" onClick={() => setRPage(p)}>
+                          {p}
+                        </Button>
+                      );
+                    })}
+                    <Button variant="outline" size="sm" disabled={rPage >= rTotalPages} onClick={() => setRPage((p) => p + 1)}>
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
+        </>
+      )}
+
+      {/* ==================== ADJUST DIALOG ==================== */}
       <Dialog open={adjustDialog.open} onOpenChange={(open) => setAdjustDialog({ ...adjustDialog, open })}>
         <DialogContent>
           <DialogHeader>
@@ -592,7 +935,7 @@ export function AdminWallets() {
         </DialogContent>
       </Dialog>
 
-      {/* Transaction History Dialog */}
+      {/* ==================== PER-WALLET TRANSACTION DIALOG ==================== */}
       <Dialog open={txDialog.open} onOpenChange={(open) => setTxDialog({ ...txDialog, open })}>
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-hidden flex flex-col">
           <DialogHeader>

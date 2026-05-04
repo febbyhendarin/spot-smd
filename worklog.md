@@ -483,3 +483,30 @@ Stage Summary:
 - Files modified: types.ts, seed.ts, page.tsx, orders/route.ts, customer-checkout.tsx
 - DB data fixed: old `serviceFee` deleted, `service_fee_rate` = 5 confirmed
 - Clean lint (0 errors)
+
+---
+Task ID: 17
+Agent: Main
+Task: Admin - Add Riwayat Dompet Merchant & Riwayat Dompet Driver to Kelola Dompet
+
+Work Log:
+- Created `/api/admin/wallets/transactions/route.ts` GET endpoint: returns all wallet transactions filtered by role (MERCHANT/DRIVER), with search by user name/phone/email, filter by transaction type, pagination, and summary stats (totalIncome, totalExpense, netFlow)
+- Rewrote `admin-wallet.tsx` with two main sections toggleable via header button:
+  - **Kelola Saldo** (existing): wallet list with summary cards, search, tabs for Merchant/Driver, top up/deduct per-wallet, per-wallet transaction dialog
+  - **Riwayat Dompet** (new): aggregate transaction history for all merchants or all drivers
+- Riwayat section features:
+  - 3 summary cards: Total Pemasukan (green), Total Pengeluaran (red), Arus Bersih (blue/green-red)
+  - Search by user name, phone, email
+  - Filter dropdown by transaction type (ORDER_PAYMENT, DELIVERY_FEE, DRIVER_FEE, MERCHANT_FEE, ADMIN_TOPUP, ADMIN_DEDUCT, etc.)
+  - Tabs: Riwayat Merchant | Riwayat Driver
+  - Table columns: Tanggal, Nama (with role icon + merchant name/driver plate), Tipe (badge), Deskripsi, Jumlah (+/- with colors)
+  - Pagination support
+
+Stage Summary:
+- Admin can now view aggregate wallet transaction history for all merchants and all drivers
+- API endpoint `/api/admin/wallets/transactions` supports role filtering, search, type filter, pagination
+- Summary stats show total income, total expense, and net flow per role
+- Toggle button switches between Kelola Saldo and Riwayat Dompet views
+- Files created: src/app/api/admin/wallets/transactions/route.ts
+- Files modified: src/components/admin/admin-wallet.tsx
+- Clean lint (0 errors)
