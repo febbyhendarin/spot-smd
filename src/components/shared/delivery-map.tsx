@@ -68,6 +68,7 @@ export function DeliveryMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [driverLocation, setDriverLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [trackingActive, setTrackingActive] = useState(false);
+  const [gpsError, setGpsError] = useState<string | null>(null);
   const [routeLoaded, setRouteLoaded] = useState(false);
 
   // Fetch route from OSRM
@@ -218,11 +219,23 @@ export function DeliveryMap({
         return;
       }
 
+      const handleError = (err: GeolocationPositionError) => {
+        setTrackingActive(false);
+        if (err.code === err.PERMISSION_DENIED) {
+          setGpsError('Akses lokasi ditolak. Buka Pengaturan Browser > Privasi > Izinkan Akses Lokasi.');
+        } else if (err.code === err.POSITION_UNAVAILABLE) {
+          setGpsError('Lokasi tidak tersedia. Pastikan GPS aktif.');
+        } else if (err.code === err.TIMEOUT) {
+          setGpsError('Waktu habis. Coba lagi atau pastikan sinyal GPS kuat.');
+        }
+      };
+
       watchIdRef.current = navigator.geolocation.watchPosition(
         (pos) => {
           const { latitude, longitude } = pos.coords;
           setDriverLocation({ lat: latitude, lng: longitude });
           setTrackingActive(true);
+          setGpsError(null);
 
           if (!mapInstanceRef.current || !leafletRef.current) return;
           const L = leafletRef.current;
@@ -251,9 +264,7 @@ export function DeliveryMap({
               );
           }
         },
-        () => {
-          setTrackingActive(false);
-        },
+        handleError,
         {
           enableHighAccuracy: true,
           timeout: 15000,
@@ -365,8 +376,30 @@ export function DeliveryMap({
         </div>
       )}
 
-      {/* Tracking status indicator - top right */}
-      {mapLoaded && (
+      {/* GPS Error Banner */}
+      {mapLoaded && gpsError && (
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1001] max-w-[calc(100%-1.5rem)]">
+          <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 shadow-sm flex items-start gap-2">
+            <div className="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+              <span className="text-xs">⚠️</span>
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold text-amber-800">GPS Tidak Tersedia</p>
+              <p className="text-[10px] text-amber-700 mt-0.5">{gpsError}</p>
+              <p className="text-[10px] text-amber-600 mt-0.5">Peta tetap menampilkan rute penjemputan & tujuan.</p>
+            </div>
+            <button
+              onClick={() => setGpsError(null)}
+              className="text-amber-400 hover:text-amber-600 shrink-0"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Tracking status indicator - top right (only if no error) */}
+      {mapLoaded && !gpsError && (
         <div className="absolute top-3 right-3 z-[1001]">
           <div className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium shadow-sm ${
             trackingActive
