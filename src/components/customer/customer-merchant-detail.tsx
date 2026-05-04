@@ -99,9 +99,16 @@ export function CustomerMerchantDetail() {
     <div className="max-w-4xl mx-auto">
       {/* Banner */}
       <div className="relative">
-        <div className="bg-gradient-to-r from-blue-600 to-blue-400 h-40 sm:h-52">
-          <div className="absolute inset-0 bg-black/10" />
-        </div>
+        {merchant.banner ? (
+          <div className="h-40 sm:h-52 relative">
+            <img src={merchant.banner} alt={merchant.name} className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+          </div>
+        ) : (
+          <div className="bg-gradient-to-r from-blue-600 to-blue-400 h-40 sm:h-52">
+            <div className="absolute inset-0 bg-black/10" />
+          </div>
+        )}
         <Button
           variant="ghost"
           size="icon"
@@ -115,8 +122,12 @@ export function CustomerMerchantDetail() {
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-3xl shadow-sm">
-                    🍽️
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-3xl shadow-sm overflow-hidden">
+                    {merchant.logo ? (
+                      <img src={merchant.logo} alt={merchant.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <span>🍽️</span>
+                    )}
                   </div>
                   <div>
                     <h1 className="text-xl font-bold text-gray-900">{merchant.name}</h1>

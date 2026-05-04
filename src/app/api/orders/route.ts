@@ -111,7 +111,7 @@ export async function POST(request: NextRequest) {
       destinationLng,
       notes,
       paymentMethod = 'WALLET',
-      danaTalangan = false,
+      danaTalangan: danaTalanganInput = 0,
     } = body;
 
     // Validate
@@ -291,7 +291,13 @@ export async function POST(request: NextRequest) {
       deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
     }
 
-    const danaTalanganFee = danaTalangan ? (subtotal + deliveryFee + tax + serviceFee) * 0.05 : 0;
+    // danaTalangan: use the actual amount from customer (number), or if boolean=true, calculate 5%
+    let danaTalanganFee = 0;
+    if (typeof danaTalanganInput === 'number' && danaTalanganInput > 0) {
+      danaTalanganFee = Math.round(danaTalanganInput);
+    } else if (danaTalanganInput === true) {
+      danaTalanganFee = Math.round((subtotal + deliveryFee + tax + serviceFee) * 0.05);
+    }
     const total = subtotal + deliveryFee + tax + serviceFee + danaTalanganFee;
 
     // Generate order number

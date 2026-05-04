@@ -312,9 +312,13 @@ export function CustomerHome() {
               >
                 <CardContent className="p-3 sm:p-4">
                   <div className="flex gap-3 sm:gap-4">
-                    {/* Image placeholder */}
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center flex-shrink-0">
-                      <span className="text-3xl">🍽️</span>
+                    {/* Merchant Logo */}
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                      {merchant.logo ? (
+                        <img src={merchant.logo} alt={merchant.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="text-3xl">🍽️</span>
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">

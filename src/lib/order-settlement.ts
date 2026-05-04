@@ -21,18 +21,16 @@ interface SettlementInput {
 export async function settleOrderOnDelivery(input: SettlementInput) {
   const { tx, orderId, orderNumber, driverId, merchantId, subtotal, deliveryFee } = input;
 
-  // Fetch driver and merchant user IDs
+  // Detect courier orders (empty merchantId)
+  const isCourierOrder = !merchantId;
+
+  // Fetch driver user ID
   const driver = await tx.driver.findUnique({
     where: { id: driverId },
     select: { userId: true },
   });
 
-  const merchant = await tx.merchant.findUnique({
-    where: { id: merchantId },
-    select: { userId: true },
-  });
-
-  if (!driver || !merchant) return;
+  if (!driver) return;
 
   // Fetch commission settings
   const settings = await tx.appSetting.findMany();
@@ -42,9 +40,8 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
   };
 
   const driverCommissionRate = getSetting('driver_commission', 20); // platform cut % from delivery fee
-  const merchantCommissionRate = getSetting('merchant_commission', 15); // platform cut % from subtotal
 
-  // --- Driver Wallet ---
+  // --- Driver Wallet (always settle for both regular and courier orders) ---
   const driverWallet = await tx.wallet.findUnique({
     where: { userId: driver.userId },
   });
@@ -84,43 +81,54 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
     }
   }
 
-  // --- Merchant Wallet ---
-  const merchantWallet = await tx.wallet.findUnique({
-    where: { userId: merchant.userId },
-  });
-
-  if (merchantWallet) {
-    // 1. Credit full subtotal to merchant
-    await tx.wallet.update({
-      where: { id: merchantWallet.id },
-      data: { balance: { increment: subtotal } },
-    });
-    await tx.walletTransaction.create({
-      data: {
-        walletId: merchantWallet.id,
-        type: 'ORDER_PAYMENT',
-        amount: subtotal,
-        description: `Pembayaran pesanan #${orderNumber}`,
-        referenceId: orderId,
-      },
+  // --- Merchant Wallet (only for regular food orders, skip for courier) ---
+  if (!isCourierOrder) {
+    const merchant = await tx.merchant.findUnique({
+      where: { id: merchantId },
+      select: { userId: true },
     });
 
-    // 2. Deduct platform fee from merchant wallet
-    const merchantFee = Math.round(subtotal * merchantCommissionRate / 100);
-    if (merchantFee > 0) {
+    if (!merchant) return;
+
+    const merchantCommissionRate = getSetting('merchant_commission', 15);
+
+    const merchantWallet = await tx.wallet.findUnique({
+      where: { userId: merchant.userId },
+    });
+
+    if (merchantWallet) {
+      // 1. Credit full subtotal to merchant
       await tx.wallet.update({
         where: { id: merchantWallet.id },
-        data: { balance: { decrement: merchantFee } },
+        data: { balance: { increment: subtotal } },
       });
       await tx.walletTransaction.create({
         data: {
           walletId: merchantWallet.id,
-          type: 'MERCHANT_FEE',
-          amount: -merchantFee,
-          description: `Fee platform ${merchantCommissionRate}% dari subtotal pesanan #${orderNumber}`,
+          type: 'ORDER_PAYMENT',
+          amount: subtotal,
+          description: `Pembayaran pesanan #${orderNumber}`,
           referenceId: orderId,
         },
       });
+
+      // 2. Deduct platform fee from merchant wallet
+      const merchantFee = Math.round(subtotal * merchantCommissionRate / 100);
+      if (merchantFee > 0) {
+        await tx.wallet.update({
+          where: { id: merchantWallet.id },
+          data: { balance: { decrement: merchantFee } },
+        });
+        await tx.walletTransaction.create({
+          data: {
+            walletId: merchantWallet.id,
+            type: 'MERCHANT_FEE',
+            amount: -merchantFee,
+            description: `Fee platform ${merchantCommissionRate}% dari subtotal pesanan #${orderNumber}`,
+            referenceId: orderId,
+          },
+        });
+      }
     }
   }
 }

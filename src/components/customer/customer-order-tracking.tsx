@@ -259,8 +259,12 @@ export function CustomerOrderTracking() {
       <Card className="mb-4">
         <CardContent className="p-4">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-2xl">
-              🏪
+            <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-2xl overflow-hidden flex-shrink-0">
+              {order.merchant?.logo ? (
+                <img src={order.merchant.logo} alt={order.merchant?.name || 'Merchant'} className="w-full h-full object-cover" />
+              ) : (
+                <span>🏪</span>
+              )}
             </div>
             <div className="flex-1">
               <h3 className="font-semibold">{order.merchant?.name || 'Merchant'}</h3>

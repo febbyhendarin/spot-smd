@@ -25,18 +25,36 @@ export async function GET(request: NextRequest) {
     }
 
     // Get available orders in driver's zone
-    // Driver can see orders that merchant has accepted: ACCEPTED_MERCHANT, PREPARING, READY
-    const where: Record<string, unknown> = {
+    // Regular food orders: ACCEPTED_MERCHANT, PREPARING, READY (need merchant acceptance first)
+    // Courier orders (SPOT-KR-): PENDING (no merchant involved, driver can accept directly)
+    const conditions: Record<string, unknown>[] = [];
+
+    // Regular food orders - filter by merchant zone
+    const regularWhere: Record<string, unknown> = {
       status: { in: ['ACCEPTED_MERCHANT', 'PREPARING', 'READY'] },
       driverId: null,
+      merchantId: { not: '' },
     };
-
     if (driver.zoneCityId) {
-      where.merchant = { zoneCityId: driver.zoneCityId };
+      regularWhere.merchant = { zoneCityId: driver.zoneCityId };
     }
+    conditions.push(regularWhere);
+
+    // Courier orders (merchantId is empty, orderNumber starts with SPOT-KR-)
+    const courierWhere: Record<string, unknown> = {
+      status: 'PENDING',
+      driverId: null,
+      merchantId: '',
+      orderNumber: { startsWith: 'SPOT-KR-' },
+    };
+    // For courier orders, filter by customer's zone if driver has a zone
+    if (driver.zoneCityId) {
+      courierWhere.customer = { zoneCityId: driver.zoneCityId };
+    }
+    conditions.push(courierWhere);
 
     const orders = await db.order.findMany({
-      where,
+      where: { OR: conditions },
       include: {
         customer: {
           include: { user: { select: { id: true, name: true, phone: true, avatar: true } } },
@@ -92,19 +110,38 @@ export async function POST(request: NextRequest) {
 
     const order = await db.order.findUnique({
       where: { id: orderId },
-      include: { merchant: { select: { zoneCityId: true, zoneCity: { select: { name: true } } } } },
+      include: {
+        merchant: { select: { zoneCityId: true, zoneCity: { select: { name: true } } } },
+        customer: { select: { zoneCityId: true, zoneCity: { select: { name: true } } } },
+      },
     });
 
     if (!order) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
 
-    // Validate driver zone matches merchant zone (kota aktif filter)
-    if (driver.zoneCityId && order.merchant.zoneCityId && driver.zoneCityId !== order.merchant.zoneCityId) {
-      return NextResponse.json(
-        { error: `Anda tidak dapat menerima pesanan dari kota lain. Pesanan ini dari ${order.merchant.zoneCity?.name || 'kota berbeda'}.` },
-        { status: 403 }
-      );
+    // Detect courier orders (empty merchantId + SPOT-KR- prefix)
+    const isCourierOrder = !order.merchantId && order.orderNumber.startsWith('SPOT-KR-');
+
+    // Validate driver zone matches order zone (kota aktif filter)
+    if (driver.zoneCityId) {
+      if (isCourierOrder) {
+        // For courier orders, check customer's zone
+        if (order.customer?.zoneCityId && driver.zoneCityId !== order.customer.zoneCityId) {
+          return NextResponse.json(
+            { error: `Anda tidak dapat menerima pesanan dari kota lain. Pesanan ini dari ${order.customer.zoneCity?.name || 'kota berbeda'}.` },
+            { status: 403 }
+          );
+        }
+      } else {
+        // For regular orders, check merchant's zone
+        if (order.merchant?.zoneCityId && driver.zoneCityId !== order.merchant.zoneCityId) {
+          return NextResponse.json(
+            { error: `Anda tidak dapat menerima pesanan dari kota lain. Pesanan ini dari ${order.merchant.zoneCity?.name || 'kota berbeda'}.` },
+            { status: 403 }
+          );
+        }
+      }
     }
 
     if (order.driverId) {
@@ -128,7 +165,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!['ACCEPTED_MERCHANT', 'PREPARING', 'READY'].includes(order.status)) {
+    // Allowed statuses for driver to accept
+    const acceptableStatuses = isCourierOrder
+      ? ['PENDING'] // Courier orders: driver accepts PENDING directly
+      : ['ACCEPTED_MERCHANT', 'PREPARING', 'READY']; // Regular orders: need merchant acceptance first
+
+    if (!acceptableStatuses.includes(order.status)) {
       return NextResponse.json(
         { error: `Pesanan belum bisa diterima driver (status: ${order.status})` },
         { status: 400 }
@@ -136,9 +178,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Determine new status after driver accepts
-    // If merchant already prepared (READY), driver picks it up immediately
-    // Otherwise, driver is assigned but waits for merchant to prepare
-    const newStatus = order.status === 'READY' ? 'PICKED_UP' : order.status;
+    const newStatus = isCourierOrder
+      ? 'PICKED_UP' // Courier orders: PENDING → PICKED_UP (driver goes to pickup directly)
+      : order.status === 'READY' ? 'PICKED_UP' : order.status; // Regular orders
 
     // Accept order and assign driver
     const updatedOrder = await db.$transaction(async (tx) => {

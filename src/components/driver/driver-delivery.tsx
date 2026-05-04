@@ -247,13 +247,19 @@ export function DriverDelivery() {
                   <div className="flex gap-3">
                     <div className="mt-0.5">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center ${order.status === 'READY' ? 'bg-green-100 animate-pulse' : 'bg-blue-50'}`}>
-                        <Store className={`w-4 h-4 ${order.status === 'READY' ? 'text-green-600' : 'text-blue-500'}`} />
+                        {order.orderNumber.startsWith('SPOT-KR-') ? (
+                          <MapPin className={`w-4 h-4 text-blue-500`} />
+                        ) : (
+                          <Store className={`w-4 h-4 ${order.status === 'READY' ? 'text-green-600' : 'text-blue-500'}`} />
+                        )}
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Penjemputan</p>
                       <p className="text-sm font-medium text-gray-900">
-                        {order.merchant?.name || 'Merchant'}
+                        {order.orderNumber.startsWith('SPOT-KR-')
+                          ? 'Lokasi Pengambilan'
+                          : (order.merchant?.name || 'Merchant')}
                       </p>
                       <p className="text-xs text-gray-500 truncate">{order.pickupAddress}</p>
                     </div>
@@ -389,7 +395,7 @@ export function DriverDelivery() {
                         </Button>
                       </a>
                     )}
-                    {order.merchant?.user?.phone && (
+                    {!order.orderNumber.startsWith('SPOT-KR-') && order.merchant?.user?.phone && (
                       <a
                         href={getWhatsAppUrl(order.merchant.user.phone, `Halo, saya driver pesanan #${order.orderNumber}`)}
                         target="_blank"
