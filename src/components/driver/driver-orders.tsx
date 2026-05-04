@@ -75,6 +75,7 @@ export function DriverOrders() {
   const [accepting, setAccepting] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState<string | null>(null);
   const [hasActiveOrder, setHasActiveOrder] = useState(false);
+  const [driverCommissionFlat, setDriverCommissionFlat] = useState(2000);
 
   const fetchProfile = useCallback(async () => {
     try {
@@ -91,10 +92,14 @@ export function DriverOrders() {
       return;
     }
     try {
-      const [ordersRes, activeRes] = await Promise.all([
+      const [ordersRes, activeRes, settingsRes] = await Promise.all([
         api.get<DriverOrdersResponse>('/driver/orders'),
         api.get<{ orders: Order[] }>('/orders?limit=100'),
+        api.get<Record<string, string>>('/settings').catch(() => ({})),
       ]);
+      if (settingsRes.driver_commission) {
+        setDriverCommissionFlat(parseFloat(settingsRes.driver_commission));
+      }
       setOrders(ordersRes.orders);
       // Check if driver already has an active assigned order
       const myActiveOrders = (activeRes.orders || []).filter(
@@ -235,7 +240,7 @@ export function DriverOrders() {
               ? (courierStatusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-800' })
               : (statusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-800' });
             const itemCount = order.items?.length ?? 0;
-            const estimatedEarning = Math.round(order.deliveryFee * 0.8); // driver gets 80% of delivery fee
+            const estimatedEarning = Math.max(0, Math.round(order.deliveryFee - driverCommissionFlat)); // driver gets deliveryFee minus flat commission
 
             return (
               <Card key={order.id} className="overflow-hidden border hover:shadow-md transition-shadow active:shadow-sm">

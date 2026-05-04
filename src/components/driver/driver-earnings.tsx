@@ -63,7 +63,7 @@ export function DriverEarnings() {
   const [transactions, setTransactions] = useState<WalletTransaction[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
-  const [commissionRate, setCommissionRate] = useState(20);
+  const [commissionFlat, setCommissionFlat] = useState(2000);
 
   const fetchData = useCallback(async () => {
     try {
@@ -77,7 +77,7 @@ export function DriverEarnings() {
       setTransactions(meRes.wallet?.transactions ?? []);
       setOrders(ordersRes.orders);
       if (settingsRes.driver_commission) {
-        setCommissionRate(parseFloat(settingsRes.driver_commission));
+        setCommissionFlat(parseFloat(settingsRes.driver_commission));
       }
     } catch {
       toast.error('Gagal memuat data pendapatan');
@@ -121,7 +121,7 @@ export function DriverEarnings() {
   const totalCommissionDeducted = transactions
     .filter((t) => t.type === 'DRIVER_FEE')
     .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-  const estimatedCommission = Math.round(totalDeliveryFees * commissionRate / 100);
+  const estimatedCommission = Math.min(commissionFlat, totalDeliveryFees);
 
   if (loading) {
     return (
@@ -241,7 +241,7 @@ export function DriverEarnings() {
                 </span>
               </div>
               <p className="text-xs text-gray-400">
-                *Fee platform {commissionRate}% dipotong dari ongkir setiap pesanan selesai
+                *Fee platform Rp {commissionFlat.toLocaleString('id-ID')} dipotong dari ongkir setiap pesanan selesai
               </p>
             </div>
             <div className="space-y-3">

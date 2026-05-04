@@ -320,13 +320,37 @@ export function CustomerOrderTracking() {
               </div>
             </div>
           ) : isCourier ? (
-            <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-              <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                <Truck className="h-5 w-5 text-blue-600" />
-              </div>
-              <div>
-                <p className="font-semibold text-blue-700">🚚 Pesanan Kurir</p>
-                <p className="text-sm text-blue-500">{order.notes?.replace('[KURIR] ', '') || 'Detail barang'}</p>
+            <div className="overflow-x-auto -mx-2 px-2 pb-1">
+              <div className="flex items-start min-w-max gap-0">
+                {COURIER_ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').map((status, idx) => {
+                  const courierIdx = COURIER_ORDER_STATUSES.findIndex(s => s.value === order.status);
+                  const isCompleted = idx <= courierIdx && courierIdx >= 0;
+                  const isCurrent = idx === courierIdx;
+                  const isLast = idx === COURIER_ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').length - 1;
+                  return (
+                    <div key={status.value} className="flex items-center">
+                      <div className="flex flex-col items-center" style={{ minWidth: '76px' }}>
+                        <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all ${
+                          isCompleted
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-gray-100 text-gray-400'
+                        } ${isCurrent ? 'ring-4 ring-blue-100 scale-110' : ''}`}>
+                          {isCompleted ? <Check className="h-4 w-4" /> : STATUS_ICONS[status.value]}
+                        </div>
+                        <span className={`text-[11px] mt-1.5 text-center font-medium leading-tight ${
+                          isCurrent ? 'text-blue-600' : isCompleted ? 'text-gray-700' : 'text-gray-400'
+                        }`}>
+                          {status.label}
+                        </span>
+                      </div>
+                      {!isLast && (
+                        <div className={`h-1 w-6 mx-1 rounded-full mt-[-14px] ${
+                          isCompleted ? 'bg-blue-600' : 'bg-gray-200'
+                        }`} />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ) : (

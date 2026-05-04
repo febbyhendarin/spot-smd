@@ -398,11 +398,45 @@ export function CustomerKurir() {
                   <span className="font-bold text-blue-600">{formatCurrency(order.total)}</span>
                 </div>
 
+                {/* Status timeline */}
+                {order.status !== 'CANCELLED' && (
+                  <div className="flex items-center gap-1 overflow-x-auto py-1">
+                    {COURIER_ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').map((s, idx) => {
+                      const curIdx = COURIER_ORDER_STATUSES.findIndex(cs => cs.value === order.status);
+                      const done = idx <= curIdx && curIdx >= 0;
+                      const active = idx === curIdx;
+                      return (
+                        <div key={s.value} className="flex items-center flex-shrink-0">
+                          <div className="flex flex-col items-center" style={{ minWidth: '52px' }}>
+                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] ${
+                              done ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'
+                            } ${active ? 'ring-2 ring-blue-200' : ''}`}>
+                              {done ? '✓' : (idx + 1)}
+                            </div>
+                            <span className={`text-[9px] mt-0.5 text-center leading-tight ${
+                              active ? 'text-blue-600 font-semibold' : done ? 'text-gray-600' : 'text-gray-400'
+                            }`}>
+                              {s.label}
+                            </span>
+                          </div>
+                          {idx < COURIER_ORDER_STATUSES.filter(s => s.value !== 'CANCELLED').length - 1 && (
+                            <div className={`w-4 h-0.5 mx-0.5 mt-[-8px] ${done ? 'bg-blue-600' : 'bg-gray-200'}`} />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
                 {/* Driver info + WhatsApp */}
                 {order.driver ? (
                   <div className="flex items-center gap-3 p-2.5 bg-emerald-50 rounded-lg border border-emerald-200">
-                    <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-xl flex-shrink-0">
-                      🏍️
+                    <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-xl flex-shrink-0 overflow-hidden">
+                      {order.driver.user?.avatar ? (
+                        <img src={order.driver.user.avatar} alt={order.driver.user?.name || 'Driver'} className="w-full h-full object-cover" />
+                      ) : (
+                        '🏍️'
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-emerald-800">{order.driver.user?.name || 'Driver'}</p>

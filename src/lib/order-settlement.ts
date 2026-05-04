@@ -6,7 +6,7 @@ interface SettlementInput {
   orderId: string;
   orderNumber: string;
   driverId: string;
-  merchantId: string;
+  merchantId: string | null;
   subtotal: number;
   deliveryFee: number;
 }
@@ -14,9 +14,9 @@ interface SettlementInput {
 /**
  * Settle wallets when an order is delivered.
  * - Credits driver wallet with full delivery fee
- * - Deducts platform commission (driver_commission%) from driver wallet
+ * - Deducts flat platform commission from driver wallet
  * - Credits merchant wallet with full subtotal
- * - Deducts platform commission (merchant_commission%) from merchant wallet
+ * - Deducts flat platform commission from merchant wallet
  */
 export async function settleOrderOnDelivery(input: SettlementInput) {
   const { tx, orderId, orderNumber, driverId, merchantId, subtotal, deliveryFee } = input;
@@ -39,7 +39,8 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
     return s ? parseFloat(s.value) : fallback;
   };
 
-  const driverCommissionRate = getSetting('driver_commission', 20); // platform cut % from delivery fee
+  // Flat commission per transaction (Rp)
+  const driverCommissionFlat = getSetting('driver_commission', 2000);
 
   // --- Driver Wallet (always settle for both regular and courier orders) ---
   const driverWallet = await tx.wallet.findUnique({
@@ -62,8 +63,8 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
       },
     });
 
-    // 2. Deduct platform fee from driver wallet
-    const driverFee = Math.round(deliveryFee * driverCommissionRate / 100);
+    // 2. Deduct flat platform fee from driver wallet
+    const driverFee = Math.min(driverCommissionFlat, deliveryFee); // Don't deduct more than earned
     if (driverFee > 0) {
       await tx.wallet.update({
         where: { id: driverWallet.id },
@@ -74,7 +75,7 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
           walletId: driverWallet.id,
           type: 'DRIVER_FEE',
           amount: -driverFee,
-          description: `Fee platform ${driverCommissionRate}% dari ongkir pesanan #${orderNumber}`,
+          description: `Fee platform Rp ${driverFee.toLocaleString('id-ID')} dari ongkir pesanan #${orderNumber}`,
           referenceId: orderId,
         },
       });
@@ -84,13 +85,14 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
   // --- Merchant Wallet (only for regular food orders, skip for courier) ---
   if (!isCourierOrder) {
     const merchant = await tx.merchant.findUnique({
-      where: { id: merchantId },
+      where: { id: merchantId! },
       select: { userId: true },
     });
 
     if (!merchant) return;
 
-    const merchantCommissionRate = getSetting('merchant_commission', 15);
+    // Flat commission per transaction (Rp)
+    const merchantCommissionFlat = getSetting('merchant_commission', 1500);
 
     const merchantWallet = await tx.wallet.findUnique({
       where: { userId: merchant.userId },
@@ -112,8 +114,8 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
         },
       });
 
-      // 2. Deduct platform fee from merchant wallet
-      const merchantFee = Math.round(subtotal * merchantCommissionRate / 100);
+      // 2. Deduct flat platform fee from merchant wallet
+      const merchantFee = Math.min(merchantCommissionFlat, subtotal); // Don't deduct more than earned
       if (merchantFee > 0) {
         await tx.wallet.update({
           where: { id: merchantWallet.id },
@@ -124,7 +126,7 @@ export async function settleOrderOnDelivery(input: SettlementInput) {
             walletId: merchantWallet.id,
             type: 'MERCHANT_FEE',
             amount: -merchantFee,
-            description: `Fee platform ${merchantCommissionRate}% dari subtotal pesanan #${orderNumber}`,
+            description: `Fee platform Rp ${merchantFee.toLocaleString('id-ID')} dari subtotal pesanan #${orderNumber}`,
             referenceId: orderId,
           },
         });

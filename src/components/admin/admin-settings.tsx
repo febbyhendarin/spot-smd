@@ -106,19 +106,20 @@ export function AdminSettings() {
         whatsapp: whatsapp.trim(),
       };
 
-      await api.put('/settings', { settings: newSettings });
+      const res = await api.put<{ message: string; settings: SettingsMap }>('/settings', { settings: newSettings });
 
-      // Update store
+      // Update store using fresh values from API response
+      const fresh = res.settings;
       setAppSettings({
-        appName: newSettings.app_name,
-        slogan: newSettings.slogan,
-        companyName: newSettings.company_name,
-        logo: newSettings.logo,
-        whatsapp: newSettings.whatsapp,
-        driverCommission: parseFloat(settings.driver_commission || '0'),
-        merchantCommission: parseFloat(settings.merchant_commission || '0'),
-        taxRate: parseFloat(settings.tax_rate || '0'),
-        serviceFee: parseFloat(settings.service_fee_rate || '0'),
+        appName: fresh.app_name || newSettings.app_name,
+        slogan: fresh.slogan || newSettings.slogan,
+        companyName: fresh.company_name || newSettings.company_name,
+        logo: fresh.logo || newSettings.logo,
+        whatsapp: fresh.whatsapp || newSettings.whatsapp,
+        driverCommission: parseFloat(fresh.driver_commission || settings.driver_commission || '0'),
+        merchantCommission: parseFloat(fresh.merchant_commission || settings.merchant_commission || '0'),
+        taxRate: parseFloat(fresh.tax_rate || settings.tax_rate || '0'),
+        serviceFeeRate: parseFloat(fresh.service_fee_rate || settings.service_fee_rate || '0'),
       });
 
       toast.success('Pengaturan berhasil disimpan');

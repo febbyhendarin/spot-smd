@@ -2,13 +2,14 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { api } from '@/lib/api';
+import { useAppStore } from '@/store/app-store';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Percent, DollarSign, Receipt, Info, Save, RefreshCw, Bike, Store, Calculator } from 'lucide-react';
+import { DollarSign, Receipt, Info, Save, RefreshCw, Bike, Store, Calculator } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface SettingsMap {
@@ -16,11 +17,12 @@ interface SettingsMap {
 }
 
 export function AdminCommission() {
+  const { setAppSettings } = useAppStore();
   const [settings, setSettings] = useState<SettingsMap>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // Form values
+  // Form values - Flat per transaction (Rp)
   const [driverCommission, setDriverCommission] = useState('');
   const [merchantCommission, setMerchantCommission] = useState('');
   const [taxRate, setTaxRate] = useState('');
@@ -31,8 +33,8 @@ export function AdminCommission() {
       setLoading(true);
       const result = await api.get<SettingsMap>('/settings');
       setSettings(result);
-      setDriverCommission(result.driver_commission || '20');
-      setMerchantCommission(result.merchant_commission || '15');
+      setDriverCommission(result.driver_commission || '2000');
+      setMerchantCommission(result.merchant_commission || '1500');
       setTaxRate(result.tax_rate || '10');
       setServiceFee(result.service_fee_rate || '5');
     } catch (err) {
@@ -52,14 +54,14 @@ export function AdminCommission() {
     const tr = parseFloat(taxRate);
     const sf = parseFloat(serviceFee);
 
-    if (isNaN(dc) || dc < 0 || dc > 100) { toast.error('Komisi driver harus antara 0-100%'); return; }
-    if (isNaN(mc) || mc < 0 || mc > 100) { toast.error('Komisi merchant harus antara 0-100%'); return; }
+    if (isNaN(dc) || dc < 0) { toast.error('Komisi driver harus bernilai positif'); return; }
+    if (isNaN(mc) || mc < 0) { toast.error('Komisi merchant harus bernilai positif'); return; }
     if (isNaN(tr) || tr < 0 || tr > 100) { toast.error('Pajak harus antara 0-100%'); return; }
     if (isNaN(sf) || sf < 0) { toast.error('Biaya layanan harus bernilai positif'); return; }
 
     setSaving(true);
     try {
-      await api.put('/settings', {
+      const res = await api.put<{ message: string; settings: SettingsMap }>('/settings', {
         settings: {
           driver_commission: String(dc),
           merchant_commission: String(mc),
@@ -67,6 +69,21 @@ export function AdminCommission() {
           service_fee_rate: String(sf),
         },
       });
+
+      // Update store with fresh values from API
+      const fresh = res.settings;
+      setAppSettings({
+        appName: fresh.app_name || '',
+        slogan: fresh.slogan || '',
+        companyName: fresh.company_name || '',
+        logo: fresh.logo || '',
+        whatsapp: fresh.whatsapp || '',
+        driverCommission: parseFloat(fresh.driver_commission || String(dc)),
+        merchantCommission: parseFloat(fresh.merchant_commission || String(mc)),
+        taxRate: parseFloat(fresh.tax_rate || String(tr)),
+        serviceFeeRate: parseFloat(fresh.service_fee_rate || String(sf)),
+      });
+
       toast.success('Pengaturan komisi & biaya berhasil disimpan');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Gagal menyimpan pengaturan');
@@ -93,7 +110,7 @@ export function AdminCommission() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-2xl font-bold">Komisi & Biaya</h1>
-          <p className="text-sm text-muted-foreground mt-1">Atur komisi dan biaya layanan platform</p>
+          <p className="text-sm text-muted-foreground mt-1">Atur komisi flat per transaksi dan biaya layanan platform</p>
         </div>
         <Button variant="outline" size="sm" onClick={fetchSettings}>
           <RefreshCw className="h-4 w-4 mr-1" /> Refresh
@@ -101,7 +118,7 @@ export function AdminCommission() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Commission Settings */}
+        {/* Commission Settings - Flat per Transaction */}
         <div className="space-y-6">
           {/* Driver Commission */}
           <Card>
@@ -110,34 +127,34 @@ export function AdminCommission() {
                 <div className="bg-emerald-50 p-2 rounded-lg"><Bike className="h-5 w-5 text-emerald-600" /></div>
                 Komisi Driver
               </CardTitle>
-              <CardDescription>Persentase fee platform yang dipotong langsung dari saldo wallet driver</CardDescription>
+              <CardDescription>Biaya flat yang dipotong dari saldo wallet driver setiap transaksi selesai</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="driver-commission">Persentase Komisi (%)</Label>
+                <Label htmlFor="driver-commission">Komisi per Transaksi (Rp)</Label>
                 <div className="relative mt-1">
-                  <Percent className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="driver-commission"
                     type="number"
                     min="0"
-                    max="100"
-                    step="0.1"
+                    step="500"
                     value={driverCommission}
                     onChange={e => setDriverCommission(e.target.value)}
                     className="pl-9"
+                    placeholder="2000"
                   />
                 </div>
               </div>
               <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>Fee driver dipotong dari saldo wallet driver setiap pesanan selesai dikirim. Contoh: ongkir Rp 10.000 masuk ke wallet driver, lalu dipotong 20% = Rp 2.000 untuk platform. Saldo driver bertambah Rp 8.000.</span>
+                <span>Komisi flat dipotong dari saldo wallet driver setiap pesanan selesai. Contoh: ongkir Rp 10.000 masuk ke wallet driver, lalu dipotong Rp 2.000 untuk platform. Saldo driver bertambah Rp 8.000.</span>
               </div>
-              {driverCommission && (
+              {driverCommission && parseFloat(driverCommission) > 0 && (
                 <div className="bg-emerald-50 p-3 rounded-lg">
                   <p className="text-sm text-muted-foreground">Contoh (ongkir Rp 10.000):</p>
                   <p className="text-sm font-semibold text-emerald-700 mt-1">
-                    Masuk wallet: +{formatCurrency(10000)} → Potong platform: -{formatCurrency(parseFloat(driverCommission) / 100 * 10000)} → Bersih driver: {formatCurrency(10000 - parseFloat(driverCommission) / 100 * 10000)}
+                    Masuk wallet: +{fmtRp(10000)} → Potong platform: -{fmtRp(parseFloat(driverCommission))} → Bersih driver: {fmtRp(10000 - parseFloat(driverCommission))}
                   </p>
                 </div>
               )}
@@ -151,34 +168,34 @@ export function AdminCommission() {
                 <div className="bg-purple-50 p-2 rounded-lg"><Store className="h-5 w-5 text-purple-600" /></div>
                 Komisi Merchant
               </CardTitle>
-              <CardDescription>Persentase fee platform yang dipotong langsung dari saldo wallet merchant</CardDescription>
+              <CardDescription>Biaya flat yang dipotong dari saldo wallet merchant setiap transaksi selesai</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="merchant-commission">Persentase Komisi (%)</Label>
+                <Label htmlFor="merchant-commission">Komisi per Transaksi (Rp)</Label>
                 <div className="relative mt-1">
-                  <Percent className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="merchant-commission"
                     type="number"
                     min="0"
-                    max="100"
-                    step="0.1"
+                    step="500"
                     value={merchantCommission}
                     onChange={e => setMerchantCommission(e.target.value)}
                     className="pl-9"
+                    placeholder="1500"
                   />
                 </div>
               </div>
               <div className="bg-gray-50 p-3 rounded-lg text-sm text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>Fee merchant dipotong dari saldo wallet merchant setiap pesanan selesai dikirim. Contoh: subtotal Rp 50.000 masuk ke wallet merchant, lalu dipotong 15% = Rp 7.500 untuk platform. Saldo merchant bertambah Rp 42.500.</span>
+                <span>Komisi flat dipotong dari saldo wallet merchant setiap pesanan selesai. Contoh: subtotal Rp 50.000 masuk ke wallet merchant, lalu dipotong Rp 1.500 untuk platform. Saldo merchant bertambah Rp 48.500.</span>
               </div>
-              {merchantCommission && (
+              {merchantCommission && parseFloat(merchantCommission) > 0 && (
                 <div className="bg-purple-50 p-3 rounded-lg">
                   <p className="text-sm text-muted-foreground">Contoh (subtotal Rp 50.000):</p>
                   <p className="text-sm font-semibold text-purple-700 mt-1">
-                    Masuk wallet: +{formatCurrency(50000)} → Potong platform: -{formatCurrency(parseFloat(merchantCommission) / 100 * 50000)} → Bersih merchant: {formatCurrency(50000 - parseFloat(merchantCommission) / 100 * 50000)}
+                    Masuk wallet: +{fmtRp(50000)} → Potong platform: -{fmtRp(parseFloat(merchantCommission))} → Bersih merchant: {fmtRp(50000 - parseFloat(merchantCommission))}
                   </p>
                 </div>
               )}
@@ -195,13 +212,13 @@ export function AdminCommission() {
                 <div className="bg-amber-50 p-2 rounded-lg"><Calculator className="h-5 w-5 text-amber-600" /></div>
                 Pajak (PPN)
               </CardTitle>
-              <CardDescription>Tarif pajak yang ditambahkan ke setiap pesanan</CardDescription>
+              <CardDescription>Tarif pajak persentase yang ditambahkan ke setiap pesanan</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <Label htmlFor="tax-rate">Tarif Pajak (%)</Label>
                 <div className="relative mt-1">
-                  <Percent className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Calculator className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="tax-rate"
                     type="number"
@@ -218,11 +235,11 @@ export function AdminCommission() {
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <span>Pajak dihitung dari subtotal pesanan dan dibebankan kepada pelanggan. Standar PPN Indonesia adalah 11%.</span>
               </div>
-              {taxRate && (
+              {taxRate && parseFloat(taxRate) > 0 && (
                 <div className="bg-amber-50 p-3 rounded-lg">
                   <p className="text-sm text-muted-foreground">Contoh perhitungan (subtotal Rp 50.000):</p>
                   <p className="text-sm font-semibold text-amber-700 mt-1">
-                    Pajak: {formatCurrency(parseFloat(taxRate) / 100 * 50000)}
+                    Pajak: {fmtRp(parseFloat(taxRate) / 100 * 50000)}
                   </p>
                 </div>
               )}
@@ -236,13 +253,13 @@ export function AdminCommission() {
                 <div className="bg-blue-50 p-2 rounded-lg"><Receipt className="h-5 w-5 text-blue-600" /></div>
                 Biaya Layanan
               </CardTitle>
-              <CardDescription>Biaya layanan yang ditambahkan ke setiap pesanan</CardDescription>
+              <CardDescription>Biaya layanan persentase yang ditambahkan ke setiap pesanan</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <Label htmlFor="service-fee">Tarif Biaya Layanan (%)</Label>
                 <div className="relative mt-1">
-                  <Percent className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Receipt className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="service-fee"
                     type="number"
@@ -259,11 +276,11 @@ export function AdminCommission() {
                 <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <span>Biaya layanan (service fee) dihitung sebagai persentase dari subtotal pesanan. Biaya ini merupakan pendapatan langsung platform.</span>
               </div>
-              {serviceFee && (
+              {serviceFee && parseFloat(serviceFee) > 0 && (
                 <div className="bg-blue-50 p-3 rounded-lg">
                   <p className="text-sm text-muted-foreground">Contoh perhitungan (subtotal Rp 50.000):</p>
                   <p className="text-sm font-semibold text-blue-700 mt-1">
-                    Biaya Layanan: {formatCurrency(parseFloat(serviceFee) / 100 * 50000)}
+                    Biaya Layanan: {fmtRp(parseFloat(serviceFee) / 100 * 50000)}
                   </p>
                 </div>
               )}
@@ -289,7 +306,7 @@ export function AdminCommission() {
   );
 }
 
-function formatCurrency(amount: number): string {
+function fmtRp(amount: number): string {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',

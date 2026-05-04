@@ -70,8 +70,8 @@ interface CommissionSettings {
 }
 
 const DEFAULT_COMMISSION: CommissionSettings = {
-  driver_commission: 20,
-  merchant_commission: 15,
+  driver_commission: 2000,
+  merchant_commission: 1500,
   tax_rate: 10,
   service_fee_rate: 5,
 };
@@ -299,17 +299,17 @@ export function AdminOrders() {
                                         <ArrowDownRight className="h-3 w-3 text-red-400" />
                                         Fee Driver
                                         <span className="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded font-medium">
-                                          {commission.driver_commission}% potongan
+                                          Rp {commission.driver_commission.toLocaleString('id-ID')}/transaksi
                                         </span>
                                       </span>
                                       <span className="font-medium text-red-600">
-                                        -{formatCurrency(Math.round(order.deliveryFee * commission.driver_commission / 100))}
+                                        -{formatCurrency(Math.min(commission.driver_commission, order.deliveryFee))}
                                       </span>
                                     </div>
                                     <div className="flex justify-between items-center pl-5">
                                       <span className="text-emerald-600 font-medium">Bersih Driver</span>
                                       <span className="font-semibold text-emerald-700">
-                                        {formatCurrency(order.deliveryFee - Math.round(order.deliveryFee * commission.driver_commission / 100))}
+                                        {formatCurrency(order.deliveryFee - Math.min(commission.driver_commission, order.deliveryFee))}
                                       </span>
                                     </div>
                                     <Separator />
@@ -327,17 +327,17 @@ export function AdminOrders() {
                                         <ArrowDownRight className="h-3 w-3 text-red-400" />
                                         Fee Merchant
                                         <span className="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded font-medium">
-                                          {commission.merchant_commission}% potongan
+                                          Rp {commission.merchant_commission.toLocaleString('id-ID')}/transaksi
                                         </span>
                                       </span>
                                       <span className="font-medium text-red-600">
-                                        -{formatCurrency(Math.round(order.subtotal * commission.merchant_commission / 100))}
+                                        -{formatCurrency(Math.min(commission.merchant_commission, order.subtotal))}
                                       </span>
                                     </div>
                                     <div className="flex justify-between items-center pl-5">
                                       <span className="text-purple-600 font-medium">Bersih Merchant</span>
                                       <span className="font-semibold text-purple-700">
-                                        {formatCurrency(order.subtotal - Math.round(order.subtotal * commission.merchant_commission / 100))}
+                                        {formatCurrency(order.subtotal - Math.min(commission.merchant_commission, order.subtotal))}
                                       </span>
                                     </div>
                                     <Separator />
@@ -369,8 +369,8 @@ export function AdminOrders() {
                                       </span>
                                       <span className="text-gray-900">
                                         {formatCurrency(
-                                          Math.round(order.deliveryFee * commission.driver_commission / 100) +
-                                          Math.round(order.subtotal * commission.merchant_commission / 100) +
+                                          Math.min(commission.driver_commission, order.deliveryFee) +
+                                          Math.min(commission.merchant_commission, order.subtotal) +
                                           order.serviceFee
                                         )}
                                       </span>
