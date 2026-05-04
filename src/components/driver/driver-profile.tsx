@@ -187,7 +187,7 @@ export function DriverProfile() {
                   Foto Profil
                 </Label>
                 <div className="flex items-center gap-4">
-                  <div className="h-16 w-16 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="h-20 w-20 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
                     {editAvatar ? (
                       <img src={editAvatar} alt="Foto" className="w-full h-full object-cover" />
                     ) : (
@@ -205,7 +205,7 @@ export function DriverProfile() {
                         if (!file) return;
                         setUploadingAvatar(true);
                         try {
-                          const compressed = await compressImage(file, 50, 50, 100);
+                          const compressed = await compressImage(file, 200, 200, 100);
                           setEditAvatar(compressed);
                           toast.success('Foto berhasil diunggah');
                         } catch {
@@ -241,7 +241,7 @@ export function DriverProfile() {
                         Hapus Foto
                       </Button>
                     )}
-                    <p className="text-xs text-muted-foreground">Maks. 50×50px, 100KB. Otomatis dikompres.</p>
+                    <p className="text-xs text-muted-foreground">Maks. 200×200px, 100KB. Otomatis dikompres.</p>
                   </div>
                 </div>
               </div>

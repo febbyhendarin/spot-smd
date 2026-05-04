@@ -79,9 +79,10 @@ export function DriverDelivery() {
       const allRes = await api.get<OrdersResponse>('/orders?limit=50');
       const allOrders = allRes.orders || [];
 
-      // Active orders: ACCEPTED_MERCHANT, PREPARING, READY, PICKED_UP
+      // Active orders: PENDING, ACCEPTED_MERCHANT, PREPARING, READY, PICKED_UP
+      // (PENDING included — driver may accept PENDING orders, status stays PENDING until merchant confirms)
       const active = allOrders.filter((o) =>
-        ['ACCEPTED_MERCHANT', 'PREPARING', 'READY', 'PICKED_UP'].includes(o.status)
+        ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY', 'PICKED_UP'].includes(o.status)
       );
       setActiveOrders(active);
 
@@ -173,7 +174,7 @@ export function DriverDelivery() {
                       <span className="font-bold text-white text-xs sm:text-sm truncate">{order.orderNumber}</span>
                     </div>
                     <Badge className="bg-white/20 text-white border-0 text-[10px] sm:text-xs shrink-0">
-                      {order.status === 'ACCEPTED_MERCHANT' ? 'Diterima Merchant' : order.status === 'PREPARING' ? 'Sedang Disiapkan' : order.status === 'READY' ? 'Siap Diambil' : 'Dalam Pengiriman'}
+                      {order.status === 'PENDING' ? 'Menunggu' : order.status === 'ACCEPTED_MERCHANT' ? 'Diterima Merchant' : order.status === 'PREPARING' ? 'Sedang Disiapkan' : order.status === 'READY' ? 'Siap Diambil' : 'Dalam Pengiriman'}
                     </Badge>
                   </div>
                   <p className="text-blue-100 text-[10px] sm:text-xs mt-1">
