@@ -399,7 +399,7 @@ export function MerchantMenu() {
                           </div>
                         ))}
                         {cat.items.length > 3 && (
-                          <p className="text-xs text-blue-600 font-medium">
+                          <p className="text-xs text-sky-600 font-medium">
                             +{cat.items.length - 3} lainnya
                           </p>
                         )}
@@ -477,7 +477,7 @@ export function MerchantMenu() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="font-semibold text-sm truncate">{item.name}</h3>
-                        <p className="text-blue-600 font-bold text-sm mt-0.5">{formatRp(item.price)}</p>
+                        <p className="text-sky-600 font-bold text-sm mt-0.5">{formatRp(item.price)}</p>
                         {item._catName && (
                           <Badge variant="outline" className="text-[10px] mt-1">
                             {item._catName}
@@ -633,9 +633,9 @@ export function MerchantMenu() {
                   </Button>
                 </div>
               ) : (
-                <label className="mt-1.5 flex flex-col items-center justify-center w-24 h-24 rounded-lg border-2 border-dashed border-gray-300 hover:border-blue-400 hover:bg-blue-50 cursor-pointer transition-colors">
+                <label className="mt-1.5 flex flex-col items-center justify-center w-24 h-24 rounded-lg border-2 border-dashed border-gray-300 hover:border-sky-400 hover:bg-sky-50 cursor-pointer transition-colors">
                   {imageUploading ? (
-                    <Loader2 className="h-6 w-6 text-blue-500 animate-spin" />
+                    <Loader2 className="h-6 w-6 text-sky-500 animate-spin" />
                   ) : (
                     <>
                       <ImageIcon className="h-6 w-6 text-gray-400" />

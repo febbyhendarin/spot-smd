@@ -294,7 +294,7 @@ export function AdminMerchants() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className={`h-8 text-xs ${merchant.isActive ? 'text-red-600' : 'text-blue-600'}`}
+                            className={`h-8 text-xs ${merchant.isActive ? 'text-red-600' : 'text-sky-600'}`}
                             onClick={() => handleToggleActive(merchant.id, !merchant.isActive)}
                             disabled={togglingId === merchant.id}
                           >
@@ -372,9 +372,9 @@ export function AdminMerchants() {
               />
             </div>
             {topupAmount && parseFloat(topupAmount) > 0 && (
-              <div className="bg-blue-50 p-3 rounded-lg">
+              <div className="bg-sky-50 p-3 rounded-lg">
                 <p className="text-sm text-muted-foreground">Saldo setelah top-up</p>
-                <p className="text-lg font-bold text-blue-600">
+                <p className="text-lg font-bold text-sky-600">
                   {formatCurrency((topupUser?.wallet?.balance || 0) + parseFloat(topupAmount))}
                 </p>
               </div>

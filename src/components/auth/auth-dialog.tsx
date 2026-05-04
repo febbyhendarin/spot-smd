@@ -104,7 +104,7 @@ export function AuthDialog({ open, onOpenChange, defaultTab = 'login', defaultRo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-blue-600">{appName}</DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-sky-600">{appName}</DialogTitle>
           <DialogDescription>
             {tab === 'login' ? 'Masuk ke akun Anda' : 'Buat akun baru'}
           </DialogDescription>
@@ -126,7 +126,7 @@ export function AuthDialog({ open, onOpenChange, defaultTab = 'login', defaultRo
                 <Label>Password</Label>
                 <Input type="password" placeholder="••••••••" value={loginForm.password} onChange={e => setLoginForm({ ...loginForm, password: e.target.value })} required />
               </div>
-              <Button type="submit" className="w-full bg-orange-500 hover:bg-orange-600" disabled={loading}>
+              <Button type="submit" className="w-full bg-sky-500 hover:bg-sky-600" disabled={loading}>
                 {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Masuk
               </Button>
@@ -213,7 +213,7 @@ export function AuthDialog({ open, onOpenChange, defaultTab = 'login', defaultRo
                 <Input type="password" placeholder="Ulangi password" value={registerForm.confirmPassword} onChange={e => setRegisterForm({ ...registerForm, confirmPassword: e.target.value })} required />
               </div>
 
-              <Button type="submit" className="w-full bg-orange-500 hover:bg-orange-600" disabled={loading}>
+              <Button type="submit" className="w-full bg-sky-500 hover:bg-sky-600" disabled={loading}>
                 {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Daftar Sekarang
               </Button>

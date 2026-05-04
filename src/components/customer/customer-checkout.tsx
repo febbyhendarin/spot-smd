@@ -292,7 +292,7 @@ export function CustomerCheckout() {
         </div>
         <h2 className="text-2xl font-bold text-gray-900">Pesanan Berhasil!</h2>
         <p className="text-gray-500 mt-2">Mengalihkan ke pelacakan pesanan...</p>
-        <Loader2 className="h-6 w-6 text-blue-600 animate-spin mt-4" />
+        <Loader2 className="h-6 w-6 text-sky-600 animate-spin mt-4" />
       </div>
     );
   }
@@ -317,7 +317,7 @@ export function CustomerCheckout() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-blue-600" />
+              <MapPin className="h-5 w-5 text-sky-600" />
               Alamat
             </CardTitle>
           </CardHeader>
@@ -332,7 +332,7 @@ export function CustomerCheckout() {
               <Button
                 variant="outline"
                 size="sm"
-                className="mt-2 gap-2 text-xs h-9 border-blue-200 text-blue-600 hover:bg-blue-50"
+                className="mt-2 gap-2 text-xs h-9 border-sky-200 text-sky-600 hover:bg-sky-50"
                 onClick={() => openMapPicker('pickup')}
               >
                 <MapPin className="h-3.5 w-3.5" />
@@ -348,19 +348,19 @@ export function CustomerCheckout() {
               {hasDefaultAddress && !isUsingDefaultAddress && (
                 <button
                   onClick={useDefaultAddress}
-                  className="mt-2 w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-blue-200 bg-blue-50 hover:bg-blue-100 hover:border-blue-300 transition-colors"
+                  className="mt-2 w-full flex items-center gap-3 p-3 rounded-lg border-2 border-dashed border-sky-200 bg-sky-50 hover:bg-sky-100 hover:border-sky-300 transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-sky-600 flex items-center justify-center flex-shrink-0">
                     <Home className="h-4 w-4 text-white" />
                   </div>
                   <div className="flex-1 text-left min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-semibold text-blue-700">Gunakan Alamat Saya</p>
-                      <Badge variant="outline" className="text-[10px] bg-blue-100 border-blue-200 text-blue-600 h-4 px-1.5">
+                      <p className="text-sm font-semibold text-sky-700">Gunakan Alamat Saya</p>
+                      <Badge variant="outline" className="text-[10px] bg-sky-100 border-sky-200 text-sky-600 h-4 px-1.5">
                         Default
                       </Badge>
                     </div>
-                    <p className="text-xs text-blue-600 truncate">{defaultAddress}</p>
+                    <p className="text-xs text-sky-600 truncate">{defaultAddress}</p>
                   </div>
                 </button>
               )}
@@ -368,15 +368,15 @@ export function CustomerCheckout() {
               {/* Current destination address display */}
               <div className="mt-2 space-y-2">
                 {isUsingDefaultAddress ? (
-                  <div className="p-3 rounded-lg border-2 border-blue-300 bg-blue-50">
+                  <div className="p-3 rounded-lg border-2 border-sky-300 bg-sky-50">
                     <div className="flex items-start gap-2">
-                      <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-full bg-sky-600 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <Home className="h-4 w-4 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <p className="text-sm font-semibold text-blue-700">Alamat Saya</p>
-                          <Badge variant="outline" className="text-[10px] bg-blue-100 border-blue-200 text-blue-600 h-4 px-1.5">
+                          <p className="text-sm font-semibold text-sky-700">Alamat Saya</p>
+                          <Badge variant="outline" className="text-[10px] bg-sky-100 border-sky-200 text-sky-600 h-4 px-1.5">
                             Default
                           </Badge>
                         </div>
@@ -390,7 +390,7 @@ export function CustomerCheckout() {
                 ) : destAddress ? (
                   <div className="p-3 rounded-lg border border-gray-200 bg-white">
                     <div className="flex items-start gap-2">
-                      <Navigation className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <Navigation className="h-4 w-4 text-sky-600 mt-0.5 flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-gray-700 line-clamp-2">{destAddress}</p>
                         {hasDestCoords && (
@@ -433,7 +433,7 @@ export function CustomerCheckout() {
                   className="flex-1 gap-2 h-11 sm:h-10 text-sm"
                   onClick={() => openMapPicker('destination')}
                 >
-                  <MapPin className="h-4 w-4 text-blue-600" />
+                  <MapPin className="h-4 w-4 text-sky-600" />
                   Pilih dari Peta
                 </Button>
               </div>
@@ -492,7 +492,7 @@ export function CustomerCheckout() {
             <Separator />
             <div className="flex justify-between font-bold text-lg">
               <span>Total</span>
-              <span className="text-blue-600">{formatCurrency(Math.max(0, total))}</span>
+              <span className="text-sky-600">{formatCurrency(Math.max(0, total))}</span>
             </div>
           </CardContent>
         </Card>
@@ -520,7 +520,7 @@ export function CustomerCheckout() {
                   Hapus
                 </Button>
               ) : (
-                <Button onClick={handleApplyPromo} disabled={promoLoading} variant="outline" className="border-blue-300 text-blue-600">
+                <Button onClick={handleApplyPromo} disabled={promoLoading} variant="outline" className="border-sky-300 text-sky-600">
                   {promoLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Terapkan'}
                 </Button>
               )}
@@ -532,14 +532,14 @@ export function CustomerCheckout() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <CreditCard className="h-5 w-5 text-blue-600" />
+              <CreditCard className="h-5 w-5 text-sky-600" />
               Metode Pembayaran
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <button
               className={`w-full flex items-center gap-3 p-3 rounded-lg border-2 transition-colors ${
-                paymentMethod === 'CASH' ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'
+                paymentMethod === 'CASH' ? 'border-sky-500 bg-sky-50' : 'border-gray-200 hover:border-gray-300'
               }`}
               onClick={() => setPaymentMethod('CASH')}
             >
@@ -549,19 +549,19 @@ export function CustomerCheckout() {
                 <p className="text-xs text-gray-500">Bayar saat pesanan tiba</p>
               </div>
               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                paymentMethod === 'CASH' ? 'border-blue-500' : 'border-gray-300'
+                paymentMethod === 'CASH' ? 'border-sky-500' : 'border-gray-300'
               }`}>
-                {paymentMethod === 'CASH' && <div className="w-3 h-3 rounded-full bg-blue-500" />}
+                {paymentMethod === 'CASH' && <div className="w-3 h-3 rounded-full bg-sky-500" />}
               </div>
             </button>
 
             <button
               className={`w-full flex items-center gap-3 p-3 rounded-lg border-2 transition-colors ${
-                paymentMethod === 'WALLET' ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'
+                paymentMethod === 'WALLET' ? 'border-sky-500 bg-sky-50' : 'border-gray-200 hover:border-gray-300'
               }`}
               onClick={() => setPaymentMethod('WALLET')}
             >
-              <CreditCard className="h-5 w-5 text-blue-600" />
+              <CreditCard className="h-5 w-5 text-sky-600" />
               <div className="flex-1 text-left">
                 <p className="font-medium text-sm">SPOT Wallet</p>
                 <p className="text-xs text-gray-500">
@@ -569,9 +569,9 @@ export function CustomerCheckout() {
                 </p>
               </div>
               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                paymentMethod === 'WALLET' ? 'border-blue-500' : 'border-gray-300'
+                paymentMethod === 'WALLET' ? 'border-sky-500' : 'border-gray-300'
               }`}>
-                {paymentMethod === 'WALLET' && <div className="w-3 h-3 rounded-full bg-blue-500" />}
+                {paymentMethod === 'WALLET' && <div className="w-3 h-3 rounded-full bg-sky-500" />}
               </div>
             </button>
 
@@ -600,7 +600,7 @@ export function CustomerCheckout() {
       <div className="fixed bottom-0 left-0 right-0 p-3 sm:p-4 bg-white border-t shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-40 pb-safe">
         <div className="max-w-4xl mx-auto">
           <Button
-            className="w-full h-14 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold text-base gap-2"
+            className="w-full h-14 bg-sky-500 hover:bg-sky-600 text-white rounded-xl font-bold text-base gap-2"
             onClick={handleSubmit}
             disabled={submitting || !hasDestCoords || (paymentMethod === 'WALLET' && !canPayWithWallet)}
           >

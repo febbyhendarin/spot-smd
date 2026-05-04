@@ -292,7 +292,7 @@ export function MerchantSettings() {
           {/* Alamat with Map Picker for Pickup Point */}
           <div className="space-y-2">
             <Label htmlFor="store-address" className="flex items-center gap-1.5">
-              <Navigation className="h-3.5 w-3.5 text-blue-600" />
+              <Navigation className="h-3.5 w-3.5 text-sky-600" />
               Alamat Titik Pickup
             </Label>
             <Textarea
@@ -308,14 +308,14 @@ export function MerchantSettings() {
                 className="flex-1 gap-2 h-9 text-sm"
                 onClick={() => setMapPickerOpen(true)}
               >
-                <MapPin className="h-4 w-4 text-blue-600" />
+                <MapPin className="h-4 w-4 text-sky-600" />
                 Pilih dari Peta
               </Button>
             </div>
             {hasLocation && (
-              <div className="p-3 bg-blue-50 rounded-lg border border-blue-100">
+              <div className="p-3 bg-sky-50 rounded-lg border border-sky-100">
                 <div className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <MapPin className="h-4 w-4 text-sky-600 mt-0.5 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-gray-500">Lokasi pickup tersimpan</p>
                     <p className="text-sm text-gray-700 font-medium line-clamp-2 mt-0.5">{address || 'Alamat tersimpan'}</p>
@@ -327,7 +327,7 @@ export function MerchantSettings() {
               </div>
             )}
             {!hasLocation && (
-              <p className="text-xs text-blue-500 flex items-center gap-1">
+              <p className="text-xs text-sky-500 flex items-center gap-1">
                 <MapPin className="h-3 w-3" />
                 Pilih lokasi di peta agar customer dapat menemukan toko Anda
               </p>
@@ -336,14 +336,14 @@ export function MerchantSettings() {
 
           <div className="space-y-2">
             <Label htmlFor="store-zone" className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-blue-600" />
+              <MapPin className="h-3.5 w-3.5 text-sky-600" />
               Zona / Kota
             </Label>
             <select
               id="store-zone"
               value={zoneCityId}
               onChange={(e) => setZoneCityId(e.target.value)}
-              className="w-full h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none cursor-pointer transition-colors hover:border-blue-300"
+              className="w-full h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 appearance-none cursor-pointer transition-colors hover:border-sky-300"
               style={{
                 backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                 backgroundPosition: 'right 0.75rem center',

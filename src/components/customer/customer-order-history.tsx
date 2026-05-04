@@ -136,7 +136,7 @@ export function CustomerOrderHistory() {
           {activeFilter !== 'all' && (
             <Button
               variant="link"
-              className="text-blue-600 mt-2"
+              className="text-sky-600 mt-2"
               onClick={() => setActiveFilter('all')}
             >
               Lihat semua pesanan
@@ -169,7 +169,7 @@ export function CustomerOrderHistory() {
                         {formatDate(order.createdAt)}
                       </span>
                     </div>
-                    <p className="text-sm font-bold text-blue-600 mt-1">{formatCurrency(order.total)}</p>
+                    <p className="text-sm font-bold text-sky-600 mt-1">{formatCurrency(order.total)}</p>
                   </div>
                   <div className="flex items-center gap-1 self-center flex-shrink-0">
                     {!['DELIVERED', 'CANCELLED'].includes(order.status) && order.merchant?.user?.phone && (

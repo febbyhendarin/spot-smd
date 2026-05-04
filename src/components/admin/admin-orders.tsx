@@ -266,7 +266,7 @@ export function AdminOrders() {
                                       <div className="flex justify-between"><span className="text-muted-foreground">Dana Talangan</span><span>{formatCurrency(order.danaTalangan)}</span></div>
                                     )}
                                     <Separator />
-                                    <div className="flex justify-between font-semibold"><span>Total</span><span className="text-blue-600">{formatCurrency(order.total)}</span></div>
+                                    <div className="flex justify-between font-semibold"><span>Total</span><span className="text-sky-600">{formatCurrency(order.total)}</span></div>
                                     <div className="flex justify-between"><span className="text-muted-foreground">Pembayaran</span>
                                       <Badge variant="outline" className="text-xs">{order.paymentMethod}</Badge>
                                     </div>
@@ -281,7 +281,7 @@ export function AdminOrders() {
                               <div className="space-y-4">
                                 <div>
                                   <h4 className="text-sm font-semibold mb-2 flex items-center gap-1.5">
-                                    <TrendingUp className="h-4 w-4 text-blue-600" />
+                                    <TrendingUp className="h-4 w-4 text-sky-600" />
                                     Komisi dan Biaya
                                   </h4>
                                   <div className="space-y-1.5 text-sm">
@@ -353,13 +353,13 @@ export function AdminOrders() {
                                     </div>
                                     <div className="flex justify-between items-center">
                                       <span className="text-muted-foreground flex items-center gap-1.5">
-                                        <Receipt className="h-3.5 w-3.5 text-blue-500" />
+                                        <Receipt className="h-3.5 w-3.5 text-sky-500" />
                                         Biaya Layanan
-                                        <span className="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded font-medium">
+                                        <span className="text-[10px] bg-sky-50 text-sky-600 px-1.5 py-0.5 rounded font-medium">
                                           Rp {commission.service_fee_rate.toLocaleString('id-ID')}/transaksi
                                         </span>
                                       </span>
-                                      <span className="font-medium text-blue-700">{formatCurrency(order.serviceFee)}</span>
+                                      <span className="font-medium text-sky-700">{formatCurrency(order.serviceFee)}</span>
                                     </div>
                                     <Separator />
                                     <div className="flex justify-between items-center font-semibold">
@@ -385,9 +385,9 @@ export function AdminOrders() {
                                   <h4 className="text-sm font-semibold mb-2">Alamat</h4>
                                   <div className="space-y-3">
                                     <div className="flex gap-2">
-                                      <div className="bg-blue-100 p-1.5 rounded mt-0.5"><MapPin className="h-3.5 w-3.5 text-blue-600" /></div>
+                                      <div className="bg-sky-100 p-1.5 rounded mt-0.5"><MapPin className="h-3.5 w-3.5 text-sky-600" /></div>
                                       <div>
-                                        <p className="text-xs font-medium text-blue-600">Penjemputan</p>
+                                        <p className="text-xs font-medium text-sky-600">Penjemputan</p>
                                         <p className="text-sm">{order.pickupAddress}</p>
                                       </div>
                                     </div>

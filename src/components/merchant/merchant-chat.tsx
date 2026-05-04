@@ -52,13 +52,13 @@ interface ChatRoomInfo {
 const ROLE_CONFIG: Record<string, { label: string; bg: string; text: string; avatarBg: string; avatarText: string; bubble: string; bubbleText: string; bubbleSelf: string; bubbleSelfText: string }> = {
   CUSTOMER: {
     label: 'Customer',
-    bg: 'bg-blue-100',
-    text: 'text-blue-700',
-    avatarBg: 'bg-blue-500',
+    bg: 'bg-sky-100',
+    text: 'text-sky-700',
+    avatarBg: 'bg-sky-500',
     avatarText: 'text-white',
-    bubble: 'bg-blue-50 border border-blue-200',
+    bubble: 'bg-sky-50 border border-sky-200',
     bubbleText: 'text-gray-900',
-    bubbleSelf: 'bg-blue-600',
+    bubbleSelf: 'bg-sky-600',
     bubbleSelfText: 'text-white',
   },
   MERCHANT: {
@@ -367,7 +367,7 @@ export function MerchantChat() {
                         <p className="text-[10px] text-muted-foreground">{cfg.label}</p>
                       </div>
                       {p.phone && p.role !== myRole && (
-                        <a href={`tel:${p.phone}`} className="text-[11px] text-blue-600 font-medium">
+                        <a href={`tel:${p.phone}`} className="text-[11px] text-sky-600 font-medium">
                           {p.phone}
                         </a>
                       )}

@@ -163,7 +163,7 @@ export function AdminSettings() {
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <div className="bg-blue-50 p-2 rounded-lg"><Globe className="h-5 w-5 text-blue-600" /></div>
+                <div className="bg-sky-50 p-2 rounded-lg"><Globe className="h-5 w-5 text-sky-600" /></div>
                 Informasi Aplikasi
               </CardTitle>
               <CardDescription>Informasi dasar yang ditampilkan di aplikasi</CardDescription>
@@ -320,7 +320,7 @@ export function AdminSettings() {
                 <p className="text-xs text-muted-foreground mb-2">Header Aplikasi</p>
                 <div className="bg-white border rounded-xl p-4 shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 bg-sky-600 rounded-xl flex items-center justify-center flex-shrink-0">
                       {logo ? (
                         <img src={logo} alt="Logo" className="w-6 h-6 rounded object-contain" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                       ) : (
@@ -328,7 +328,7 @@ export function AdminSettings() {
                       )}
                     </div>
                     <div>
-                      <span className="font-bold text-lg text-blue-600">{appName || 'SPOT'}</span>
+                      <span className="font-bold text-lg text-sky-600">{appName || 'SPOT'}</span>
                       <p className="text-xs text-muted-foreground line-clamp-1">{slogan || 'Belum ada slogan'}</p>
                     </div>
                   </div>
@@ -338,19 +338,19 @@ export function AdminSettings() {
               {/* Landing Page Preview */}
               <div>
                 <p className="text-xs text-muted-foreground mb-2">Halaman Utama</p>
-                <div className="bg-gradient-to-b from-blue-600 to-blue-700 rounded-xl p-4 text-white">
+                <div className="bg-gradient-to-b from-sky-600 to-sky-700 rounded-xl p-4 text-white">
                   <div className="flex items-center gap-2 mb-2">
                     {logo ? (
                       <img src={logo} alt="Logo" className="w-6 h-6 rounded object-contain" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                     ) : (
                       <div className="w-6 h-6 bg-white rounded-lg flex items-center justify-center">
-                        <span className="text-blue-600 font-bold text-xs">{appName.charAt(0) || 'S'}</span>
+                        <span className="text-sky-600 font-bold text-xs">{appName.charAt(0) || 'S'}</span>
                       </div>
                     )}
                     <span className="font-bold">{appName || 'SPOT'}</span>
                   </div>
                   <h2 className="text-xl font-bold mb-1">{appName || 'SPOT'}</h2>
-                  <p className="text-blue-100 text-sm">{slogan || 'Belum ada slogan'}</p>
+                  <p className="text-sky-100 text-sm">{slogan || 'Belum ada slogan'}</p>
                 </div>
               </div>
 

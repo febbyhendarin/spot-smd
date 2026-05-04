@@ -4,8 +4,8 @@ export const APP_COMPANY = 'SPOT Technology';
 
 export const ORDER_STATUSES = [
   { value: 'PENDING', label: 'Menunggu', color: 'bg-yellow-100 text-yellow-800' },
-  { value: 'ACCEPTED_MERCHANT', label: 'Diterima Merchant', color: 'bg-blue-100 text-blue-800' },
-  { value: 'PREPARING', label: 'Disiapkan', color: 'bg-blue-100 text-blue-800' },
+  { value: 'ACCEPTED_MERCHANT', label: 'Diterima Merchant', color: 'bg-sky-100 text-sky-800' },
+  { value: 'PREPARING', label: 'Disiapkan', color: 'bg-sky-100 text-sky-800' },
   { value: 'READY', label: 'Siap Diambil', color: 'bg-green-100 text-green-800' },
   { value: 'PICKED_UP', label: 'Dalam Pengiriman', color: 'bg-indigo-100 text-indigo-800' },
   { value: 'DELIVERED', label: 'Selesai', color: 'bg-emerald-100 text-emerald-800' },
@@ -15,7 +15,7 @@ export const ORDER_STATUSES = [
 // Courier order flow: Menunggu → Diterima Driver → Diambil → Selesai / Batal
 export const COURIER_ORDER_STATUSES = [
   { value: 'PENDING', label: 'Menunggu', color: 'bg-yellow-100 text-yellow-800' },
-  { value: 'ACCEPTED_MERCHANT', label: 'Diterima Driver', color: 'bg-blue-100 text-blue-800' },
+  { value: 'ACCEPTED_MERCHANT', label: 'Diterima Driver', color: 'bg-sky-100 text-sky-800' },
   { value: 'PICKED_UP', label: 'Diambil', color: 'bg-indigo-100 text-indigo-800' },
   { value: 'DELIVERED', label: 'Selesai', color: 'bg-emerald-100 text-emerald-800' },
   { value: 'CANCELLED', label: 'Batal', color: 'bg-red-100 text-red-800' },

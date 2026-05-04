@@ -41,11 +41,11 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-spot-blue: #2563eb;
-  --color-spot-blue-dark: #1d4ed8;
-  --color-spot-blue-light: #3b82f6;
-  --color-spot-sky: #0ea5e9;
-  --color-spot-navy: #1e3a5f;
+  --color-spot-blue: #0284c7;
+  --color-spot-blue-dark: #0369a1;
+  --color-spot-blue-light: #0ea5e9;
+  --color-spot-sky: #38bdf8;
+  --color-spot-navy: #0c4a6e;
 }
 
 :root {

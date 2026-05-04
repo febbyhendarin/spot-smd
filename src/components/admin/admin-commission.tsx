@@ -250,7 +250,7 @@ export function AdminCommission() {
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <div className="bg-blue-50 p-2 rounded-lg"><Receipt className="h-5 w-5 text-blue-600" /></div>
+                <div className="bg-sky-50 p-2 rounded-lg"><Receipt className="h-5 w-5 text-sky-600" /></div>
                 Biaya Layanan
               </CardTitle>
               <CardDescription>Biaya layanan flat yang ditambahkan ke setiap pesanan</CardDescription>
@@ -277,9 +277,9 @@ export function AdminCommission() {
                 <span>Biaya layanan flat ditambahkan ke setiap pesanan sebagai pendapatan langsung platform. Nilai yang sama dikenakan ke semua pesanan.</span>
               </div>
               {serviceFee && parseFloat(serviceFee) > 0 && (
-                <div className="bg-blue-50 p-3 rounded-lg">
+                <div className="bg-sky-50 p-3 rounded-lg">
                   <p className="text-sm text-muted-foreground">Contoh (subtotal Rp 50.000):</p>
-                  <p className="text-sm font-semibold text-blue-700 mt-1">
+                  <p className="text-sm font-semibold text-sky-700 mt-1">
                     Biaya Layanan: {fmtRp(parseFloat(serviceFee))} (flat per transaksi)
                   </p>
                 </div>
