@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,18 +8,38 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { MapPicker } from '@/components/shared/map-picker';
 import { useAppStore } from '@/store/app-store';
 import { api } from '@/lib/api';
-import { ArrowLeft, MapPin, Truck, Navigation, Loader2, Home, CheckCircle, Package } from 'lucide-react';
+import type { Order } from '@/lib/types';
+import { ORDER_STATUSES } from '@/lib/constants';
+import { getWhatsAppUrl } from '@/lib/utils';
+import { ArrowLeft, MapPin, Truck, Navigation, Loader2, Home, CheckCircle, Package, Clock, Phone, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 
 function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(amount);
 }
 
+function getStatusBadge(status: string) {
+  const found = ORDER_STATUSES.find(s => s.value === status);
+  if (!found) return <Badge variant="secondary">{status}</Badge>;
+  return <Badge className={found.color}>{found.label}</Badge>;
+}
+
+function formatTime(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+}
+
 export function CustomerKurir() {
-  const { navigate } = useAppStore();
+  const { navigate, setSelectedOrderId } = useAppStore();
+
+  // Active courier orders
+  const [courierOrders, setCourierOrders] = useState<Order[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
+  const [ordersPolling, setOrdersPolling] = useState(false);
 
   // Pickup address
   const [pickupAddress, setPickupAddress] = useState('');
@@ -65,24 +85,51 @@ export function CustomerKurir() {
     if (defaultLng) setPickupLng(defaultLng);
   };
 
-  // Load user profile — pickup defaults to customer's address
+  // Fetch active courier orders
+  const fetchCourierOrders = useCallback(async () => {
+    try {
+      const data = await api.get<{ orders: Order[] }>('/orders?role=customer&limit=50');
+      const allOrders = data.orders || [];
+      // Filter: courier orders (orderNumber starts with SPOT-KR-) + active statuses
+      const active = allOrders.filter(o =>
+        (o.orderNumber.startsWith('SPOT-KR-') || (o.notes && o.notes.startsWith('[KURIR]'))) &&
+        ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY', 'PICKED_UP'].includes(o.status)
+      );
+      setCourierOrders(active);
+    } catch { /* silent */ }
+  }, []);
+
+  // Load data on mount
   useEffect(() => {
-    async function loadProfile() {
+    setOrdersLoading(true);
+
+    async function loadAll() {
       try {
         const data = await api.get<{ profile: any }>('/auth/me');
         const p = data.profile;
         if (p?.address) {
           setDefaultAddress(p.address);
-          // Pickup = Alamat Saya
           setPickupAddress(p.address);
-          // Destination stays empty — user picks on map
         }
         if (p?.latitude) { setDefaultLat(p.latitude); setPickupLat(p.latitude); }
         if (p?.longitude) { setDefaultLng(p.longitude); setPickupLng(p.longitude); }
       } catch { /* ignore */ }
+
+      await fetchCourierOrders();
+      setOrdersLoading(false);
     }
-    loadProfile();
-  }, []);
+    loadAll();
+  }, [fetchCourierOrders]);
+
+  // Poll courier orders every 10s
+  useEffect(() => {
+    const interval = setInterval(async () => {
+      setOrdersPolling(true);
+      await fetchCourierOrders();
+      setOrdersPolling(false);
+    }, 10000);
+    return () => clearInterval(interval);
+  }, [fetchCourierOrders]);
 
   // Calculate delivery fee when both coordinates are set
   useEffect(() => {
@@ -110,7 +157,7 @@ export function CustomerKurir() {
 
   // Calculate service fee and total
   useEffect(() => {
-    const sf = Math.round(deliveryFee * 0.05); // 5% service fee
+    const sf = Math.round(deliveryFee * 0.05);
     setServiceFee(sf);
     setTotal(deliveryFee + sf);
   }, [deliveryFee]);
@@ -156,9 +203,8 @@ export function CustomerKurir() {
 
     setSubmitting(true);
     try {
-      // Create a courier order via the orders API
       const orderData = {
-        merchantId: '', // Courier orders don't need merchant
+        merchantId: '',
         items: [{
           menuItemId: 'courier-service',
           quantity: 1,
@@ -178,6 +224,7 @@ export function CustomerKurir() {
       };
 
       await api.post('/orders/courier', orderData);
+      await fetchCourierOrders(); // refresh list
       setSuccess(true);
       toast.success('Permintaan kurir berhasil dibuat!');
     } catch (err: any) {
@@ -185,6 +232,11 @@ export function CustomerKurir() {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleViewOrder = (order: Order) => {
+    setSelectedOrderId(order.id);
+    navigate('customer-order-tracking');
   };
 
   if (success) {
@@ -197,6 +249,13 @@ export function CustomerKurir() {
         <p className="text-gray-500 mt-2">Driver akan segera menuju lokasi pengambilan Anda</p>
         <Button
           className="mt-6 bg-blue-600 hover:bg-blue-700"
+          onClick={() => { setSuccess(false); }}
+        >
+          Buat Pesanan Kurir Lagi
+        </Button>
+        <Button
+          variant="outline"
+          className="mt-2"
           onClick={() => navigate('customer-home')}
         >
           Kembali ke Home
@@ -219,12 +278,149 @@ export function CustomerKurir() {
           <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
             <Truck className="h-5 w-5 text-blue-600" />
           </div>
-          <div>
+          <div className="flex-1">
             <h1 className="text-lg sm:text-xl font-bold">SPOT Kurir</h1>
             <p className="text-xs text-gray-500">Antar barang ke tujuan</p>
           </div>
+          {/* Refresh button for orders */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9"
+            onClick={fetchCourierOrders}
+            disabled={ordersPolling}
+            title="Refresh"
+          >
+            <RefreshCw className={`h-4 w-4 ${ordersPolling ? 'animate-spin' : ''}`} />
+          </Button>
         </div>
       </div>
+
+      {/* Active Courier Orders */}
+      <div className="space-y-3 mb-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
+            <Clock className="h-4 w-4 text-blue-600" />
+            Pesanan Kurir Aktif
+          </h2>
+          {courierOrders.length > 0 && (
+            <Badge variant="secondary" className="text-xs">{courierOrders.length}</Badge>
+          )}
+        </div>
+
+        {ordersLoading ? (
+          <div className="space-y-2">
+            <Skeleton className="h-[120px] rounded-xl" />
+            <Skeleton className="h-[120px] rounded-xl" />
+          </div>
+        ) : courierOrders.length === 0 ? (
+          <Card className="border-dashed">
+            <CardContent className="p-4 text-center">
+              <Truck className="h-8 w-8 text-gray-300 mx-auto mb-1.5" />
+              <p className="text-sm text-gray-400">Belum ada pesanan kurir aktif</p>
+              <p className="text-xs text-gray-400 mt-0.5">Buat pesanan kurir baru di bawah</p>
+            </CardContent>
+          </Card>
+        ) : (
+          courierOrders.map((order) => (
+            <Card key={order.id} className="overflow-hidden border-l-4 border-l-blue-500">
+              <CardContent className="p-3 sm:p-4 space-y-3">
+                {/* Order header */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-gray-900">#{order.orderNumber}</span>
+                    {getStatusBadge(order.status)}
+                  </div>
+                  <span className="text-xs text-gray-400">{formatTime(order.createdAt)}</span>
+                </div>
+
+                {/* Route summary */}
+                <div className="space-y-1.5">
+                  <div className="flex items-start gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-600 mt-1 flex-shrink-0" />
+                    <p className="text-xs text-gray-600 line-clamp-1">{order.pickupAddress}</p>
+                  </div>
+                  <div className="ml-1 border-l border-dashed border-gray-300 h-3" />
+                  <div className="flex items-start gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-600 mt-1 flex-shrink-0" />
+                    <p className="text-xs text-gray-600 line-clamp-1">{order.destinationAddress}</p>
+                  </div>
+                </div>
+
+                {/* Item info from notes */}
+                {order.notes && (
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <Package className="h-3.5 w-3.5" />
+                    <span className="truncate">{order.notes.replace('[KURIR] ', '')}</span>
+                  </div>
+                )}
+
+                {/* Driver info + WhatsApp */}
+                {order.driver ? (
+                  <div className="flex items-center gap-3 p-2.5 bg-emerald-50 rounded-lg border border-emerald-200">
+                    <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-xl flex-shrink-0">
+                      🏍️
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-emerald-800">{order.driver.user?.name || 'Driver'}</p>
+                      <p className="text-xs text-emerald-600">
+                        {order.driver.vehicleType} {order.driver.vehiclePlate ? `• ${order.driver.vehiclePlate}` : ''}
+                      </p>
+                    </div>
+                    <div className="flex gap-1.5 flex-shrink-0">
+                      {order.driver.user?.phone && (
+                        <a href={`tel:${order.driver.user.phone}`}>
+                          <Button variant="outline" size="sm" className="h-9 gap-1 text-xs border-emerald-200 text-emerald-700 hover:bg-emerald-100">
+                            <Phone className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">Telepon</span>
+                          </Button>
+                        </a>
+                      )}
+                      {order.driver.user?.phone && (
+                        <a
+                          href={getWhatsAppUrl(order.driver.user.phone, `Halo driver, saya customer dari pesanan kurir #${order.orderNumber}`)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Button size="sm" className="h-9 gap-1.5 text-xs bg-green-600 hover:bg-green-700 text-white">
+                            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            WhatsApp
+                          </Button>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2.5 p-2.5 bg-amber-50 rounded-lg border border-amber-200">
+                    <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                      <Clock className="h-5 w-5 text-amber-600" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-amber-800">Menunggu Driver</p>
+                      <p className="text-xs text-amber-600">Driver belum ditugaskan untuk pesanan ini</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Footer */}
+                <div className="flex items-center justify-between pt-1">
+                  <p className="text-sm font-bold text-blue-600">{formatCurrency(order.total)}</p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-xs text-gray-500 h-8"
+                    onClick={() => handleViewOrder(order)}
+                  >
+                    Lihat Detail
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))
+        )}
+      </div>
+
+      <Separator className="my-4" />
 
       <div className="space-y-4">
         {/* Pickup Address */}
@@ -236,7 +432,6 @@ export function CustomerKurir() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {/* Restore default address if pickup was changed */}
             {defaultAddress && !isPickupDefault && (
               <button
                 onClick={useDefaultForPickup}
@@ -303,7 +498,6 @@ export function CustomerKurir() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {/* Use default address button */}
             {defaultAddress && !isUsingDefaultAddress && (
               <button
                 onClick={useDefaultAddress}
