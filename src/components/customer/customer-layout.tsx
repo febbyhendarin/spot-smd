@@ -8,7 +8,6 @@ import { CustomerCheckout } from './customer-checkout';
 import { CustomerOrderTracking } from './customer-order-tracking';
 import { CustomerOrderHistory } from './customer-order-history';
 import { CustomerProfile } from './customer-profile';
-import { CustomerChat } from './customer-chat';
 import { CustomerNavbar } from './customer-navbar';
 import { useAppStore } from '@/store/app-store';
 
@@ -27,7 +26,6 @@ export function CustomerLayout() {
         {currentPage === 'customer-order-tracking' && <CustomerOrderTracking />}
         {currentPage === 'customer-order-history' && <CustomerOrderHistory />}
         {currentPage === 'customer-profile' && <CustomerProfile />}
-        {currentPage === 'customer-chat' && <CustomerChat />}
       </main>
     </div>
   );

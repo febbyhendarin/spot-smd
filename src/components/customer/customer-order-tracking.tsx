@@ -12,7 +12,7 @@ import type { Order } from '@/lib/types';
 import { ORDER_STATUSES } from '@/lib/constants';
 import { getWhatsAppUrl } from '@/lib/utils';
 import {
-  ArrowLeft, MapPin, Clock, Phone, MessageSquare,
+  ArrowLeft, MapPin, Clock, Phone,
   Check, Circle, Truck, Package, ChefHat,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -32,7 +32,7 @@ const STATUS_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function CustomerOrderTracking() {
-  const { selectedOrderId, navigate, setSelectedOrderId } = useAppStore();
+  const { selectedOrderId, navigate } = useAppStore();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -83,8 +83,6 @@ export function CustomerOrderTracking() {
 
   const currentStatusIdx = ORDER_STATUSES.findIndex(s => s.value === order.status);
   const isCancelled = order.status === 'CANCELLED';
-  const canChat = order.status !== 'DELIVERED' && order.status !== 'CANCELLED';
-
   const getETA = () => {
     if (order.estimatedTime) {
       const mins = Math.round(order.estimatedTime / 60);
@@ -124,19 +122,6 @@ export function CustomerOrderTracking() {
             <MapPin className="h-8 w-8 mr-2" />
             Peta tidak tersedia
           </div>
-        )}
-        {canChat && (
-          <Button
-            className="absolute bottom-3 right-3 bg-blue-600 hover:bg-blue-700 rounded-full gap-1 shadow-lg"
-            size="sm"
-            onClick={() => {
-              setSelectedOrderId(order.id);
-              navigate('customer-chat');
-            }}
-          >
-            <MessageSquare className="h-4 w-4" />
-            Chat
-          </Button>
         )}
       </div>
 
@@ -219,17 +204,17 @@ export function CustomerOrderTracking() {
       </Card>
 
       {/* Merchant Info */}
-      {order.merchant?.user?.phone && (
-        <Card className="mb-4">
-          <CardContent className="p-4">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-2xl">
-                🏪
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold">{order.merchant?.name || 'Merchant'}</h3>
-                <p className="text-sm text-gray-500 truncate">{order.pickupAddress}</p>
-              </div>
+      <Card className="mb-4">
+        <CardContent className="p-4">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-2xl">
+              🏪
+            </div>
+            <div className="flex-1">
+              <h3 className="font-semibold">{order.merchant?.name || 'Merchant'}</h3>
+              <p className="text-sm text-gray-500 truncate">{order.pickupAddress}</p>
+            </div>
+            {order.merchant?.user?.phone ? (
               <a
                 href={getWhatsAppUrl(order.merchant.user.phone, `Halo, saya customer dari pesanan #${order.orderNumber}`)}
                 target="_blank"
@@ -240,10 +225,12 @@ export function CustomerOrderTracking() {
                   WhatsApp
                 </Button>
               </a>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+            ) : (
+              <p className="text-xs text-gray-400 italic">No. WhatsApp belum diatur</p>
+            )}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Driver Info */}
       {order.driver && (

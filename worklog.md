@@ -410,3 +410,30 @@ Stage Summary:
 - Merchant orders now always show customer info with conditional WhatsApp button
 - All `as any` casts removed - proper TypeScript typing
 - Clean lint (0 errors)
+
+---
+Task ID: 14
+Agent: Main Orchestrator
+Task: Customer order - remove chat, add WhatsApp merchant & driver
+
+Work Log:
+- Removed floating Chat button from customer order tracking page map overlay
+- Removed `canChat` variable and `MessageSquare` icon import from customer-order-tracking.tsx
+- Removed unused `setSelectedOrderId` from useAppStore destructure in customer-order-tracking.tsx
+- Removed `CustomerChat` import and `customer-chat` route from customer-layout.tsx
+- Fixed Merchant Info card to always show in customer-order-tracking.tsx (was previously hidden when merchant had no phone)
+  - Shows merchant name and pickup address always
+  - WhatsApp button conditionally rendered when phone exists
+  - Shows "No. WhatsApp belum diatur" hint when no phone
+- Added WhatsApp quick-access buttons to customer order history cards (customer-order-history.tsx)
+  - Green WhatsApp icon for merchant (opens WA with "Halo, saya customer dari pesanan #XXX")
+  - Emerald WhatsApp icon for driver (opens WA with "Halo driver, saya customer dari pesanan #XXX")
+  - Both icons use `stopPropagation()` to prevent card click navigation
+  - Shown as small round icon buttons next to the chevron arrow
+
+Stage Summary:
+- Customer chat completely removed from the app (layout route + floating button)
+- Customer order tracking always shows merchant info with conditional WhatsApp button
+- Customer order history cards now have quick WhatsApp access for merchant and driver
+- WhatsApp replaces chat as the primary customer communication channel
+- Clean lint (0 errors)
