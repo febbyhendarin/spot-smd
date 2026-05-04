@@ -5,9 +5,10 @@ import { DriverOrders } from './driver-orders';
 import { DriverDelivery } from './driver-delivery';
 import { DriverEarnings } from './driver-earnings';
 import { DriverChat } from './driver-chat';
+import { DriverProfile } from './driver-profile';
 import { useAppStore } from '@/store/app-store';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
-import { Home, ShoppingBag, Truck, DollarSign, MessageCircle, LogOut } from 'lucide-react';
+import { Home, ShoppingBag, Truck, DollarSign, MessageCircle, LogOut, UserCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const driverNav = [
@@ -48,7 +49,11 @@ export function DriverLayout() {
             ))}
           </SidebarMenu>
         </SidebarContent>
-        <div className="p-2 mt-auto">
+        <div className="p-2 mt-auto space-y-1">
+          <SidebarMenuButton onClick={() => navigate('driver-profile')} isActive={currentPage === 'driver-profile'}>
+            <UserCircle className="h-4 w-4" />
+            <span>Profil</span>
+          </SidebarMenuButton>
           <SidebarMenuButton onClick={logout} className="text-red-500 hover:text-red-600">
             <LogOut className="h-4 w-4" />
             <span>Logout</span>
@@ -58,7 +63,7 @@ export function DriverLayout() {
       <SidebarInset>
         <header className="flex h-14 items-center gap-2 border-b px-4">
           <SidebarTrigger />
-          <span className="font-medium">{driverNav.find(n => n.page === currentPage)?.label || 'Beranda'}</span>
+          <span className="font-medium">{driverNav.find(n => n.page === currentPage)?.label || (currentPage === 'driver-profile' ? 'Profil' : 'Beranda')}</span>
         </header>
         <main className="flex-1 p-4 md:p-6 bg-gray-50 min-h-[calc(100vh-3.5rem)]">
           {currentPage === 'driver-home' && <DriverHome />}
@@ -66,6 +71,7 @@ export function DriverLayout() {
           {currentPage === 'driver-delivery' && <DriverDelivery />}
           {currentPage === 'driver-earnings' && <DriverEarnings />}
           {currentPage === 'driver-chat' && <DriverChat />}
+          {currentPage === 'driver-profile' && <DriverProfile />}
         </main>
       </SidebarInset>
     </SidebarProvider>
