@@ -6,10 +6,9 @@ import { MerchantOrders } from './merchant-orders';
 import { MerchantAnalytics } from './merchant-analytics';
 import { MerchantWallet } from './merchant-wallet';
 import { MerchantSettings } from './merchant-settings';
-import { MerchantChat } from './merchant-chat';
 import { useAppStore } from '@/store/app-store';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
-import { LayoutDashboard, Utensils, ShoppingBag, BarChart3, Wallet, Settings, MessageCircle, LogOut } from 'lucide-react';
+import { LayoutDashboard, Utensils, ShoppingBag, BarChart3, Wallet, Settings, LogOut } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const merchantNav = [
@@ -19,7 +18,6 @@ const merchantNav = [
   { page: 'merchant-analytics', label: 'Analitik', icon: BarChart3 },
   { page: 'merchant-wallet', label: 'Wallet', icon: Wallet },
   { page: 'merchant-settings', label: 'Pengaturan', icon: Settings },
-  { page: 'merchant-chat', label: 'Chat', icon: MessageCircle },
 ];
 
 export function MerchantLayout() {
@@ -76,7 +74,6 @@ export function MerchantLayout() {
           {currentPage === 'merchant-analytics' && <MerchantAnalytics />}
           {currentPage === 'merchant-wallet' && <MerchantWallet />}
           {currentPage === 'merchant-settings' && <MerchantSettings />}
-          {currentPage === 'merchant-chat' && <MerchantChat />}
         </main>
       </SidebarInset>
     </SidebarProvider>

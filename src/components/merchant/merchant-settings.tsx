@@ -15,6 +15,61 @@ import type { MerchantProfile, ZoneCity } from '@/lib/types';
 import { toast } from 'sonner';
 import { Save, Store, ImageIcon, Loader2, MapPin, Navigation } from 'lucide-react';
 
+function compressImage(file: File, maxWidth: number, maxHeight: number | null, maxFileSizeKB: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+
+        // Scale down
+        if (maxHeight) {
+          // Fit within maxWidth x maxHeight
+          const ratioW = maxWidth / width;
+          const ratioH = maxHeight / height;
+          const ratio = Math.min(ratioW, ratioH, 1);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        } else {
+          // Only constrain width, maintain aspect ratio
+          if (width > maxWidth) {
+            const ratio = maxWidth / width;
+            width = maxWidth;
+            height = Math.round(height * ratio);
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('Canvas context failed')); return; }
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Try to get under maxFileSizeKB by reducing quality
+        let quality = 0.9;
+        const tryCompress = (): string => {
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const sizeKB = Math.round((dataUrl.length - `data:image/jpeg;base64,`.length) * 3 / 4 / 1024);
+          if (sizeKB > maxFileSizeKB && quality > 0.1) {
+            quality -= 0.1;
+            return tryCompress();
+          }
+          return dataUrl;
+        };
+
+        resolve(tryCompress());
+      };
+      img.onerror = () => reject(new Error('Failed to load image'));
+      img.src = e.target?.result as string;
+    };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
+}
+
 interface MeResponse {
   user: { id: string; name: string; role: string; phone?: string };
   profile: MerchantProfile;
@@ -37,6 +92,8 @@ export function MerchantSettings() {
   const [zoneCityId, setZoneCityId] = useState('');
   const [zones, setZones] = useState<ZoneCity[]>([]);
   const [mapPickerOpen, setMapPickerOpen] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [uploadingBanner, setUploadingBanner] = useState(false);
   const [phone, setPhone] = useState('');
   const [initialPhone, setInitialPhone] = useState('');
 
@@ -311,58 +368,121 @@ export function MerchantSettings() {
           <Separator />
 
           <div className="space-y-2">
-            <Label htmlFor="store-logo">URL Logo</Label>
-            <div className="flex items-center gap-2">
-              <Input
-                id="store-logo"
-                placeholder="https://example.com/logo.png"
-                value={logo}
-                onChange={(e) => setLogo(e.target.value)}
-                className="flex-1"
-              />
-              {logo && (
-                <div className="h-10 w-10 rounded-lg bg-gray-100 overflow-hidden shrink-0">
-                  <img
-                    src={logo}
-                    alt="Logo preview"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.display = 'none';
-                    }}
-                  />
-                </div>
-              )}
+            <Label>Logo Toko</Label>
+            <div className="flex items-center gap-4">
+              <div className="h-20 w-20 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
+                {logo ? (
+                  <img src={logo} alt="Logo" className="w-full h-full object-cover" />
+                ) : (
+                  <ImageIcon className="h-8 w-8 text-gray-300" />
+                )}
+              </div>
+              <div className="flex-1 space-y-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  id="logo-upload"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    setUploadingLogo(true);
+                    try {
+                      const compressed = await compressImage(file, 50, 50, 100);
+                      setLogo(compressed);
+                      toast.success('Logo berhasil diunggah');
+                    } catch {
+                      toast.error('Gagal mengunggah logo');
+                    } finally {
+                      setUploadingLogo(false);
+                      e.target.value = '';
+                    }
+                  }}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => document.getElementById('logo-upload')?.click()}
+                  disabled={uploadingLogo}
+                >
+                  {uploadingLogo ? (
+                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Mengunggah...</>
+                  ) : (
+                    <><ImageIcon className="h-4 w-4 mr-2" /> Pilih Logo</>
+                  )}
+                </Button>
+                {logo && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="w-full text-red-500 hover:text-red-600 hover:bg-red-50"
+                    onClick={() => setLogo('')}
+                  >
+                    Hapus Logo
+                  </Button>
+                )}
+                <p className="text-xs text-muted-foreground">Maks. 50×50px, 100KB. Otomatis dikompres.</p>
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <ImageIcon className="h-3 w-3" />
-              Masukkan URL gambar untuk logo toko Anda
-            </p>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="store-banner">URL Banner</Label>
-            <Input
-              id="store-banner"
-              placeholder="https://example.com/banner.png"
-              value={banner}
-              onChange={(e) => setBanner(e.target.value)}
-            />
-            <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <ImageIcon className="h-3 w-3" />
-              Masukkan URL gambar untuk banner toko Anda
-            </p>
-            {banner && (
-              <div className="mt-2 rounded-lg overflow-hidden border max-h-40">
-                <img
-                  src={banner}
-                  alt="Banner preview"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).parentElement!.style.display = 'none';
-                  }}
-                />
-              </div>
-            )}
+            <Label>Banner Toko</Label>
+            <div className="space-y-2">
+              {banner && (
+                <div className="rounded-xl overflow-hidden border max-h-48 relative group">
+                  <img src={banner} alt="Banner" className="w-full h-full object-cover max-h-48" />
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="sm"
+                    className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity h-7 text-xs"
+                    onClick={() => setBanner('')}
+                  >
+                    Hapus
+                  </Button>
+                </div>
+              )}
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                id="banner-upload"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  setUploadingBanner(true);
+                  try {
+                    const compressed = await compressImage(file, 800, null, 300);
+                    setBanner(compressed);
+                    toast.success('Banner berhasil diunggah');
+                  } catch {
+                    toast.error('Gagal mengunggah banner');
+                  } finally {
+                    setUploadingBanner(false);
+                    e.target.value = '';
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="w-full"
+                onClick={() => document.getElementById('banner-upload')?.click()}
+                disabled={uploadingBanner}
+              >
+                {uploadingBanner ? (
+                  <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Mengunggah...</>
+                ) : (
+                  <><ImageIcon className="h-4 w-4 mr-2" /> Pilih Banner</>
+                )}
+              </Button>
+              <p className="text-xs text-muted-foreground">Maks. 800px lebar, 300KB. Otomatis dikompres.</p>
+            </div>
           </div>
         </CardContent>
       </Card>

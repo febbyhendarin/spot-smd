@@ -4,11 +4,10 @@ import { DriverHome } from './driver-home';
 import { DriverOrders } from './driver-orders';
 import { DriverDelivery } from './driver-delivery';
 import { DriverEarnings } from './driver-earnings';
-import { DriverChat } from './driver-chat';
 import { DriverProfile } from './driver-profile';
 import { useAppStore } from '@/store/app-store';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
-import { Home, ShoppingBag, Truck, DollarSign, MessageCircle, LogOut, UserCircle } from 'lucide-react';
+import { Home, ShoppingBag, Truck, DollarSign, LogOut, UserCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const driverNav = [
@@ -16,7 +15,6 @@ const driverNav = [
   { page: 'driver-orders', label: 'Pesanan Masuk', icon: ShoppingBag },
   { page: 'driver-delivery', label: 'Pengiriman', icon: Truck },
   { page: 'driver-earnings', label: 'Pendapatan', icon: DollarSign },
-  { page: 'driver-chat', label: 'Chat', icon: MessageCircle },
 ];
 
 export function DriverLayout() {
@@ -70,7 +68,6 @@ export function DriverLayout() {
           {currentPage === 'driver-orders' && <DriverOrders />}
           {currentPage === 'driver-delivery' && <DriverDelivery />}
           {currentPage === 'driver-earnings' && <DriverEarnings />}
-          {currentPage === 'driver-chat' && <DriverChat />}
           {currentPage === 'driver-profile' && <DriverProfile />}
         </main>
       </SidebarInset>

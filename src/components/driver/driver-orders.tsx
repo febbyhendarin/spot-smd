@@ -109,10 +109,10 @@ export function DriverOrders() {
   }, [fetchOrders]);
 
   useEffect(() => {
-    if (!isOnline || hasActiveOrder) return;
+    if (!isOnline) return;
     const interval = setInterval(fetchOrders, 3000);
     return () => clearInterval(interval);
-  }, [isOnline, hasActiveOrder, fetchOrders]);
+  }, [isOnline, fetchOrders]);
 
   const handleAccept = async (orderId: string) => {
     setAccepting(orderId);
@@ -189,12 +189,10 @@ export function DriverOrders() {
       </div>
 
       {/* Auto-refresh indicator */}
-      {!hasActiveOrder && (
-        <div className="flex items-center gap-2 text-xs text-gray-400">
-          <RefreshCw className="w-3 h-3 animate-spin" />
-          <span>Auto-refresh setiap 3 detik</span>
-        </div>
-      )}
+      <div className="flex items-center gap-2 text-xs text-gray-400">
+        <RefreshCw className="w-3 h-3 animate-spin" />
+        <span>Auto-refresh setiap 3 detik</span>
+      </div>
 
       {/* Active Order Warning - hide new orders */}
       {hasActiveOrder ? (

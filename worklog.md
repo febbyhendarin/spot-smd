@@ -437,3 +437,25 @@ Stage Summary:
 - Customer order history cards now have quick WhatsApp access for merchant and driver
 - WhatsApp replaces chat as the primary customer communication channel
 - Clean lint (0 errors)
+
+---
+Task ID: 15
+Agent: Main Orchestrator
+Task: Merchant - remove chat, add upload logo/banner, remove WA Driver button. Driver - remove chat, polling always active.
+
+Work Log:
+- **Merchant: Removed Chat** — Removed MerchantChat import, Chat nav item, Chat route from merchant-layout.tsx. Removed Chat button, WA Driver button, and openChat function from merchant-orders.tsx.
+- **Merchant: Added Upload Logo** — Replaced URL input with file upload in merchant-settings.tsx. Client-side compression using Canvas API: max 50x50px, max 100KB JPEG. Shows preview, loading state, delete button.
+- **Merchant: Added Upload Banner** — Replaced URL input with file upload. Client-side compression: max 800px width, max 300KB JPEG. Shows full-width preview with hover delete.
+- **Merchant: Removed WA Driver button** — Removed from merchant-orders action buttons section.
+- **Merchant: WhatsApp only active orders** — WhatsApp Customer and WhatsApp Driver links in expanded order details now only show for active (non-DELIVERED/CANCELLED) orders.
+- **Driver: Removed Chat** — Removed DriverChat import, Chat nav item, Chat route from driver-layout.tsx.
+- **Driver: Polling Always Active** — Removed `hasActiveOrder` check from polling useEffect in driver-orders.tsx. Now polls every 3 seconds whenever driver is online, regardless of active order status.
+- Created `/api/upload/route.ts` POST endpoint for image upload (base64 data URL).
+
+Stage Summary:
+- Chat completely removed from Merchant and Driver (Customer already removed in Task 14)
+- WhatsApp is now the sole communication channel for all 3 roles
+- Merchant can upload logo (50x50px, 100KB) and banner (800px wide, 300KB) with auto-compression
+- Driver polling runs continuously while online
+- Clean lint (0 errors)
