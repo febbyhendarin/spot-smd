@@ -25,8 +25,9 @@ export async function GET(request: NextRequest) {
     }
 
     // Get available orders in driver's zone
+    // Driver can see orders that need a driver: PENDING, ACCEPTED_MERCHANT, PREPARING, READY
     const where: Record<string, unknown> = {
-      status: 'PENDING',
+      status: { in: ['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY'] },
       driverId: null,
     };
 
@@ -106,13 +107,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (order.status !== 'READY') {
-      return NextResponse.json(
-        { error: 'Order is not ready for pickup' },
-        { status: 400 }
-      );
-    }
-
     if (order.driverId) {
       return NextResponse.json(
         { error: 'Order already has a driver' },
@@ -120,13 +114,25 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY'].includes(order.status)) {
+      return NextResponse.json(
+        { error: `Order cannot be accepted (status: ${order.status})` },
+        { status: 400 }
+      );
+    }
+
+    // Determine new status after driver accepts
+    // If merchant already prepared (READY), driver picks it up immediately
+    // Otherwise, driver is assigned but waits for merchant to prepare
+    const newStatus = order.status === 'READY' ? 'PICKED_UP' : order.status;
+
     // Accept order and assign driver
     const updatedOrder = await db.$transaction(async (tx) => {
       const updated = await tx.order.update({
         where: { id: orderId },
         data: {
           driverId: driver.id,
-          status: 'PICKED_UP',
+          status: newStatus,
         },
         include: {
           customer: { include: { user: { select: { id: true, name: true, phone: true, avatar: true } } } },
@@ -139,16 +145,14 @@ export async function POST(request: NextRequest) {
       await tx.orderStatus.create({
         data: {
           orderId,
-          status: 'PICKED_UP',
-          note: `Driver ${driver.id} picked up the order`,
+          status: newStatus,
+          note: newStatus === 'PICKED_UP'
+            ? `Driver ${driver.id} picked up the order`
+            : `Driver ${driver.id} accepted the order`,
         },
       });
 
-      // Update driver's online status
-      await tx.driver.update({
-        where: { id: driver.id },
-        data: { isOnline: true },
-      });
+
 
       return updated;
     });
@@ -212,7 +216,7 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    if (!['READY', 'PICKED_UP'].includes(order.status)) {
+    if (!['PENDING', 'ACCEPTED_MERCHANT', 'PREPARING', 'READY', 'PICKED_UP'].includes(order.status)) {
       return NextResponse.json(
         { error: 'Cannot reject this order at current status' },
         { status: 400 }
@@ -220,9 +224,10 @@ export async function PUT(request: NextRequest) {
     }
 
     // Reject order - unassign driver and revert status
-    const updatedOrder = await db.$transaction(async (tx) => {
-      const previousStatus = order.status === 'PICKED_UP' ? 'READY' : 'PENDING';
+    // If it was PICKED_UP, revert to READY. Otherwise keep current status.
+    const previousStatus = order.status === 'PICKED_UP' ? 'READY' : order.status;
 
+    const updatedOrder = await db.$transaction(async (tx) => {
       const updated = await tx.order.update({
         where: { id: orderId },
         data: {

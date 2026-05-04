@@ -223,11 +223,24 @@ export async function POST(request: NextRequest) {
     const tax = subtotal * (taxRate / 100);
     const serviceFee = subtotal * (serviceFeeRate / 100);
 
-    // Calculate delivery fee using OSRM
+    // Calculate delivery fee using OSRM with Haversine fallback
     let deliveryFee = baseDeliveryFee;
     let routePolyline: string | null = null;
     let estimatedDistance: number | null = null;
     let estimatedTime: number | null = null;
+
+    // Haversine formula for straight-line distance
+    const R = 6371000;
+    const dLat = ((destLatParsed - merchantLat) * Math.PI) / 180;
+    const dLng = ((destLngParsed - merchantLng) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((merchantLat * Math.PI) / 180) * Math.cos((destLatParsed * Math.PI) / 180) *
+      Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    const straightLineMeters = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    const perKmRate = parseFloat(settingsMap['delivery_fee_per_km'] || '2000');
+    const maxDeliveryFee = parseFloat(settingsMap['max_delivery_fee'] || '50000');
 
     try {
       const pickupLat = merchantLat;
@@ -236,21 +249,45 @@ export async function POST(request: NextRequest) {
       const destLng = destLngParsed;
 
       const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${pickupLng},${pickupLat};${destLng},${destLat}?overview=full&geometries=polyline`;
-      const osrmResponse = await fetch(osrmUrl);
+      const osrmResponse = await fetch(osrmUrl, { signal: AbortSignal.timeout(8000) });
       const osrmData = await osrmResponse.json();
 
       if (osrmData.code === 'Ok' && osrmData.routes?.length > 0) {
         const route = osrmData.routes[0];
-        routePolyline = route.geometry;
-        estimatedDistance = route.distance; // meters
-        estimatedTime = route.duration; // seconds
+        const osrmDistance = route.distance; // meters
 
-        // Delivery fee based on distance (base + per km)
+        // Sanity check: OSRM distance should not exceed 3x straight-line distance
+        // This prevents unreasonable routing (e.g., going through distant bridges)
+        const maxReasonableDistance = straightLineMeters * 3;
+        if (osrmDistance <= maxReasonableDistance) {
+          routePolyline = route.geometry;
+          estimatedDistance = osrmDistance;
+          estimatedTime = route.duration;
+        } else {
+          // OSRM route is unreasonably long, use straight-line estimate
+          estimatedDistance = straightLineMeters * 1.3;
+          estimatedTime = (estimatedDistance / 1000) / 25 * 3600; // ~25 km/h city avg
+        }
+
+        // Delivery fee based on distance (base + per km), capped
         const distanceKm = estimatedDistance / 1000;
-        deliveryFee = baseDeliveryFee + (distanceKm * parseFloat(settingsMap['delivery_fee_per_km'] || '2000'));
+        deliveryFee = baseDeliveryFee + (distanceKm * perKmRate);
+        deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
+      } else {
+        // No OSRM route found, use Haversine estimate
+        estimatedDistance = straightLineMeters * 1.3;
+        estimatedTime = (estimatedDistance / 1000) / 25 * 3600;
+        const distanceKm = estimatedDistance / 1000;
+        deliveryFee = baseDeliveryFee + (distanceKm * perKmRate);
+        deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
       }
     } catch (osrmError) {
-      console.warn('OSRM fetch failed, using base delivery fee:', osrmError);
+      console.warn('OSRM fetch failed, using Haversine estimate:', osrmError);
+      estimatedDistance = straightLineMeters * 1.3;
+      estimatedTime = (estimatedDistance / 1000) / 25 * 3600;
+      const distanceKm = estimatedDistance / 1000;
+      deliveryFee = baseDeliveryFee + (distanceKm * perKmRate);
+      deliveryFee = Math.max(baseDeliveryFee, Math.min(maxDeliveryFee, deliveryFee));
     }
 
     const danaTalanganFee = danaTalangan ? (subtotal + deliveryFee + tax + serviceFee) * 0.05 : 0;

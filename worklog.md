@@ -131,3 +131,35 @@ Stage Summary:
 - API format mismatches resolved for orders endpoints
 - Error handling in apiFetch improved
 - Clean lint (0 errors)
+
+---
+Task ID: 7
+Agent: Main Orchestrator
+Task: Fix driver accept/reject orders + fix delivery fee route calculation
+
+Work Log:
+- Diagnosed Driver Bug: GET /api/driver/orders filtered `status: 'PENDING'` but POST accept required `status === 'READY'` → always returned 400
+- Fixed driver orders API to show orders in states PENDING, ACCEPTED_MERCHANT, PREPARING, READY (all need a driver)
+- Fixed accept logic: PENDING/ACCEPTED_MERCHANT/PREPARING → assign driver but keep status (wait for merchant); READY → assign + PICKED_UP
+- Fixed reject logic: allow rejecting from any active state, revert to READY only if was PICKED_UP
+- Updated driver UI: accept button shows "Ambil Pesanan" for READY orders, "Terima" for others
+- Diagnosed Delivery Fee Bug: OSRM `/api/osrm` endpoint did not return `fee` field → checkout always got undefined → defaulted to 5000
+- Diagnosed Route Bug: OSRM may route through unreasonable roads (e.g., distant bridges in Kalimantan)
+- Fixed OSRM API to include fee calculation (base + per km, capped Rp 5k-50k)
+- Added Haversine (straight-line) distance calculation as sanity check
+- Added 3x ratio cap: if OSRM driving distance > 3x straight-line, use Haversine * 1.3 estimate
+- Added OSRM timeout (8s) to prevent hanging
+- Added max delivery fee cap (Rp 50,000) to prevent unreasonable charges
+- Applied same Haversine + ratio cap logic to POST /api/orders (order creation)
+- Updated checkout page to show estimated distance & time to customer
+- Verified: driver can accept PENDING orders (status stays PENDING, driver assigned)
+- Verified: driver can reject assigned orders (driver unassigned, status reverted)
+- Verified: OSRM returns correct fees with distance/time info
+
+Stage Summary:
+- Driver can now accept orders in PENDING, ACCEPTED_MERCHANT, PREPARING, READY states
+- Driver can reject orders they've accepted
+- Delivery fee calculation has Haversine fallback + 3x ratio cap to prevent unreasonable routing
+- Checkout page shows distance and estimated delivery time
+- OSRM API properly calculates and returns delivery fee
+- Clean lint (0 errors)

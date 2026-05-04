@@ -315,7 +315,7 @@ export function DriverOrders() {
                       ) : (
                         <CheckCircle className="w-4 h-4 mr-2" />
                       )}
-                      Terima
+                      {order.status === 'READY' ? 'Ambil Pesanan' : 'Terima'}
                     </Button>
                   </div>
                 </CardContent>

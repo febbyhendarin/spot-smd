@@ -127,14 +127,25 @@ export function CustomerCheckout() {
     setServiceFee(fixedServiceFee);
   }, [subtotal, taxRate, fixedServiceFee]);
 
+  // Distance info from OSRM
+  const [routeInfo, setRouteInfo] = useState<{ distanceKm: number; durationMinutes: number; routeFound: boolean } | null>(null);
+
   // Fetch delivery fee when coords change
   useEffect(() => {
     if (pickupLat && pickupLng && destLat && destLng) {
-      api.get<{ distance: number; duration: number; fee: number }>(
+      api.get<{ distance: number; duration: number; fee: number; distanceKm: number; durationMinutes: number; routeFound: boolean }>(
         `/osrm?origin=${pickupLat},${pickupLng}&destination=${destLat},${destLng}`
       ).then(data => {
         setDeliveryFee(data.fee || 0);
-      }).catch(() => setDeliveryFee(5000));
+        setRouteInfo({
+          distanceKm: data.distanceKm || 0,
+          durationMinutes: data.durationMinutes || 0,
+          routeFound: data.routeFound ?? true,
+        });
+      }).catch(() => {
+        setDeliveryFee(5000);
+        setRouteInfo(null);
+      });
     }
   }, [pickupLat, pickupLng, destLat, destLng]);
 
@@ -396,6 +407,12 @@ export function CustomerCheckout() {
               <span className="text-gray-600">Ongkos Kirim</span>
               <span>{formatCurrency(deliveryFee)}</span>
             </div>
+            {routeInfo && routeInfo.distanceKm > 0 && (
+              <div className="flex justify-between text-xs text-gray-400">
+                <span>Estimasi jarak & waktu</span>
+                <span>{routeInfo.distanceKm.toFixed(1)} km • ~{Math.round(routeInfo.durationMinutes)} menit</span>
+              </div>
+            )}
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Pajak ({(taxRate * 100).toFixed(0)}%)</span>
               <span>{formatCurrency(tax)}</span>
